@@ -60,7 +60,7 @@ const RolePage = () => {
                   src={
                     selectedRole === "employer"
                       ? "/images/role/radio_filled.png"
-                      : "/images/role/radio_outline.png"
+                      : "/images/role/radio_circle.png"
                   }
                   alt="unselected radio button"
                   width={24}
