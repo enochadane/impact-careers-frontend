@@ -88,7 +88,9 @@ const RolePage = () => {
             </button>
             <div className="flex space-x-2">
               <p className="text-gray-500">Already have an account?</p>
-              <button className="text-primary font-bold">Login</button>
+              <button className="text-primary font-bold" onClick={() => {}}>
+                Login
+              </button>
             </div>
           </div>
         </div>
