@@ -6,6 +6,7 @@ import Image from "next/image";
 
 import Button from "@/components/common/Button";
 import InputField from "@/components/auth/InputField";
+import EmailSentModal from "@/components/auth/EmailSentModal";
 
 import GoogleIcon from "@/components/auth/Icons/GoogleIcon";
 import LinkedInIcon from "@/components/auth/Icons/LinkedInIcon";
@@ -14,6 +15,8 @@ import FacebookIcon from "@/components/auth/Icons/FacebookIcon";
 export default function Signup() {
   const [email, setEmail] = useState<string | undefined>();
   const [rememberMe, setRememberMe] = useState<boolean>(false);
+
+  const [showEmailSentModal, setShowEmailSentModal] = useState<boolean>(false);
 
   const handleEmailChange = (newEmail: string) => {
     setEmail(newEmail);
@@ -62,9 +65,18 @@ export default function Signup() {
             }
             `}
             disabled={!email}
+            onClick={(event) => {
+              event.preventDefault();
+              setShowEmailSentModal(true);
+            }}
           >
             Login
           </Button>
+          <EmailSentModal
+            open={showEmailSentModal}
+            setOpen={setShowEmailSentModal}
+            text="login"
+          ></EmailSentModal>
           <Button
             className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<GoogleIcon />}
@@ -85,7 +97,7 @@ export default function Signup() {
           </Button>
         </div>
       </form>
-      <div className="mt-4">
+      <div className="mt-6 text-gray-400">
         Do not have an account?{"  "}
         <Link href="/signup" className="font-bold text-primary-900">
           Sign Up

@@ -6,6 +6,7 @@ import Image from "next/image";
 
 import Button from "@/components/common/Button";
 import InputField from "@/components/auth/InputField";
+import VerifyOtpModal from "@/components/auth/VerifyOtpModal";
 
 import GoogleIcon from "@/components/auth/Icons/GoogleIcon";
 import LinkedInIcon from "@/components/auth/Icons/LinkedInIcon";
@@ -16,6 +17,8 @@ export default function Signup() {
   const [secondName, setSecondName] = useState<string>();
   const [email, setEmail] = useState<string>();
   const [agreedToTerms, setagreedToTerms] = useState<boolean>(false);
+
+  const [showOtpVerification, setShowOtpVerification] = useState(false);
 
   const handleFieldChange = (setState: any) => (event: any) =>
     setState(event.target.value);
@@ -86,9 +89,18 @@ export default function Signup() {
             }
             `}
             disabled={!(firstName && email && secondName && agreedToTerms)}
+            onClick={(event) => {
+              event.preventDefault();
+              setShowOtpVerification(true);
+            }}
           >
             Sign Up
           </Button>
+          <VerifyOtpModal
+            open={showOtpVerification}
+            setOpen={setShowOtpVerification}
+            verify={() => {}}
+          ></VerifyOtpModal>
           <Button
             className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<GoogleIcon />}
@@ -109,7 +121,7 @@ export default function Signup() {
           </Button>
         </div>
       </form>
-      <div className="mt-4">
+      <div className="mt-6 text-gray-400">
         Already have an account?{"  "}
         <Link href="/login" className="font-bold text-primary-900">
           Login
