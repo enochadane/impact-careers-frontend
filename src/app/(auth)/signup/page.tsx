@@ -52,25 +52,25 @@ export default function Signup() {
         </div>
         <div className="mt-10">
           <Button
-            className="mt-3 font-bold text-md bg-gray-100 outline-gray-100 py-3 text-gray-400"
+            className="mt-3 w-full font-bold text-md bg-gray-100 outline-gray-100 py-3 text-gray-400"
             disabled={true}
           >
             Sign Up
           </Button>
           <Button
-            className="mt-3 font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<GoogleIcon />}
           >
             Continue with Google
           </Button>
           <Button
-            className="mt-3 font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<LinkedInIcon />}
           >
             Continue with LinkedIn
           </Button>
           <Button
-            className="mt-3 font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<FacebookIcon />}
           >
             Continue with Facebook
