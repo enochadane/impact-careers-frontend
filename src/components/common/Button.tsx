@@ -27,7 +27,7 @@ export default function Button({
     <button
       {...props}
       className={`
-        outline outline-1 flex justify-center items-center gap-x-3 text-md rounded-md cursor-pointer ${className}`}
+        outline outline-1 flex justify-center items-center gap-x-3 text-md rounded-md ${className}`}
     >
       {startIcon && startIcon} {props.children} {endIcon && endIcon}
     </button>

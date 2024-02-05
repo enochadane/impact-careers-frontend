@@ -1,12 +1,23 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 
 import Button from "@/components/common/Button";
 import InputField from "@/components/auth/InputField";
+
 import GoogleIcon from "@/components/auth/Icons/GoogleIcon";
 import LinkedInIcon from "@/components/auth/Icons/LinkedInIcon";
 import FacebookIcon from "@/components/auth/Icons/FacebookIcon";
 
 export default function Signup() {
+  const [firstName, setFirstName] = useState<string>();
+  const [secondName, setSecondName] = useState<string>();
+  const [email, setEmail] = useState<string>();
+
+  const handleFieldChange = (setState: any) => (event: any) =>
+    setState(event.target.value);
+
   return (
     <div className="flex flex-col justify-center items-center min-h-full">
       <div className="mb-6">
@@ -18,17 +29,23 @@ export default function Signup() {
             placeholder="Enter your first name"
             label="First name"
             id="first-name"
+            value={firstName}
+            onChange={handleFieldChange(setFirstName)}
           />
           <InputField
             placeholder="Enter your last name"
             label="Last name"
             id="last-name"
+            value={secondName}
+            onChange={handleFieldChange(setSecondName)}
           />
           <InputField
             placeholder="Enter your email"
             label="Email"
             id="email"
             type="email"
+            value={email}
+            onChange={handleFieldChange(setEmail)}
           />
         </div>
         <div className="flex items-center gap-2 my-4">
@@ -52,8 +69,14 @@ export default function Signup() {
         </div>
         <div className="mt-10">
           <Button
-            className="mt-3 w-full font-bold text-md bg-gray-100 outline-gray-100 py-3 text-gray-400"
-            disabled={true}
+            className={`mt-3 w-full font-bold text-md py-3
+            ${
+              firstName && email && secondName
+                ? "bg-primary-700 text-white hover:bg-primary-500"
+                : "bg-gray-100 text-gray-400 outline-none cursor-auto"
+            }
+            `}
+            disabled={!(firstName && email && secondName)}
           >
             Sign Up
           </Button>
