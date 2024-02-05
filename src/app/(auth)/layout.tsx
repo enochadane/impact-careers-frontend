@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import backgroundImage from "/public/assets/images/auth/background.svg";
+import backgroundImage from "/public/images/auth/background.svg";
 
 export default function AuthLayout({
   children,
@@ -16,7 +16,7 @@ export default function AuthLayout({
       >
         <Link href="/" className="flex gap-4 items-center justify-start w-fit">
           <Image
-            src="/assets/images/logo.svg"
+            src="/images/logo.svg"
             alt="Impact AI logo"
             width={40}
             height={40}

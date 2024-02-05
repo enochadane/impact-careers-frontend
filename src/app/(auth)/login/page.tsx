@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import Button from "@/components/common/Button";
 import InputField from "@/components/auth/InputField";
@@ -12,6 +13,7 @@ import FacebookIcon from "@/components/auth/Icons/FacebookIcon";
 
 export default function Signup() {
   const [email, setEmail] = useState<string | undefined>();
+  const [rememberMe, setRememberMe] = useState<boolean>(false);
 
   const handleEmailChange = (newEmail: string) => {
     setEmail(newEmail);
@@ -33,15 +35,22 @@ export default function Signup() {
             onChange={(event) => handleEmailChange(event.target.value)}
           />
         </div>
-        <div className="flex items-center gap-2 my-4">
-          <input
-            id="terms"
-            type="checkbox"
-            className="w-4 h-4 accent-primary-500 rounded-2xl border-primary-900 bg-gray-100 focus:ring-primary-900 focus:bg-primary-900 outline-none border-none text-primary-900"
+        <div
+          className="flex items-center gap-2 my-4"
+          role="button"
+          onClick={() => setRememberMe(!rememberMe)}
+        >
+          <Image
+            src={`${
+              rememberMe
+                ? "/images/auth/checkbox-filled.png"
+                : "/images/auth/checkbox-empty.png"
+            }`}
+            alt="Checkbox"
+            width={22}
+            height={22}
           />
-          <label htmlFor="terms">
-            <span>Remember me</span>
-          </label>
+          <span>Remember me</span>
         </div>
         <div className="mt-10">
           <Button

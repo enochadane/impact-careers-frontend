@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import Button from "@/components/common/Button";
 import InputField from "@/components/auth/InputField";
@@ -14,6 +15,7 @@ export default function Signup() {
   const [firstName, setFirstName] = useState<string>();
   const [secondName, setSecondName] = useState<string>();
   const [email, setEmail] = useState<string>();
+  const [agreedToTerms, setagreedToTerms] = useState<boolean>(false);
 
   const handleFieldChange = (setState: any) => (event: any) =>
     setState(event.target.value);
@@ -48,35 +50,33 @@ export default function Signup() {
             onChange={handleFieldChange(setEmail)}
           />
         </div>
-        <div className="flex items-center gap-2 my-4">
-          <input
-            id="terms"
-            type="checkbox"
-            className="w-4 h-4 accent-primary-500 rounded-2xl border-primary-900 bg-gray-100 focus:ring-primary-900 focus:bg-primary-900 outline-none border-none text-primary-900"
+        <div
+          className="flex items-center gap-2 my-4"
+          role="button"
+          onClick={() => setagreedToTerms(!agreedToTerms)}
+        >
+          <Image
+            src={`${
+              agreedToTerms
+                ? "/images/auth/checkbox-filled.png"
+                : "/images/auth/checkbox-empty.png"
+            }`}
+            alt="Checkbox"
+            width={22}
+            height={22}
           />
-          <label htmlFor="terms">
-            <span>
-              I agree with the{" "}
-              <Link href="/terms" className="font-semibold text-primary-900">
-                Terms
-              </Link>{" "}
-              and{" "}
-              <Link href="/privacy" className="font-semibold text-primary-900">
-                Privacy Policy
-              </Link>
-            </span>
-          </label>
+          <span>Remember me</span>
         </div>
         <div className="mt-10">
           <Button
             className={`mt-3 w-full font-bold text-md py-3
             ${
-              firstName && email && secondName
+              firstName && email && secondName && agreedToTerms
                 ? "bg-primary-700 text-white hover:bg-primary-500"
                 : "bg-gray-100 text-gray-400 outline-none cursor-auto"
             }
             `}
-            disabled={!(firstName && email && secondName)}
+            disabled={!(firstName && email && secondName && agreedToTerms)}
           >
             Sign Up
           </Button>
