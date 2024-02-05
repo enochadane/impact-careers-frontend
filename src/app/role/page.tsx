@@ -26,7 +26,7 @@ const RolePage = () => {
           <div className="space-y-5">
             <button
               className={`flex items-center space-x-4 py-2 pl-3 pr-12 w-96 border rounded-lg ${
-                selectedRole === "employee" ? "border-primary" : ""
+                selectedRole === "employee" ? "border-primary-500" : ""
               }`}
               onClick={() => handleRoleSelection("employee")}
             >
@@ -51,7 +51,7 @@ const RolePage = () => {
             </button>
             <button
               className={`flex items-center space-x-4 py-2 pl-3 pr-12 w-96 border rounded-lg ${
-                selectedRole === "employer" ? "border-primary" : ""
+                selectedRole === "employer" ? "border-primary-500" : ""
               }`}
               onClick={() => handleRoleSelection("employer")}
             >
@@ -79,7 +79,7 @@ const RolePage = () => {
             <button
               className={`w-96 font-semibold py-3 rounded-lg ${
                 selectedRole
-                  ? "bg-primary text-white"
+                  ? "bg-primary-700 text-white"
                   : "bg-gray-100 text-gray-400"
               }`}
               disabled={!selectedRole}
@@ -88,7 +88,7 @@ const RolePage = () => {
             </button>
             <div className="flex space-x-2">
               <p className="text-gray-500">Already have an account?</p>
-              <button className="text-primary font-bold" onClick={() => {}}>
+              <button className="text-primary-700 font-bold" onClick={() => {}}>
                 Login
               </button>
             </div>

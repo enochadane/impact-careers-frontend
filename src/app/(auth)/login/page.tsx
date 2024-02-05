@@ -13,8 +13,8 @@ import FacebookIcon from "@/components/auth/Icons/FacebookIcon";
 export default function Signup() {
   const [email, setEmail] = useState<string | undefined>();
 
-  const handleEmailChange = (event: any) => {
-    setEmail(event.target.value);
+  const handleEmailChange = (newEmail: string) => {
+    setEmail(newEmail);
   };
 
   return (
@@ -30,7 +30,7 @@ export default function Signup() {
             id="email"
             type="email"
             value={email}
-            onChange={handleEmailChange}
+            onChange={(event) => handleEmailChange(event.target.value)}
           />
         </div>
         <div className="flex items-center gap-2 my-4">
