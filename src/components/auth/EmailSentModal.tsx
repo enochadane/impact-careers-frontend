@@ -1,10 +1,11 @@
 "use client";
 
+import Image from "next/image";
+
 import Modal, { ModalProps } from "@/components/common/Modal";
 import Button from "@/components/common/Button";
-import EmailSentIcon from "@/components/auth/Icons/EmailSentIcon";
 
-export interface EmailSentModalProps extends ModalProps {
+export interface EmailSentProps extends ModalProps {
   /**
    * Type (signup or login)
    */
@@ -15,11 +16,16 @@ export default function EmailSentModal({
   open,
   setOpen,
   text,
-}: EmailSentModalProps) {
+}: EmailSentProps) {
   return (
     <Modal open={open} setOpen={setOpen}>
       <div className="flex flex-col gap-6 items-center justify-center p-10">
-        <EmailSentIcon />
+        <Image
+          src="/images/auth/email-sent.svg"
+          alt="Email Sent Icon"
+          height={100}
+          width={100}
+        />
         <div className="flex flex-col items-center justify-center text-2xl font-semibold">
           <span>Link for {text} sent</span>
           <span>to your email</span>

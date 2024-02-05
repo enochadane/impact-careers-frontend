@@ -65,7 +65,16 @@ export default function Signup() {
             width={22}
             height={22}
           />
-          <span>Remember me</span>
+          <span>
+            I agree with the{" "}
+            <Link href="/terms" className="font-semibold text-primary-900">
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" className="font-semibold text-primary-900">
+              Privacy Policy
+            </Link>
+          </span>
         </div>
         <div className="mt-10">
           <Button

@@ -4,12 +4,14 @@ import { useState } from "react";
 
 import Modal from "@/components/common/Modal";
 import Button from "@/components/common/Button";
-import EmailSentIcon from "@/components/auth/Icons/EmailSentIcon";
+
+import VerifyOtpModal from "@/components/auth/VerifyOtpModal";
 
 import EmailSentModal from "@/components/auth/EmailSentModal";
 
 export default function About() {
   const [showEmailSentDialog, setShowEmailSentDialog] = useState(false);
+  const [showOtpVerification, setShowOtpVerification] = useState(false);
 
   return (
     <>
@@ -18,14 +20,28 @@ export default function About() {
           setShowEmailSentDialog(true);
         }}
       >
-        show
+        Show Email Sent
       </button>
+      <br />
+      <button
+        onClick={() => {
+          setShowOtpVerification(true);
+        }}
+      >
+        Show Otp Verificiation
+      </button>
+
+      <VerifyOtpModal
+        open={showOtpVerification}
+        setOpen={setShowOtpVerification}
+        verify={() => {}}
+      ></VerifyOtpModal>
 
       <EmailSentModal
         open={showEmailSentDialog}
         setOpen={setShowEmailSentDialog}
         text="sign up"
-      ></EmailSentModal>
+      />
     </>
   );
 }
