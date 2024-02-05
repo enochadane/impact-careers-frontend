@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 import Link from "next/link";
 
 import Button from "@/components/common/Button";
@@ -7,6 +11,12 @@ import LinkedInIcon from "@/components/auth/Icons/LinkedInIcon";
 import FacebookIcon from "@/components/auth/Icons/FacebookIcon";
 
 export default function Signup() {
+  const [email, setEmail] = useState<string | null>(null);
+
+  const handleEmailChange = (event: any) => {
+    setEmail(event.target.value);
+  };
+
   return (
     <div className="flex flex-col justify-center items-center min-h-full">
       <div className="mb-6">
@@ -19,6 +29,7 @@ export default function Signup() {
             label="Email"
             id="email"
             type="email"
+            onChange={handleEmailChange}
           />
         </div>
         <div className="flex items-center gap-2 my-4">
@@ -33,8 +44,8 @@ export default function Signup() {
         </div>
         <div className="mt-10">
           <Button
-            className="mt-3 w-full font-bold text-md bg-gray-100 outline-gray-100 py-3 text-gray-400"
-            disabled={true}
+            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            disabled={email ? false : true}
           >
             Login
           </Button>
