@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 env:
-  REPOSITORY_NAME: impact-careers-frontend-dev
-  CONTAINER_NAME: impact-careers-frontend-dev
+  REPOSITORY_NAME: impact-career-frontend-dev
+  CONTAINER_NAME: impact-careers-frontend-dev	
   SERVICE_NAME: impact-careers-frontend-service-dev
   CLUSTER_NAME: impact-careers-frontend-dev
 
