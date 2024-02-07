@@ -99,7 +99,7 @@ jobs:
         with:
           task-definition: ${{ steps.task-def.outputs.task-definition }}
           service: ${{ env.SERVICE_NAME }}
-          cluster: ${{ env.CLUSTER_NAME }}impact-careers-frontend
+          cluster: ${{ env.CLUSTER_NAME }}
           wait-for-service-stability: true
 
       - name: Print ECS Events
