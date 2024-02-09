@@ -33,6 +33,10 @@ jobs:
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v1
 
+      - name: Set env vars # echo "variable=value" > .env
+        run: |
+          echo "SERVER=${{ secrets.SERVER_DEV }}" >> .env
+
       - name: Run Trivy vulnerability scanner in repo mode
         uses: aquasecurity/trivy-action@master
         with:
