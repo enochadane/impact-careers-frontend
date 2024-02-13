@@ -1,0 +1,158 @@
+import { useAppSelector, useAppDispatch } from "@/store/hooks";
+
+import {
+  setLegallyAuthorized,
+  setAbout,
+  setCountry,
+  setRegion,
+  setCity,
+} from "@/store/onboarding/general-info/general-info-slice";
+
+import SearchWithDropdown from "./SearchWithDropdown";
+
+export default function GeneralInfo() {
+  const dispatch = useAppDispatch();
+
+  const country = useAppSelector((state) => state.generalInfo.location.country);
+  const region = useAppSelector((state) => state.generalInfo.location.region);
+  const city = useAppSelector((state) => state.generalInfo.location.city);
+  const isLegallyAuthorized = useAppSelector(
+    (state) => state.generalInfo.legallyAuthorized
+  );
+  const about = useAppSelector((state) => state.generalInfo.about);
+
+  return (
+    <div className="w-full">
+      <div className="text-xl font-semibold mb-6">General Info</div>
+      <div>
+        <div className="font-semibold text-lg mb-4">Location</div>
+        <div className="flex justify-between items-center gap-5">
+          <div className="flex-1">
+            <div className="mb-2">Country</div>
+            <SearchWithDropdown
+              placeholder="Select country"
+              selectedValue={country}
+              onChange={(newCoutry: string) => dispatch(setCountry(newCoutry))}
+              options={[
+                "United Kingdom",
+                "USA",
+                "Uganda",
+                "Ukraine",
+                "Algeria",
+                "Angola",
+                "Benin",
+                "Botswana",
+                "Burundi",
+                "Cameroon",
+                "Chad",
+              ]}
+            />
+          </div>
+
+          <div className="flex-1">
+            <div className="mb-2">Region</div>
+            <SearchWithDropdown
+              placeholder="Select region"
+              selectedValue={region}
+              onChange={(newRegion: string) => dispatch(setRegion(newRegion))}
+              options={[
+                "Addis Ababa",
+                "South",
+                "Tigray",
+                "B/Shangul",
+                "Somali",
+                "Oromia",
+                "Amhara",
+              ]}
+            />
+          </div>
+
+          <div className="flex-1">
+            <div className="mb-2">City</div>
+            <SearchWithDropdown
+              placeholder="Select city"
+              selectedValue={city}
+              onChange={(newCity: string) => dispatch(setCity(newCity))}
+              options={[
+                "Addis Ababa",
+                "Hawassa",
+                "Jima",
+                "New York",
+                "Washington DC",
+                "Benin",
+                "Algers",
+                "Yawunde",
+                "Brundi",
+              ]}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-10">
+        <div className="font-semibold">
+          Are you legally authorized to work in the country where you are
+          applying?
+        </div>
+        <div>
+          <div
+            className="flex gap-2 items-center hover:cursor-pointer"
+            onClick={() => {
+              dispatch(setLegallyAuthorized(true));
+            }}
+          >
+            <div>
+              <div
+                className={`relative flex items-center w-fit h-fit p-[3px] rounded-full m-2 border-2 border-gray-400  ${
+                  isLegallyAuthorized == true && " border-primary-500"
+                }`}
+              >
+                <div
+                  className={`w-3 h-3 rounded-full ${
+                    isLegallyAuthorized == true && "bg-primary-700"
+                  }`}
+                ></div>
+              </div>
+            </div>
+            <div>Yes</div>
+          </div>
+          <div
+            className="flex gap-2 items-center hover:cursor-pointer "
+            onClick={() => {
+              dispatch(setLegallyAuthorized(false));
+            }}
+          >
+            <div>
+              <div
+                className={`relative flex items-center w-fit h-fit p-[3px] rounded-full m-2 border-2 border-gray-400  ${
+                  isLegallyAuthorized == false && " border-primary-500"
+                }`}
+              >
+                <div
+                  className={`w-3 h-3 rounded-full ${
+                    isLegallyAuthorized == false && "bg-primary-700"
+                  }`}
+                ></div>
+              </div>
+            </div>
+            <div>No</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="">
+        <div className="my-4 font-semibold">About you</div>
+        <div className="flex flex-col gap-1 w-full">
+          <textarea
+            rows={7}
+            className="border-2 border-gray-200 outline-none p-3 rounded-md w-full"
+            value={about}
+            onChange={(event) => dispatch(setAbout(event.target.value))}
+            placeholder="Add info about years of experience, industry, skills, achievements or previous job experiences"
+          ></textarea>
+          <div className="self-end text-gray-500">{about.length}/2000</div>
+        </div>
+      </div>
+    </div>
+  );
+}

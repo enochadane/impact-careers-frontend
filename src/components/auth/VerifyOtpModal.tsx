@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 
 import Modal, { ModalProps } from "@/components/common/Modal";
@@ -20,10 +20,29 @@ export default function VerifyOtpModal({
     Array(6).fill(null)
   );
 
+  const inputRefs = useRef(Array(6).fill(null));
+
   const handleInputChange = (index: number, value: string) => {
     const updatedValues = [...otpValues];
     updatedValues[index] = value;
+    if (index < inputRefs.current.length - 1) {
+      inputRefs.current[index + 1].focus();
+    }
     setOtpValues(updatedValues);
+  };
+
+  const handlePaste = (event: any) => {
+    event.preventDefault();
+    const pastedText = event.clipboardData.getData("text/plain").trim();
+    if (pastedText.length === 6) {
+      for (let i = 0; i < 6; i++) {
+        setOtpValues((prevDigits) => {
+          const newDigits = [...prevDigits];
+          newDigits[i] = pastedText[i];
+          return newDigits;
+        });
+      }
+    }
   };
 
   return (
@@ -49,9 +68,11 @@ export default function VerifyOtpModal({
               <input
                 className="w-full h-full flex flex-col items-center justify-center text-center  outline-none rounded-xl border border-gray-200 text-lg bg-white focus:bg-gray-50 focus:ring-1 ring-primary-700 focus:placeholder-transparent"
                 maxLength={1}
+                ref={(ref) => (inputRefs.current[index] = ref)}
                 placeholder="0"
                 value={value ?? ""}
                 onChange={(e) => handleInputChange(index, e.target.value)}
+                onPaste={handlePaste}
               />
             </div>
           ))}
@@ -74,7 +95,11 @@ export default function VerifyOtpModal({
             }
             `}
             disabled={!otpValues.every((value) => value)}
-            onClick={verify}
+            onClick={(event) => {
+              event.preventDefault();
+              verify(otpValues);
+              setOpen(false);
+            }}
           >
             Verify
           </Button>

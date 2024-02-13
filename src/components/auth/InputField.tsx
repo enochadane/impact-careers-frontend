@@ -28,6 +28,11 @@ interface InputFieldProps extends React.ComponentProps<"input"> {
    * Value of the input field
    */
   value?: string;
+
+  /**
+   * Whether the current value is valid or not
+   */
+  isValid: boolean;
 }
 
 export default function InputField({
@@ -36,13 +41,17 @@ export default function InputField({
   id,
   type = "text",
   value,
+  isValid,
   ...props
 }: InputFieldProps) {
   return (
     <div className="h-full w-full mt-3">
       <label htmlFor={id}>{label}</label>
       <input
-        className={`mt-2 h-full w-full min-h-[44px] min-w-[300px] rounded-[7px] border px-3 py-4 text-sm font-normal text-blue-gray-900 outline outline-0 focus:border-1 focus:border-primary-500 ${props.className}`}
+        className={`mt-2 h-full w-full min-h-[44px] min-w-[300px] rounded-[7px] border px-3 py-4 text-sm font-normal text-blue-gray-900 outline outline-0 focus:border-1 ${
+          !isValid && "border-red-500"
+        }
+         focus:border-primary-500 ${props.className}`}
         id={id}
         placeholder={placeholder}
         type={type}
