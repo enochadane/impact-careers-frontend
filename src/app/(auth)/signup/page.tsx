@@ -16,11 +16,11 @@ import SignupResponse from "@/types/auth/signup-response";
 
 import toast from "react-hot-toast";
 
-import {
-  GOOGLE_OAUTH_URL,
-  FACEBOOK_OAUTH_URL,
-  LINKEDIN_OAUTH_URL,
-} from "@/lib/auth";
+// import {
+//   GOOGLE_OAUTH_URL,
+//   FACEBOOK_OAUTH_URL,
+//   LINKEDIN_OAUTH_URL,
+// } from "@/lib/auth";
 
 import GoogleIcon from "@/components/auth/Icons/GoogleIcon";
 import LinkedInIcon from "@/components/auth/Icons/LinkedInIcon";
@@ -196,7 +196,7 @@ export default function Signup() {
             startIcon={<GoogleIcon />}
             onClick={(event) => {
               event.preventDefault();
-              window.location.href = GOOGLE_OAUTH_URL;
+              // window.location.href = GOOGLE_OAUTH_URL;
             }}
           >
             Continue with Google
@@ -206,7 +206,7 @@ export default function Signup() {
             startIcon={<LinkedInIcon />}
             onClick={(event) => {
               event.preventDefault();
-              window.location.href = LINKEDIN_OAUTH_URL;
+              // window.location.href = LINKEDIN_OAUTH_URL;
             }}
           >
             Continue with LinkedIn
@@ -216,7 +216,7 @@ export default function Signup() {
             startIcon={<FacebookIcon />}
             onClick={(event) => {
               event.preventDefault();
-              window.location.href = FACEBOOK_OAUTH_URL;
+              // window.location.href = FACEBOOK_OAUTH_URL;
             }}
           >
             Continue with Facebook
