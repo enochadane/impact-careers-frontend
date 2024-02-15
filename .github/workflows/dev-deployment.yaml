@@ -35,7 +35,15 @@ jobs:
 
       - name: Set env vars # echo "variable=value" > .env
         run: |
-          echo "SERVER=${{ secrets.SERVER_DEV }}" >> .env
+          echo "LINKEDIN_CLIENT_SCOPE=${{ secrets.LINKEDIN_CLIENT_SCOPE_DEV }}" >> .env
+          echo "LINKEDIN__CLIENT_REDIRECT=${{ secrets.LINKEDIN__CLIENT_REDIRECT_DEV }}" >> .env
+          echo "LINKEDIN_CLIENT_ID=${{ secrets.LINKEDIN_CLIENT_ID_DEV }}" >> .env
+          echo "LINKEDIN_CLIENT_SECRET=${{ secrets.LINKEDIN_CLIENT_SECRET_DEV }}" >> .env
+          echo "GOOGLE_CLIENT_ID=${{ secrets.GOOGLE_CLIENT_ID_DEV }}" >> .env
+          echo "GOOGLE_CLIENT_SCOPE=${{ secrets.GOOGLE_CLIENT_SCOPE_DEV }}" >> .env
+          echo "GOOGLE__CLIENT_REDIRECT=${{ secrets.GOOGLE__CLIENT_REDIRECT_DEV }}" >> .env
+          echo "GOOGLE_CLIENT_SECRET=${{ secrets.GOOGLE_CLIENT_SECRET_DEV }}" >> .env
+          echo "BACKEND_URL=${{ secrets.BACKEND_URL_DEV }}" >> .env
 
       - name: Run Trivy vulnerability scanner in repo mode
         uses: aquasecurity/trivy-action@master
