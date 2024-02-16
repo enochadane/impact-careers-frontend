@@ -6,20 +6,26 @@ import {
   setCountry,
   setRegion,
   setCity,
-} from "@/store/onboarding/general-info/general-info-slice";
+} from "@/store/onboarding/onboarding-slice";
 
-import SearchWithDropdown from "./SearchWithDropdown";
+import SearchWithDropdown from "../SearchWithDropdown";
 
 export default function GeneralInfo() {
   const dispatch = useAppDispatch();
 
-  const country = useAppSelector((state) => state.generalInfo.location.country);
-  const region = useAppSelector((state) => state.generalInfo.location.region);
-  const city = useAppSelector((state) => state.generalInfo.location.city);
-  const isLegallyAuthorized = useAppSelector(
-    (state) => state.generalInfo.legallyAuthorized
+  const country = useAppSelector(
+    (state) => state.onboarding.generalInfo.location.country
   );
-  const about = useAppSelector((state) => state.generalInfo.about);
+  const region = useAppSelector(
+    (state) => state.onboarding.generalInfo.location.region
+  );
+  const city = useAppSelector(
+    (state) => state.onboarding.generalInfo.location.city
+  );
+  const isLegallyAuthorized = useAppSelector(
+    (state) => state.onboarding.generalInfo.legallyAuthorized
+  );
+  const about = useAppSelector((state) => state.onboarding.generalInfo.about);
 
   return (
     <div className="w-full">

@@ -1,8 +1,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import { getCookie } from "@/utils/cookie";
-import SignupRequest from "@/types/auth/signup-request";
 import OtpRequest from "@/types/auth/otp-request";
+import SignupRequest from "@/types/auth/signup-request";
 import LoginRequest from "@/types/auth/login-request";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
@@ -10,15 +9,7 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 export const authApiSlice = createApi({
   reducerPath: "auth/api",
   baseQuery: fetchBaseQuery({
-    // baseUrl: `${http://localhost:3000}/api/auth/`,
     baseUrl: `${BACKEND_URL}/api/auth/`,
-    prepareHeaders: (headers) => {
-      const token = getCookie("token");
-      if (token) {
-        headers.set("authorization", `bearer ${token}`);
-      }
-      return headers;
-    },
   }),
 
   endpoints(builder) {

@@ -1,10 +1,6 @@
-export enum StepStatus {
-  inProgress,
-  completed,
-  notStarted,
-}
+import { StepStatus } from "@/types/onboarding/step-status";
 
-export interface StepProps extends React.ComponentProps<"div"> {
+export interface ProgressCircleProps extends React.ComponentProps<"div"> {
   /**
    * Status: in-progress | completed | not-started
    */
@@ -24,13 +20,13 @@ export interface StepProps extends React.ComponentProps<"div"> {
   end?: boolean;
 }
 
-export default function Step({
+export default function ProgressCircle({
   status,
   text,
   start = false,
   end = false,
   id,
-}: StepProps) {
+}: ProgressCircleProps) {
   return (
     <div className={`flex flex-col justify-center items-center w-fit h-fit`}>
       <div className={`flex w-fit items-center ${id}`}>

@@ -1,17 +1,20 @@
 "use client";
 
-import React, { useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+import { setSignupRole } from "@/store/auth/auth-slice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
 const RolePage = () => {
   const router = useRouter();
+  const dispatch = useAppDispatch();
 
-  const [selectedRole, setSelectedRole] = useState<string | null>(null);
+  const selectedRole = useAppSelector((state) => state.auth.signup.role);
 
   const handleRoleSelection = (role: string) => {
-    setSelectedRole((prevRole) => (prevRole === role ? null : role));
+    dispatch(setSignupRole(role));
   };
 
   return (

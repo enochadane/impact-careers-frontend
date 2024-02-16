@@ -1,17 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
 
-import generalInfoSlice from "./onboarding/general-info/general-info-slice";
 import onboardingSlice from "./onboarding/onboarding-slice";
-import skillsSlice from "./onboarding/skills/skills-slice";
-import userSlice from "./auth/user-slice";
+import authSlice from "./auth/auth-slice";
+
 import { authApiSlice } from "./auth/auth-api";
 
 export const store = configureStore({
   reducer: {
-    generalInfo: generalInfoSlice,
-    onboarding: onboardingSlice,
-    skills: skillsSlice,
-    user: userSlice,
+    onboarding: onboardingSlice.reducer,
+    auth: authSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,
   },
   middleware: (getDefaultMiddleware) => {

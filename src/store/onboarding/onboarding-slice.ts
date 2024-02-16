@@ -1,36 +1,66 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
-import GeneralInfo from "@/components/onboarding/GeneralInfo";
-import Skills from "@/components/onboarding/skills/Skills";
-import WorkHistory from "@/components/onboarding/WorkHistory";
-import Certifications from "@/components/onboarding/Certifications";
-import Education from "@/components/onboarding/Education";
-import IdealJob from "@/components/onboarding/IdealJob";
+import OnboardingState from "@/types/onboarding/onboarding-state";
 
-const initialState = {
+const initialState: OnboardingState = {
   currentStep: 0,
-  components: [
-    GeneralInfo,
-    Skills,
-    WorkHistory,
-    Certifications,
-    Education,
-    IdealJob,
-  ],
+  generalInfo: {
+    location: {
+      country: "",
+      region: "",
+      city: "",
+    },
+    legallyAuthorized: undefined,
+    about: "",
+  },
+  skills: [],
 };
 
 const onboardingSlice = createSlice({
-  name: "general-info",
+  name: "onboarding",
   initialState,
   reducers: {
+    // Current step
     stepBack(state) {
       state.currentStep--;
     },
     stepForward(state) {
       state.currentStep++;
     },
+    // General Info
+    setCountry(state, action: PayloadAction<string>) {
+      state.generalInfo.location.country = action.payload;
+    },
+    setRegion(state, action: PayloadAction<string>) {
+      state.generalInfo.location.region = action.payload;
+    },
+    setCity(state, action: PayloadAction<string>) {
+      state.generalInfo.location.city = action.payload;
+    },
+    setLegallyAuthorized(state, action: PayloadAction<boolean>) {
+      state.generalInfo.legallyAuthorized = action.payload;
+    },
+    setAbout(state, action: PayloadAction<string>) {
+      state.generalInfo.about = action.payload;
+    },
+    // Skills
+    addSkill(state, action: PayloadAction<string>) {
+      state.skills.push(action.payload);
+    },
+    removeSkill(state, action: PayloadAction<string>) {
+      state.skills = state.skills.filter((skill) => skill != action.payload);
+    },
   },
 });
 
-export const { stepBack, stepForward } = onboardingSlice.actions;
-export default onboardingSlice.reducer;
+export const {
+  stepBack,
+  stepForward,
+  setLegallyAuthorized,
+  setAbout,
+  setCountry,
+  setRegion,
+  setCity,
+  addSkill, removeSkill
+} = onboardingSlice.actions;
+export default onboardingSlice;

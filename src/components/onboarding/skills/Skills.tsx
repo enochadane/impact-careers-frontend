@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import SearchWithDropdown from "../SearchWithDropdown";
 
 import Chips from "./Chips";
-import { addSkill, removeSkill } from "@/store/onboarding/skills/skills-slice";
+import { addSkill, removeSkill } from "@/store/onboarding/onboarding-slice";
 
 const suggestedSkills = [
   "Prototyping",
@@ -22,7 +22,7 @@ export default function Skills() {
 
   const dispatch = useAppDispatch();
 
-  const skills = useAppSelector((state) => state.skills.skills);
+  const skills = useAppSelector((state) => state.onboarding.skills);
 
   // Event handler function for handling key press
   const handleKeyPress = (event: any) => {
