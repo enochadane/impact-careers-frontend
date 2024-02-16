@@ -9,11 +9,6 @@ import Step, { StepStatus } from "@/components/onboarding/Step";
 
 import NavigationButtons from "@/components/onboarding/NavigationButtons";
 
-import Button from "@/components/common/Button";
-
-import GeneralInfo from "@/components/onboarding/GeneralInfo";
-import Skills from "@/components/onboarding/skills/Skills";
-
 import { useAppDispatch } from "@/store/hooks";
 import { useAppSelector } from "@/store/hooks";
 
@@ -64,7 +59,7 @@ export default function OnboardingPage() {
                   start={true}
                   id="general-info"
                 />
-                <LineTo
+                {/* <LineTo
                   from="general-info"
                   to="skills"
                   delay={0}
@@ -72,7 +67,7 @@ export default function OnboardingPage() {
                   borderColor={step < 1 ? "#ced2d9" : "#54c764"}
                   fromAnchor="150% 50%"
                   toAnchor="-50% 50%"
-                />
+                /> */}
                 <Step
                   status={
                     step == 1
@@ -84,7 +79,7 @@ export default function OnboardingPage() {
                   text="Skills"
                   id="skills"
                 />
-                <LineTo
+                {/* <LineTo
                   from="skills"
                   to="work-history"
                   delay={0}
@@ -92,7 +87,7 @@ export default function OnboardingPage() {
                   borderColor={step < 2 ? "#ced2d9" : "#54c764"}
                   fromAnchor="150% 50%"
                   toAnchor="-50% 50%"
-                />
+                /> */}
                 <Step
                   status={
                     step == 2
@@ -104,7 +99,7 @@ export default function OnboardingPage() {
                   text="Work History"
                   id="work-history"
                 />
-                <LineTo
+                {/* <LineTo
                   from="work-history"
                   to="certifications"
                   delay={0}
@@ -112,7 +107,7 @@ export default function OnboardingPage() {
                   borderColor={step < 3 ? "#ced2d9" : "#54c764"}
                   fromAnchor="150% 50%"
                   toAnchor="-50% 50%"
-                />
+                /> */}
                 <Step
                   status={
                     step == 3
@@ -124,7 +119,7 @@ export default function OnboardingPage() {
                   text="Certifications"
                   id="certifications"
                 />
-                <LineTo
+                {/* <LineTo
                   from="certifications"
                   to="education"
                   delay={0}
@@ -132,7 +127,7 @@ export default function OnboardingPage() {
                   borderColor={step < 4 ? "#ced2d9" : "#54c764"}
                   fromAnchor="150% 50%"
                   toAnchor="-50% 50%"
-                />
+                /> */}
                 <Step
                   status={
                     step == 4
@@ -144,7 +139,7 @@ export default function OnboardingPage() {
                   text="Education"
                   id="education"
                 />
-                <LineTo
+                {/* <LineTo
                   from="education"
                   to="ideal-job"
                   delay={0}
@@ -152,7 +147,7 @@ export default function OnboardingPage() {
                   borderColor={step < 5 ? "#ced2d9" : "#54c764"}
                   fromAnchor="150% 50%"
                   toAnchor="-50% 50%"
-                />
+                /> */}
                 <Step
                   status={
                     step == 5
