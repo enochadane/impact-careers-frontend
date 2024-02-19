@@ -1,3 +1,12 @@
+import {
+  Country,
+  State,
+  City,
+  ICountry,
+  IState,
+  ICity,
+} from "country-state-city";
+
 import { useAppSelector, useAppDispatch } from "@/store/hooks";
 
 import {
@@ -9,6 +18,7 @@ import {
 } from "@/store/onboarding/onboarding-slice";
 
 import SearchWithDropdown from "../../common/SearchWithDropdown";
+import { useEffect, useState } from "react";
 
 export default function GeneralInfo() {
   const dispatch = useAppDispatch();
@@ -27,6 +37,38 @@ export default function GeneralInfo() {
   );
   const about = useAppSelector((state) => state.onboarding.generalInfo.about);
 
+  const [countryOptions, setCountryOptions] = useState<ICountry[]>([]);
+  const [regionOptions, setRegionOptions] = useState<IState[]>([]);
+  const [cityOptions, setCityOptions] = useState<ICity[]>([]);
+
+  const getCountryCode = (name: string) => {
+    for (let i = 0; i < countryOptions.length; ++i) {
+      if (countryOptions[i].name == name) return countryOptions[i].isoCode;
+    }
+    return "";
+  };
+
+  const getStateCode = (name: string) => {
+    for (let i = 0; i < regionOptions.length; ++i) {
+      if (regionOptions[i].name == name) return regionOptions[i].isoCode;
+    }
+    return "";
+  };
+
+  useEffect(() => {
+    setCountryOptions(Country.getAllCountries());
+  }, []);
+
+  useEffect(() => {
+    setRegionOptions(State.getStatesOfCountry(getCountryCode(country)));
+  }, [country]);
+
+  useEffect(() => {
+    setCityOptions(
+      City.getCitiesOfState(getCountryCode(country), getStateCode(region))
+    );
+  }, [country, region]);
+
   return (
     <div className="w-full">
       <div className="text-xl font-semibold mb-6">General Info</div>
@@ -39,19 +81,7 @@ export default function GeneralInfo() {
               placeholder="Select country"
               selectedValue={country}
               onChoose={(newCoutry: string) => dispatch(setCountry(newCoutry))}
-              options={[
-                "United Kingdom",
-                "USA",
-                "Uganda",
-                "Ukraine",
-                "Algeria",
-                "Angola",
-                "Benin",
-                "Botswana",
-                "Burundi",
-                "Cameroon",
-                "Chad",
-              ]}
+              options={countryOptions.map((country) => country.name)}
             />
           </div>
 
@@ -61,15 +91,7 @@ export default function GeneralInfo() {
               placeholder="Select region"
               selectedValue={region}
               onChoose={(newRegion: string) => dispatch(setRegion(newRegion))}
-              options={[
-                "Addis Ababa",
-                "South",
-                "Tigray",
-                "B/Shangul",
-                "Somali",
-                "Oromia",
-                "Amhara",
-              ]}
+              options={regionOptions.map((region) => region.name)}
             />
           </div>
 
@@ -79,17 +101,7 @@ export default function GeneralInfo() {
               placeholder="Select city"
               selectedValue={city}
               onChoose={(newCity: string) => dispatch(setCity(newCity))}
-              options={[
-                "Addis Ababa",
-                "Hawassa",
-                "Jima",
-                "New York",
-                "Washington DC",
-                "Benin",
-                "Algers",
-                "Yawunde",
-                "Brundi",
-              ]}
+              options={cityOptions.map((city) => city.name)}
             />
           </div>
         </div>
