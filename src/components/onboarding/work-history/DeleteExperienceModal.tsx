@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { useAppDispatch } from "@/store/hooks";
 import {
   deleteExperience,
-  setShowDeleteModal,
+  setShowExperienceModal,
 } from "@/store/onboarding/onboarding-slice";
 import Modal, { ModalProps } from "@/components/common/Modal";
 import Button from "@/components/common/Button";
@@ -58,7 +58,7 @@ export default function DeleteExperienceModal({ open, setOpen }: ModalProps) {
             className={`mt-3 w-full font-semibold text-md py-3 px-14 bg-primary-700 text-white hover:bg-primary-500`}
             onClick={() => {
               dispatch(deleteExperience());
-              dispatch(setShowDeleteModal(false));
+              dispatch(setShowExperienceModal(false));
               toast.success("Experience deleted");
             }}
           >

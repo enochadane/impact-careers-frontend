@@ -13,7 +13,7 @@ import {
   addExperience,
   editExperience,
   setModalExperience,
-  setShowDeleteModal,
+  setShowDeleteExperienceModal,
   setShowExperienceModal,
 } from "@/store/onboarding/onboarding-slice";
 
@@ -267,7 +267,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
               <Button
                 className={`mt-3 ml-4 font-semibold text-md  outline-none ${" text-primary-900 "}`}
                 onClick={() => {
-                  dispatch(setShowDeleteModal(true));
+                  dispatch(setShowDeleteExperienceModal(true));
                   dispatch(setShowExperienceModal(false));
                 }}
               >

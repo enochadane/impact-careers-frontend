@@ -3,9 +3,9 @@
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   setEditingExperienceIndex,
-  setIsModalEditing,
+  setIsExperienceModalEditing,
   setModalExperience,
-  setShowDeleteModal,
+  setShowDeleteExperienceModal,
   setShowExperienceModal,
 } from "@/store/onboarding/onboarding-slice";
 import Button from "@/components/common/Button";
@@ -33,14 +33,14 @@ export default function WorkHistory() {
   const handleAddExperience = () => {
     dispatch(setShowExperienceModal(true));
     dispatch(setModalExperience({ ...emptyWorkExperience }));
-    dispatch(setIsModalEditing(false));
+    dispatch(setIsExperienceModalEditing(false));
   };
 
   const handleEditExperience =
     (experience: IWorkExperience, index: number) => () => {
       dispatch(setEditingExperienceIndex(index));
       dispatch(setModalExperience({ ...experience }));
-      dispatch(setIsModalEditing(true));
+      dispatch(setIsExperienceModalEditing(true));
       dispatch(setShowExperienceModal(true));
     };
 
@@ -48,7 +48,9 @@ export default function WorkHistory() {
     <div>
       <DeleteExperienceModal
         open={showDeleteModal}
-        setOpen={(value: boolean) => dispatch(setShowDeleteModal(value))}
+        setOpen={(value: boolean) =>
+          dispatch(setShowDeleteExperienceModal(value))
+        }
       />
       <ExperienceModal
         open={showExperienceModal}
