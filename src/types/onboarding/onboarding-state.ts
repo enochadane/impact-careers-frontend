@@ -1,4 +1,6 @@
-export default interface OnboardingState {
+import IWorkExperience from "./work-experience";
+
+export default interface IOnboardingState {
   currentStep: number;
   generalInfo: {
     location: {
@@ -10,4 +12,12 @@ export default interface OnboardingState {
     about: string;
   };
   skills: string[];
+  workHistory: {
+    experiences: IWorkExperience[];
+    editingExperienceIndex: number;
+    modalExperience: IWorkExperience;
+    showDeleteModal: boolean;
+    showExperienceModal: boolean;
+    isModalEditing: boolean;
+  };
 }

@@ -8,7 +8,7 @@ import {
   setCity,
 } from "@/store/onboarding/onboarding-slice";
 
-import SearchWithDropdown from "../SearchWithDropdown";
+import SearchWithDropdown from "../../common/SearchWithDropdown";
 
 export default function GeneralInfo() {
   const dispatch = useAppDispatch();
@@ -31,14 +31,14 @@ export default function GeneralInfo() {
     <div className="w-full">
       <div className="text-xl font-semibold mb-6">General Info</div>
       <div>
-        <div className="font-semibold text-lg mb-4">Location</div>
+        <div className="font-medium text-lg mb-4">Location</div>
         <div className="flex justify-between items-center gap-5">
           <div className="flex-1">
             <div className="mb-2">Country</div>
             <SearchWithDropdown
               placeholder="Select country"
               selectedValue={country}
-              onChange={(newCoutry: string) => dispatch(setCountry(newCoutry))}
+              onChoose={(newCoutry: string) => dispatch(setCountry(newCoutry))}
               options={[
                 "United Kingdom",
                 "USA",
@@ -60,7 +60,7 @@ export default function GeneralInfo() {
             <SearchWithDropdown
               placeholder="Select region"
               selectedValue={region}
-              onChange={(newRegion: string) => dispatch(setRegion(newRegion))}
+              onChoose={(newRegion: string) => dispatch(setRegion(newRegion))}
               options={[
                 "Addis Ababa",
                 "South",
@@ -78,7 +78,7 @@ export default function GeneralInfo() {
             <SearchWithDropdown
               placeholder="Select city"
               selectedValue={city}
-              onChange={(newCity: string) => dispatch(setCity(newCity))}
+              onChoose={(newCity: string) => dispatch(setCity(newCity))}
               options={[
                 "Addis Ababa",
                 "Hawassa",
@@ -96,7 +96,7 @@ export default function GeneralInfo() {
       </div>
 
       <div className="mt-10">
-        <div className="font-semibold">
+        <div className="mb-2">
           Are you legally authorized to work in the country where you are
           applying?
         </div>
@@ -147,10 +147,10 @@ export default function GeneralInfo() {
       </div>
 
       <div className="">
-        <div className="my-4 font-semibold">About you</div>
+        <div className="my-4 font-medium text-lg">About you</div>
         <div className="flex flex-col gap-1 w-full">
           <textarea
-            rows={7}
+            rows={5}
             className="border-2 border-gray-200 outline-none p-3 rounded-md w-full"
             value={about}
             onChange={(event) => dispatch(setAbout(event.target.value))}

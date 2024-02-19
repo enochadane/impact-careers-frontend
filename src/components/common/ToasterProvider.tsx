@@ -45,7 +45,7 @@ export default function ToasterProvider() {
                     className="w-6 h-6"
                   >
                     <path
-                      stroke-linecap="round"
+                      strokeinecap="round"
                       stroke-linejoin="round"
                       d="M6 18 18 6M6 6l12 12"
                     />

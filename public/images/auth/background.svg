@@ -1,6 +1,6 @@
 <svg width="925" height="auto" viewBox="0 0 925 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
     <rect width="925" height="auto" fill="#1E1E1E" />
-    <g clip-path="url(#clip0_0_1)">
+    <g clipPath="url(#clip0_0_1)">
         <rect width="925" height="1024" fill="#FAFAFA" />
         <rect opacity="0.24" x="-48" y="985.652" width="148" height="148" transform="rotate(-45 -48 985.652)"
             fill="#E4E4E7" />

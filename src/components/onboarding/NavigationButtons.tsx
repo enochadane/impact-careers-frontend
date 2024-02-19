@@ -12,7 +12,7 @@ export default function NavigationButtons({
   onForwardClick?: () => void;
 }) {
   return (
-    <div className="flex justify-between">
+    <div className="flex justify-between items-center">
       <div>
         <Button
           className={`mt-3 font-bold text-md  outline-none

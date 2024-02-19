@@ -1,10 +1,8 @@
-import { useState } from "react";
-
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-
-import SearchWithDropdown from "../SearchWithDropdown";
+"use client";
 
 import Chips from "./Chips";
+import SearchWithDropdown from "@/components/common/SearchWithDropdown";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { addSkill, removeSkill } from "@/store/onboarding/onboarding-slice";
 
 const suggestedSkills = [
@@ -18,35 +16,20 @@ const suggestedSkills = [
 ];
 
 export default function Skills() {
-  const [input, setInput] = useState<string>("");
-
   const dispatch = useAppDispatch();
 
   const skills = useAppSelector((state) => state.onboarding.skills);
 
-  // Event handler function for handling key press
-  const handleKeyPress = (event: any) => {
-    if (event.key === "Enter") {
-      // Perform the desired action here
-      console.log("Enter key pressed!");
-      // You can access the input value from state if needed: inputValue
-      dispatch(addSkill(event.target.value));
-      setInput("");
-    }
-  };
-
   return (
     <div>
-      <div className="text-lg font-semibold">Add Skills</div>
+      <div className="text-xl font-medium">Add Skills</div>
       <div className="mt-6">
         <div className="mb-2">Skill</div>
         <div>
           <SearchWithDropdown
             placeholder="Enter Skill"
-            selectedValue={input}
-            onChange={(newSkill) => {
-              setInput(newSkill);
-            }}
+            selectedValue=""
+            onChoose={(newSkill) => dispatch(addSkill(newSkill))}
             options={[
               "Software Engineer",
               "Frontend Developer",
@@ -56,12 +39,11 @@ export default function Skills() {
               "Video Editor",
             ]}
             showIcon={false}
-            handleKeyPress={handleKeyPress}
           />
         </div>
       </div>
       <div className="mt-10">
-        <div className={`font-semibold mb-3 ${skills.length > 0 && "hidden"}`}>
+        <div className={`font-medium mb-3 ${skills.length > 0 && "hidden"}`}>
           Suggested Skills
         </div>
         <div

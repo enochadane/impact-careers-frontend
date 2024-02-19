@@ -20,7 +20,7 @@ const RolePage = () => {
   return (
     <div className="flex justify-center items-center h-full">
       <div className="space-y-12">
-        <h2 className="text-3xl font-bold text-gray-900">Choose your role</h2>
+        <h2 className="text-2xl font-semibold">Choose your role</h2>
         <div className="space-y-5">
           <button
             className={`flex items-center space-x-4 py-2 pl-3 pr-12 w-96 border rounded-lg ${
@@ -40,9 +40,9 @@ const RolePage = () => {
                 height={24}
               />
             </div>
-            <div className="flex flex-col items-start text-gray-500">
+            <div className="flex flex-col items-start text-[#71717A]">
               <p
-                className={`text-xl font-semibold ${
+                className={`text-xl font-medium ${
                   selectedRole == "employee" ? "text-black" : ""
                 }`}
               >
@@ -69,9 +69,9 @@ const RolePage = () => {
                 height={24}
               />
             </div>
-            <div className="flex flex-col items-start text-gray-500">
+            <div className="flex flex-col items-start text-[#71717A]">
               <p
-                className={`text-xl font-semibold ${
+                className={`text-xl font-medium ${
                   selectedRole == "employer" ? "text-black" : ""
                 }`}
               >

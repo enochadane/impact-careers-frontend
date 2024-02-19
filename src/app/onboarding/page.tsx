@@ -36,7 +36,7 @@ export default function OnboardingPage() {
   const Step = Steps[currentStep];
 
   return (
-    <div className="flex justify-center h-screen">
+    <div className="flex justify-center h-screen S-Regular">
       <div className="w-[90%] mt-8 flex flex-col min-h-[95%]">
         <div>
           <Link
@@ -62,7 +62,7 @@ export default function OnboardingPage() {
               <Step />
             </div>
           </div>
-          <div className="flex flex-col mb-10">
+          <div className="flex flex-col p-6">
             <NavigationButtons
               hideBack={currentStep == 0}
               hideForward={currentStep == 5}

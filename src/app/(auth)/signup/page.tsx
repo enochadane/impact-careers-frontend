@@ -99,7 +99,7 @@ export default function Signup() {
   return (
     <div className="flex flex-col justify-center items-center min-h-full">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold">Create an account</h1>
+        <h1 className="text-2xl font-medium">Create an account</h1>
       </div>
       <form>
         <div>
@@ -223,19 +223,19 @@ export default function Signup() {
             verify={handleOptVerification}
           ></VerifyOtpModal>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<GoogleIcon />}
           >
             Continue with Google
           </Button>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<LinkedInIcon />}
           >
             Continue with LinkedIn
           </Button>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<FacebookIcon />}
           >
             Continue with Facebook

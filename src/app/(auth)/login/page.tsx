@@ -93,7 +93,7 @@ export default function Login() {
   return (
     <div className="flex flex-col justify-center items-center min-h-full">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold">Login to your account</h1>
+        <h1 className="text-2xl font-medium">Login to your account</h1>
       </div>
       <form>
         <div>
@@ -166,19 +166,19 @@ export default function Login() {
             verify={handleOptVerification}
           ></VerifyOtpModal>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<GoogleIcon />}
           >
             Continue with Google
           </Button>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<LinkedInIcon />}
           >
             Continue with LinkedIn
           </Button>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<FacebookIcon />}
           >
             Continue with Facebook
