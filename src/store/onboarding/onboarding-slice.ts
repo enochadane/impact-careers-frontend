@@ -10,7 +10,7 @@ import ICertification, {
 import IEducation, { emptyEducation } from "@/types/onboarding/education";
 
 const initialState: IOnboardingState = {
-  currentStep: 5,
+  currentStep: 0,
   generalInfo: {
     location: {
       country: "",
