@@ -96,9 +96,26 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
             <div>
               <SearchWithDropdown
                 options={[
-                  "Software Engineer",
-                  "Graphic Designer",
-                  "Logo Designer",
+                  "Software Engineering",
+                  "Graphic Design",
+                  "Translation and Localization",
+                  "Marketing and Advertising",
+                  "Healthcare and Medicine",
+                  "Education and Training",
+                  "Financial Services",
+                  "Hospitality and Tourism",
+                  "Real Estate and Property Management",
+                  "Automotive Industry",
+                  "Fashion and Apparel",
+                  "Entertainment and Media",
+                  "Information Technology (IT) Consulting",
+                  "Environmental Services",
+                  "Legal Services",
+                  "Manufacturing and Production",
+                  "Renewable Energy",
+                  "Food and Beverage",
+                  "Retail and E-commerce",
+                  "Agriculture and Farming",
                 ]}
                 selectedValue={currentExperience.industry}
                 placeholder="Select Industry"

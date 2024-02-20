@@ -56,7 +56,29 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
             <div className="mb-2">School</div>
             <div>
               <SearchWithDropdown
-                options={["MIT", "Harvard", "Princeton"]}
+                options={[
+                  "Harvard University",
+                  "Stanford University",
+                  "Massachusetts Institute of Technology (MIT)",
+                  "University of Oxford",
+                  "University of Cambridge",
+                  "University of California, Berkeley",
+                  "ETH Zurich - Swiss Federal Institute of Technology",
+                  "University of Tokyo",
+                  "National University of Singapore (NUS)",
+                  "Peking University",
+                  "University of Melbourne",
+                  "University of Cape Town",
+                  "McGill University",
+                  "University of Toronto",
+                  "University of Sao Paulo",
+                  "University of Cape Town",
+                  "Tsinghua University",
+                  "University of British Columbia",
+                  "London School of Economics and Political Science (LSE)",
+                  "University of Sydney",
+                  // Add more as needed
+                ].sort()}
                 selectedValue={currentEducation.school}
                 placeholder="Select school"
                 onChoose={(value) =>
