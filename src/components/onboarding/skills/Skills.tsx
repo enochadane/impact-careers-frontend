@@ -1,6 +1,6 @@
 "use client";
 
-import Chips from "./Chips";
+import Chips from "../Chips";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { addSkill, removeSkill } from "@/store/onboarding/onboarding-slice";
