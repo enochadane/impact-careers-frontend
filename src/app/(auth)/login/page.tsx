@@ -8,7 +8,7 @@ import toast from "react-hot-toast";
 
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setLoginEmail, setLoginRememberMe } from "@/store/auth/auth-slice";
-import OtpResponse from "@/types/auth/otp-response";
+import IOtpResponse from "@/types/auth/otp-response";
 import {
   useLoginUserMutation,
   useVerifyLoginOtpMutation,
@@ -79,13 +79,12 @@ export default function Login() {
       if (rememberMe) {
         var expirationDate = new Date();
         expirationDate.setMonth(expirationDate.getMonth() + 1); // Expires after one month
-        setCookie("jwtToken", (otpData as OtpResponse).token, {
+        setCookie("jwtToken", (otpData as IOtpResponse).accessToken, {
           expires: expirationDate,
         });
       } else {
-        setCookie("jwtToken", (otpData as OtpResponse).token);
+        setCookie("jwtToken", (otpData as IOtpResponse).accessToken);
       }
-
       router.push("/onboarding");
     }
   }, [isOtpSuccess, otpData, rememberMe, router]);

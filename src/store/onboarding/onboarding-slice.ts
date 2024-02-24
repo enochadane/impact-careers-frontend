@@ -1,25 +1,12 @@
-import { PayloadAction, createSlice } from "@reduxjs/toolkit";
-
-import IOnboardingState from "@/types/onboarding/onboarding-state";
-import IWorkExperience, {
-  emptyWorkExperience,
-} from "@/types/onboarding/work-experience";
-import ICertification, {
-  emptyCertification,
-} from "@/types/onboarding/certification";
-import IEducation, { emptyEducation } from "@/types/onboarding/education";
+import ICertification, { emptyCertification } from '@/types/onboarding/certification';
+import IEducation, { emptyEducation } from '@/types/onboarding/education';
+import IOnboardingState from '@/types/onboarding/onboarding-state';
+import IWorkExperience, { emptyWorkExperience } from '@/types/onboarding/work-experience';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 const initialState: IOnboardingState = {
   currentStep: 0,
-  generalInfo: {
-    location: {
-      country: "",
-      region: "",
-      city: "",
-    },
-    legallyAuthorized: undefined,
-    about: "",
-  },
+
   skills: [],
   workHistory: {
     experiences: [],
@@ -52,7 +39,7 @@ const onboardingSlice = createSlice({
   initialState,
   reducers: {
     /**
-     * Current step
+     * Common
      */
     stepBack(state) {
       state.currentStep--;
@@ -60,24 +47,7 @@ const onboardingSlice = createSlice({
     stepForward(state) {
       state.currentStep++;
     },
-    /**
-     * General Info
-     */
-    setCountry(state, action: PayloadAction<string>) {
-      state.generalInfo.location.country = action.payload;
-    },
-    setRegion(state, action: PayloadAction<string>) {
-      state.generalInfo.location.region = action.payload;
-    },
-    setCity(state, action: PayloadAction<string>) {
-      state.generalInfo.location.city = action.payload;
-    },
-    setLegallyAuthorized(state, action: PayloadAction<boolean>) {
-      state.generalInfo.legallyAuthorized = action.payload;
-    },
-    setAbout(state, action: PayloadAction<string>) {
-      state.generalInfo.about = action.payload;
-    },
+
     /**
      * Skills
      */
@@ -199,11 +169,6 @@ const onboardingSlice = createSlice({
 export const {
   stepBack,
   stepForward,
-  setLegallyAuthorized,
-  setAbout,
-  setCountry,
-  setRegion,
-  setCity,
   addSkill,
   removeSkill,
   addExperience,

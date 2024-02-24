@@ -10,3 +10,7 @@
   background-color: rgb(191, 191, 191);
   border-radius: 5px;
 }
+
+.generalinfo ::-webkit-scrollbar {
+  width: 0px;
+}

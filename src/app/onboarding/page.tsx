@@ -6,9 +6,7 @@ import Link from "next/link";
 import ProgressIndicator from "@/components/onboarding/ProgressIndicator";
 import NavigationButtons from "@/components/onboarding/NavigationButtons";
 
-import { useAppDispatch } from "@/store/hooks";
 import { useAppSelector } from "@/store/hooks";
-import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
 
 import GeneralInfo from "@/components/onboarding/general-info/GeneralInfo";
 import Skills from "@/components/onboarding/skills/Skills";
@@ -18,8 +16,6 @@ import Education from "@/components/onboarding/education/Education";
 import IdealJob from "@/components/onboarding/ideal-job/IdealJob";
 
 export default function OnboardingPage() {
-  const dispatch = useAppDispatch();
-
   const currentStep = useAppSelector(
     (state) => state.onboarding.currentStep
   ) as number;
@@ -36,9 +32,9 @@ export default function OnboardingPage() {
   const Step = Steps[currentStep];
 
   return (
-    <div className="flex justify-center h-screen S-Regular">
-      <div className="w-[90%] mt-8 flex flex-col min-h-[95%]">
-        <div>
+    <div className="flex justify-center h-screen w-screen overflow-hidden">
+      <div className="w-[90%] mt-8 flex flex-col h-full">
+        <div className="flex-none">
           <Link
             href="/"
             className="flex gap-4 items-center justify-start w-fit"
@@ -53,22 +49,12 @@ export default function OnboardingPage() {
           </Link>
         </div>
 
-        <div className="flex-1 w-full flex flex-col justify-between items-stretch h-full">
-          <div className="flex-1 h-full">
-            <div className="flex justify-center mt-6">
-              <ProgressIndicator currentStep={currentStep} />
-            </div>
-            <div className="w-full mt-10 flex-1">
-              <Step />
-            </div>
+        <div className="flex-1 w-full flex flex-col justify-between items-stretch h-full overflow-hidden">
+          <div className="flex-none flex justify-center mt-6">
+            <ProgressIndicator currentStep={currentStep} />
           </div>
-          <div className="flex flex-col p-6">
-            <NavigationButtons
-              hideBack={currentStep == 0}
-              hideForward={currentStep == 5}
-              onBackClick={() => dispatch(stepBack())}
-              onForwardClick={() => dispatch(stepForward())}
-            />
+          <div className="flex-1 w-full mt-10 overflow-hidden">
+            <Step />
           </div>
         </div>
       </div>

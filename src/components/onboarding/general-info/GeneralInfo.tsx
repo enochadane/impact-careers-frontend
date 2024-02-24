@@ -1,176 +1,159 @@
-import {
-  Country,
-  State,
-  City,
-  ICountry,
-  IState,
-  ICity,
-} from "country-state-city";
-
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
-
-import {
-  setLegallyAuthorized,
-  setAbout,
-  setCountry,
-  setRegion,
-  setCity,
-} from "@/store/onboarding/onboarding-slice";
-
-import SearchWithDropdown from "../../common/SearchWithDropdown";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  useGetGeneralInfoQuery,
+  useSetGeneralInfoMutation,
+  useUpdateGeneralInfoMutation,
+} from "@/store/onboarding/general-info/general-info-api";
+import {
+  setAbout,
+  setCity,
+  setCountry,
+  setLegallyAuthorized,
+  setRegion,
+} from "@/store/onboarding/general-info/general-info-slice";
+import { stepForward } from "@/store/onboarding/onboarding-slice";
+import { IGeneralInfoResponse } from "@/types/onboarding/general-info";
+
+import NavigationButtons from "../NavigationButtons";
+import About from "./About";
+import LegallyAuthorized from "./LegallyAuthorized";
+import Location from "./Location";
 
 export default function GeneralInfo() {
   const dispatch = useAppDispatch();
 
-  const country = useAppSelector(
-    (state) => state.onboarding.generalInfo.location.country
-  );
-  const region = useAppSelector(
-    (state) => state.onboarding.generalInfo.location.region
-  );
-  const city = useAppSelector(
-    (state) => state.onboarding.generalInfo.location.city
-  );
+  const country = useAppSelector((state) => state.generalInfo.location.country);
+  const region = useAppSelector((state) => state.generalInfo.location.region);
+  const city = useAppSelector((state) => state.generalInfo.location.city);
   const isLegallyAuthorized = useAppSelector(
-    (state) => state.onboarding.generalInfo.legallyAuthorized
+    (state) => state.generalInfo.legallyAuthorized
   );
-  const about = useAppSelector((state) => state.onboarding.generalInfo.about);
+  const about = useAppSelector((state) => state.generalInfo.about);
+  const [isFirstTime, setIsFirstTime] = useState<boolean>(false);
+  const [disableNextButton, setDisableNextButton] = useState(false);
 
-  const [countryOptions, setCountryOptions] = useState<ICountry[]>([]);
-  const [regionOptions, setRegionOptions] = useState<IState[]>([]);
-  const [cityOptions, setCityOptions] = useState<ICity[]>([]);
+  const {
+    data: generalInfoData,
+    isLoading: isGeneralInfoLoading,
+    isSuccess: generalInfoFetchedSuccesfully,
+    isError: generalInfoFetchedUnsuccesfully,
+    error: generalInfoLoadingError,
+  } = useGetGeneralInfoQuery({});
 
-  const getCountryCode = (name: string) => {
-    for (let i = 0; i < countryOptions.length; ++i) {
-      if (countryOptions[i].name == name) return countryOptions[i].isoCode;
+  const [
+    setGeneralInfo,
+    {
+      isLoading: isSettingInProgress,
+      isSuccess: isSettingSuccess,
+      isError: isSettingError,
+    },
+  ] = useSetGeneralInfoMutation();
+
+  const [
+    updateGeneralInfo,
+    {
+      isLoading: isUpdatingInProgress,
+      isSuccess: isUpdatingSuccess,
+      isError: isUpdatingError,
+    },
+  ] = useUpdateGeneralInfoMutation();
+
+  useEffect(() => {
+    if (generalInfoFetchedSuccesfully) {
+      const data = (generalInfoData as unknown as IGeneralInfoResponse)
+        .generalInfo;
+      dispatch(setCountry(data.currentCountry));
+      dispatch(setRegion(data.currentRegion));
+      dispatch(setCity(data.currentCity));
+      dispatch(setLegallyAuthorized(data.legallyAuthorized));
+      dispatch(setAbout(data.bio));
     }
-    return "";
-  };
-
-  const getStateCode = (name: string) => {
-    for (let i = 0; i < regionOptions.length; ++i) {
-      if (regionOptions[i].name == name) return regionOptions[i].isoCode;
+    if (
+      generalInfoFetchedUnsuccesfully &&
+      "status" in generalInfoLoadingError
+    ) {
+      if (generalInfoLoadingError.status == 404) {
+        setIsFirstTime(true);
+      }
     }
-    return "";
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    generalInfoData,
+    generalInfoFetchedSuccesfully,
+    generalInfoFetchedUnsuccesfully,
+    generalInfoLoadingError,
+  ]);
 
   useEffect(() => {
-    setCountryOptions(Country.getAllCountries());
-  }, []);
+    if (isSettingSuccess || isUpdatingSuccess) {
+      toast.success("Saved successfully!");
+      dispatch(stepForward());
+    }
+    if (isSettingError || isUpdatingError) {
+      toast.error("Error saving your data!");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSettingSuccess, isSettingError, isUpdatingSuccess, isUpdatingError]);
 
   useEffect(() => {
-    setRegionOptions(State.getStatesOfCountry(getCountryCode(country)));
-  }, [country]);
-
-  useEffect(() => {
-    setCityOptions(
-      City.getCitiesOfState(getCountryCode(country), getStateCode(region))
+    setDisableNextButton(
+      !(
+        country.length > 0 &&
+        region.length > 0 &&
+        city.length > 0 &&
+        typeof isLegallyAuthorized === "boolean" &&
+        about.length > 0
+      )
     );
-  }, [country, region]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [country, region, city, isLegallyAuthorized, about]);
 
   return (
-    <div className="w-full">
-      <div className="text-xl font-semibold mb-6">General Info</div>
-      <div>
-        <div className="font-medium text-lg mb-4">Location</div>
-        <div className="flex justify-between items-center gap-5">
-          <div className="flex-1">
-            <div className="mb-2">Country</div>
-            <SearchWithDropdown
-              placeholder="Select country"
-              selectedValue={country}
-              onChoose={(newCoutry: string) => dispatch(setCountry(newCoutry))}
-              options={countryOptions.map((country) => country.name)}
+    <>
+      {isGeneralInfoLoading ? (
+        <div className="h-full flex items-center justify-center text-xl">
+          Loading...
+        </div>
+      ) : (
+        <div className="w-full h-full overflow-hidden flex flex-col generalinfo">
+          <div className="flex-none text-xl font-semibold mb-6">
+            General Info
+          </div>
+          <div className="overflow-y-auto overflow-x-hidden">
+            <Location country={country} region={region} city={city} />
+            <LegallyAuthorized
+              isLegallyAuthorized={isLegallyAuthorized}
+              setIsLegallyAuthorized={(value) =>
+                dispatch(setLegallyAuthorized(value))
+              }
+            />
+            <About
+              about={about}
+              onChange={(newAbout) => dispatch(setAbout(newAbout))}
             />
           </div>
-
-          <div className="flex-1">
-            <div className="mb-2">Region</div>
-            <SearchWithDropdown
-              placeholder="Select region"
-              selectedValue={region}
-              onChoose={(newRegion: string) => dispatch(setRegion(newRegion))}
-              options={regionOptions.map((region) => region.name)}
-            />
-          </div>
-
-          <div className="flex-1">
-            <div className="mb-2">City</div>
-            <SearchWithDropdown
-              placeholder="Select city"
-              selectedValue={city}
-              onChoose={(newCity: string) => dispatch(setCity(newCity))}
-              options={cityOptions.map((city) => city.name)}
+          <div className="flex-none pb-6 mb-5">
+            <NavigationButtons
+              isInProgress={isSettingInProgress || isUpdatingInProgress}
+              hideBackButton={true}
+              disableNextButton={disableNextButton}
+              onNextClick={() => {
+                const data = {
+                  legallyAuthorized: isLegallyAuthorized!,
+                  bio: about,
+                  currentCountry: country,
+                  currentRegion: region,
+                  currentCity: city,
+                };
+                (isFirstTime ? setGeneralInfo : updateGeneralInfo)(data);
+              }}
             />
           </div>
         </div>
-      </div>
-
-      <div className="mt-10">
-        <div className="mb-2">
-          Are you legally authorized to work in the country where you are
-          applying?
-        </div>
-        <div>
-          <div
-            className="flex gap-2 items-center hover:cursor-pointer"
-            onClick={() => {
-              dispatch(setLegallyAuthorized(true));
-            }}
-          >
-            <div>
-              <div
-                className={`relative flex items-center w-fit h-fit p-[3px] rounded-full m-2 border-2 border-gray-400  ${
-                  isLegallyAuthorized == true && " border-primary-500"
-                }`}
-              >
-                <div
-                  className={`w-3 h-3 rounded-full ${
-                    isLegallyAuthorized == true && "bg-primary-700"
-                  }`}
-                ></div>
-              </div>
-            </div>
-            <div>Yes</div>
-          </div>
-          <div
-            className="flex gap-2 items-center hover:cursor-pointer "
-            onClick={() => {
-              dispatch(setLegallyAuthorized(false));
-            }}
-          >
-            <div>
-              <div
-                className={`relative flex items-center w-fit h-fit p-[3px] rounded-full m-2 border-2 border-gray-400  ${
-                  isLegallyAuthorized == false && " border-primary-500"
-                }`}
-              >
-                <div
-                  className={`w-3 h-3 rounded-full ${
-                    isLegallyAuthorized == false && "bg-primary-700"
-                  }`}
-                ></div>
-              </div>
-            </div>
-            <div>No</div>
-          </div>
-        </div>
-      </div>
-
-      <div className="">
-        <div className="my-4 font-medium text-lg">About you</div>
-        <div className="flex flex-col gap-1 w-full">
-          <textarea
-            rows={5}
-            className="border-2 border-gray-200 outline-none p-3 rounded-md w-full"
-            value={about}
-            onChange={(event) => dispatch(setAbout(event.target.value))}
-            placeholder="Add info about years of experience, industry, skills, achievements or previous job experiences"
-          ></textarea>
-          <div className="self-end text-gray-500">{about.length}/2000</div>
-        </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 }

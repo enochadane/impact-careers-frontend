@@ -1,18 +1,11 @@
 import IEducation from "./education";
 import ICertification from "./certification";
 import IWorkExperience from "./work-experience";
+import IGeneralInfo from "./general-info";
 
 export default interface IOnboardingState {
   currentStep: number;
-  generalInfo: {
-    location: {
-      country: string;
-      region: string;
-      city: string;
-    };
-    legallyAuthorized: boolean | undefined;
-    about: string;
-  };
+
   skills: string[];
   workHistory: {
     experiences: IWorkExperience[];
