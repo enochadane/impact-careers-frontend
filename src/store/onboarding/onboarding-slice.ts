@@ -1,21 +1,13 @@
-import ICertification, { emptyCertification } from '@/types/onboarding/certification';
-import IEducation, { emptyEducation } from '@/types/onboarding/education';
-import IOnboardingState from '@/types/onboarding/onboarding-state';
-import IWorkExperience, { emptyWorkExperience } from '@/types/onboarding/work-experience';
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import ICertification, {
+  emptyCertification,
+} from "@/types/onboarding/certification";
+import IEducation, { emptyEducation } from "@/types/onboarding/education";
+import IOnboardingState from "@/types/onboarding/onboarding-state";
+
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState: IOnboardingState = {
-  currentStep: 0,
-
-  skills: [],
-  workHistory: {
-    experiences: [],
-    editingExperienceIndex: 0,
-    modalExperience: emptyWorkExperience,
-    showDeleteModal: false,
-    showExperienceModal: false,
-    isModalEditing: false,
-  },
+  currentStep: 2,
   certification: {
     certifications: [],
     editingCertificationIndex: 0,
@@ -48,49 +40,6 @@ const onboardingSlice = createSlice({
       state.currentStep++;
     },
 
-    /**
-     * Skills
-     */
-    addSkill(state, action: PayloadAction<string>) {
-      state.skills.push(action.payload);
-    },
-    removeSkill(state, action: PayloadAction<string>) {
-      state.skills = state.skills.filter((skill) => skill != action.payload);
-    },
-    /**
-     *  Work History
-     */
-    addExperience(state) {
-      state.workHistory.experiences.push(state.workHistory.modalExperience);
-    },
-    editExperience(state) {
-      state.workHistory.experiences = state.workHistory.experiences.map(
-        (experience, index) =>
-          index == state.workHistory.editingExperienceIndex
-            ? state.workHistory.modalExperience
-            : experience
-      );
-    },
-    deleteExperience(state) {
-      state.workHistory.experiences = state.workHistory.experiences.filter(
-        (experience, index) => index != state.workHistory.editingExperienceIndex
-      );
-    },
-    setEditingExperienceIndex(state, action: PayloadAction<number>) {
-      state.workHistory.editingExperienceIndex = action.payload;
-    },
-    setModalExperience(state, action: PayloadAction<IWorkExperience>) {
-      state.workHistory.modalExperience = action.payload;
-    },
-    setShowDeleteExperienceModal(state, action: PayloadAction<boolean>) {
-      state.workHistory.showDeleteModal = action.payload;
-    },
-    setShowExperienceModal(state, action: PayloadAction<boolean>) {
-      state.workHistory.showExperienceModal = action.payload;
-    },
-    setIsExperienceModalEditing(state, action: PayloadAction<boolean>) {
-      state.workHistory.isModalEditing = action.payload;
-    },
     /**
      * Certification
      */
@@ -169,16 +118,7 @@ const onboardingSlice = createSlice({
 export const {
   stepBack,
   stepForward,
-  addSkill,
-  removeSkill,
-  addExperience,
-  editExperience,
-  deleteExperience,
-  setModalExperience,
-  setShowDeleteExperienceModal,
-  setEditingExperienceIndex,
-  setShowExperienceModal,
-  setIsExperienceModalEditing,
+
   addCertification,
   editCertification,
   deleteCertification,

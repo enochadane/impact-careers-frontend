@@ -62,9 +62,9 @@ export default function VerifyOtpModal({
             Enter the 6 digit code we have sent to your email
           </span>
         </div>
-        <div className="flex items-center justify-between gap-4 mx-auto min-w-max max-w-xs">
+        <div className="flex items-center justify-between gap-2 w-full px-2">
           {otpValues.map((value, index) => (
-            <div className="w-12 h-14" key={index}>
+            <div className="w-10 h-12 md:w-12 md:h-14" key={index}>
               <input
                 className="w-full h-full flex flex-col items-center justify-center text-center  outline-none rounded-xl border border-gray-200 text-lg bg-white focus:bg-gray-50 focus:ring-1 ring-primary-700 focus:placeholder-transparent"
                 maxLength={1}
@@ -77,9 +77,9 @@ export default function VerifyOtpModal({
             </div>
           ))}
         </div>
-        <div className="flex justify-between gap-6 min-w-max">
+        <div className="flex gap-6 w-full">
           <Button
-            className="mt-3 py-3 px-14 border-primary-700 text-primary-700 text-md font-semibold"
+            className="mt-3 py-3 flex-1 border-primary-700 text-primary-700 text-md font-semibold"
             onClick={() => {
               setOpen(false);
             }}
@@ -87,7 +87,7 @@ export default function VerifyOtpModal({
             Cancel
           </Button>
           <Button
-            className={`mt-3 w-full font-semibold text-md py-3 px-14
+            className={`mt-3 flex-1 font-semibold text-md py-3
             ${
               otpValues.every((value) => value)
                 ? "bg-primary-700 text-white hover:bg-primary-500"

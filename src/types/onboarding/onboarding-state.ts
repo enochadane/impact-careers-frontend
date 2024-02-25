@@ -1,20 +1,12 @@
 import IEducation from "./education";
 import ICertification from "./certification";
-import IWorkExperience from "./work-experience";
+import IWorkExperience from "./work-history";
 import IGeneralInfo from "./general-info";
 
 export default interface IOnboardingState {
   currentStep: number;
 
-  skills: string[];
-  workHistory: {
-    experiences: IWorkExperience[];
-    editingExperienceIndex: number;
-    modalExperience: IWorkExperience;
-    showDeleteModal: boolean;
-    showExperienceModal: boolean;
-    isModalEditing: boolean;
-  };
+
   certification: {
     certifications: ICertification[];
     editingCertificationIndex: number;

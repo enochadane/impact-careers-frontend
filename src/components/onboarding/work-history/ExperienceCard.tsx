@@ -1,4 +1,4 @@
-import IWorkExperience from "@/types/onboarding/work-experience";
+import IWorkExperience from "@/types/onboarding/work-history";
 import EditItemIcon from "@/components/onboarding/EditItemIcon";
 
 interface ExperienceCardProps extends React.ComponentProps<"div"> {

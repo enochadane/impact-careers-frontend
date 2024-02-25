@@ -16,18 +16,18 @@ export default interface IWorkExperience {
 }
 
 export const emptyWorkExperience: IWorkExperience = {
-  jobTitle: "",
-  companyName: "",
-  industry: "",
-  employmentType: "",
-  locationType: "",
+  jobTitle: "Hello",
+  companyName: "Hello",
+  industry: "Hello",
+  employmentType: "Hello",
+  locationType: "Hello",
   startDate: {
-    month: "",
-    year: "",
+    month: "Hello",
+    year: "Hello",
   },
   endDate: {
-    month: "",
-    year: "",
+    month: "Hello",
+    year: "Hello",
   },
-  description: "",
+  description: "Hello",
 };

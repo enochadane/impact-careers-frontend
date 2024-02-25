@@ -9,18 +9,20 @@ export default function AuthLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex justify-between max-h-screen overflow-hidden">
-      <div className="w-7/12 px-20 pt-8 border-none min-h-screen relative">
-        <Link href="/" className="flex gap-4 items-center justify-start w-fit">
-          <Image
-            src="/images/logo.svg"
-            alt="Impact AI logo"
-            width={40}
-            height={40}
-          ></Image>
-          <div className="text-[20px] font-medium">Impact AI</div>
-        </Link>
-
+    <div className="flex justify-center lg:justify-between h-screen">
+      <Link
+        href="/"
+        className="flex gap-4 items-center justify-start w-fit absolute top-3 left-8 lg:top-8 lg:left-20 z-10"
+      >
+        <Image
+          src="/images/logo.svg"
+          alt="Impact AI logo"
+          width={40}
+          height={40}
+        ></Image>
+        <div className="text-[20px] font-medium">Impact AI</div>
+      </Link>
+      <div className="w-7/12 px-20 pt-8 border-none min-h-screen relative hidden lg:block">
         <Image
           src="/images/auth/rectangle-gray.svg"
           alt="Hello"
@@ -77,7 +79,7 @@ export default function AuthLayout({
           className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 max-w-full max-h-full"
         />
       </div>
-      <div className="rounded-l-[32px] w-5/12 shadow-[0px_25px_30px_-12px_rgba(0,0,0,0.3)] ring-2 ring-gray-200 ring-opacity-50 -ml-18 bg-white relative">
+      <div className="lg:rounded-l-[32px] w-[80%] mt-20 lg:mt-[0] lg:w-5/12 lg:shadow-[0px_25px_30px_-12px_rgba(0,0,0,0.3)] lg:ring-2 ring-gray-200 ring-opacity-50 -ml-18 bg-white relative">
         {children}
       </div>
     </div>

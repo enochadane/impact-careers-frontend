@@ -2,18 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
-import ProgressIndicator from "@/components/onboarding/ProgressIndicator";
-import NavigationButtons from "@/components/onboarding/NavigationButtons";
-
-import { useAppSelector } from "@/store/hooks";
-
-import GeneralInfo from "@/components/onboarding/general-info/GeneralInfo";
-import Skills from "@/components/onboarding/skills/Skills";
-import WorkHistory from "@/components/onboarding/work-history/WorkHistory";
 import Certifications from "@/components/onboarding/certifications/Certifications";
 import Education from "@/components/onboarding/education/Education";
+import GeneralInfo from "@/components/onboarding/general-info/GeneralInfo";
 import IdealJob from "@/components/onboarding/ideal-job/IdealJob";
+import ProgressIndicator from "@/components/onboarding/ProgressIndicator";
+import Skills from "@/components/onboarding/skills/Skills";
+import WorkHistory from "@/components/onboarding/work-history/WorkHistory";
+import { useAppSelector } from "@/store/hooks";
 
 export default function OnboardingPage() {
   const currentStep = useAppSelector(
@@ -31,9 +29,28 @@ export default function OnboardingPage() {
 
   const Step = Steps[currentStep];
 
+  const [screenHeight, setScreenHeight] = useState<number>(window.innerHeight);
+
+  useEffect(() => {
+    function handleResize() {
+      const chromeHeight = window.outerHeight - window.innerHeight;
+      const newScreenHeight = window.innerHeight - chromeHeight;
+      setScreenHeight(newScreenHeight);
+    }
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   return (
-    <div className="flex justify-center h-screen w-screen overflow-hidden">
-      <div className="w-[90%] mt-8 flex flex-col h-full">
+    <div
+      className={`flex justify-center w-[100vw] overflow-hidden`}
+      style={{ height: screenHeight }}
+    >
+      <div className="w-[90%] pt-8 pb-2 flex flex-col h-full overflow-hidden">
         <div className="flex-none">
           <Link
             href="/"
@@ -50,10 +67,10 @@ export default function OnboardingPage() {
         </div>
 
         <div className="flex-1 w-full flex flex-col justify-between items-stretch h-full overflow-hidden">
-          <div className="flex-none flex justify-center mt-6">
+          <div className="flex-none md:flex md:justify-center mt-6 hidden">
             <ProgressIndicator currentStep={currentStep} />
           </div>
-          <div className="flex-1 w-full mt-10 overflow-hidden">
+          <div className="flex-1 w-full mt-10 h-full overflow-hidden">
             <Step />
           </div>
         </div>

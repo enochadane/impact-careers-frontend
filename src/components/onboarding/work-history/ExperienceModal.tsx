@@ -2,12 +2,11 @@
 
 import toast from "react-hot-toast";
 
-import Modal, { ModalProps } from "@/components/common/Modal";
 import Button from "@/components/common/Button";
 import Input from "@/components/common/Input";
+import Modal, { ModalProps } from "@/components/common/Modal";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
-import generateYearList from "@/utils/generate-year-list";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   addExperience,
@@ -15,17 +14,39 @@ import {
   setModalExperience,
   setShowDeleteExperienceModal,
   setShowExperienceModal,
-} from "@/store/onboarding/onboarding-slice";
+} from "@/store/onboarding/work-history/work-history-slice";
+import generateYearList from "@/utils/generate-year-list";
+
+const industryOptions = [
+  "Software Engineering",
+  "Graphic Design",
+  "Translation and Localization",
+  "Marketing and Advertising",
+  "Healthcare and Medicine",
+  "Education and Training",
+  "Financial Services",
+  "Hospitality and Tourism",
+  "Real Estate and Property Management",
+  "Automotive Industry",
+  "Fashion and Apparel",
+  "Entertainment and Media",
+  "Information Technology (IT) Consulting",
+  "Environmental Services",
+  "Legal Services",
+  "Manufacturing and Production",
+  "Renewable Energy",
+  "Food and Beverage",
+  "Retail and E-commerce",
+  "Agriculture and Farming",
+];
 
 export default function ExperienceModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
 
   const currentExperience = useAppSelector(
-    (state) => state.onboarding.workHistory.modalExperience
+    (state) => state.workHistory.modalExperience
   );
-  const isEditing = useAppSelector(
-    (state) => state.onboarding.workHistory.isModalEditing
-  );
+  const isEditing = useAppSelector((state) => state.workHistory.isModalEditing);
 
   const isExperienceCompleted = () => {
     return (
@@ -44,14 +65,14 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
 
   return (
     <Modal open={open} setOpen={setOpen}>
-      <div className="pt-2">
+      <div className="pt-2 overflow-hidden flex flex-col h-[550px] md:h-[630px] lg:h-[700px]">
         {/* Header */}
-        <div className="px-8 py-4 font-medium text-2xl mb-4 border-b-[1px] border-gray-200 flex items-center">
+        <div className="flex-none px-8 py-4 font-medium text-2xl mb-4 border-b-[1px] border-gray-200 flex items-center">
           {isEditing ? "Edit" : "Add"} Experience
         </div>
 
         {/* Main Content */}
-        <div className="px-8 max-h-[550px] overflow-y-auto font-normal">
+        <div className="flex-1 px-8 overflow-y-auto font-normal">
           {/* Job Title */}
           <div className="my-4">
             <div className="mb-2">Job title</div>
@@ -95,28 +116,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
             <div className="mb-2">Industry</div>
             <div>
               <SearchWithDropdown
-                options={[
-                  "Software Engineering",
-                  "Graphic Design",
-                  "Translation and Localization",
-                  "Marketing and Advertising",
-                  "Healthcare and Medicine",
-                  "Education and Training",
-                  "Financial Services",
-                  "Hospitality and Tourism",
-                  "Real Estate and Property Management",
-                  "Automotive Industry",
-                  "Fashion and Apparel",
-                  "Entertainment and Media",
-                  "Information Technology (IT) Consulting",
-                  "Environmental Services",
-                  "Legal Services",
-                  "Manufacturing and Production",
-                  "Renewable Energy",
-                  "Food and Beverage",
-                  "Retail and E-commerce",
-                  "Agriculture and Farming",
-                ]}
+                options={industryOptions}
                 selectedValue={currentExperience.industry}
                 placeholder="Select Industry"
                 onChoose={(value) =>
@@ -132,7 +132,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
           </div>
 
           {/* Employment and location type */}
-          <div className="flex justify-between gap-6 my-4">
+          <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
             <div className="flex-1">
               <div className="mb-2">Employment type</div>
               <div>
@@ -172,7 +172,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
           </div>
 
           {/* Start and End Date */}
-          <div className="flex justify-between gap-6 my-4">
+          <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
             <div className="flex-1">
               <div className="mb-2">Start date</div>
               <div className="flex gap-2">
@@ -278,11 +278,11 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
         </div>
 
         {/* Footer Buttons */}
-        <div className="flex justify-between items-center p-4">
-          <div>
+        <div className="flex-none flex justify-between items-center p-4">
+          <div className="flex-1">
             {isEditing && (
               <Button
-                className={`mt-3 ml-4 font-semibold text-md  outline-none ${" text-primary-900 "}`}
+                className={`mt-3 ml-4 font-semibold text-md hidden md:block outline-none ${" text-primary-900 "}`}
                 onClick={() => {
                   dispatch(setShowDeleteExperienceModal(true));
                   dispatch(setShowExperienceModal(false));
@@ -293,9 +293,9 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
             )}
           </div>
 
-          <div className="flex justify-between gap-6 min-w-max">
+          <div className="flex-1 w-full  flex justify-between items-center gap-2 md:gap-6">
             <Button
-              className="mt-3 py-3 px-14 border-primary-700 text-primary-700 text-md font-semibold"
+              className="flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold"
               onClick={() => {
                 setOpen(false);
               }}
@@ -303,7 +303,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
               Cancel
             </Button>
             <Button
-              className={`mt-3 w-full font-semibold text-md py-3 px-14
+              className={`flex-1 mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap
             ${
               isExperienceCompleted()
                 ? "bg-primary-700 text-white hover:bg-primary-500"

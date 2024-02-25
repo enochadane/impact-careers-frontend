@@ -16,12 +16,12 @@ export default function NavigationButtons({
   onNextClick: () => void;
 }) {
   return (
-    <div className="flex justify-between items-center">
+    <div className="flex justify-between items-center h-[80px]">
       <div>
         <Button
           className={`mt-3 font-bold text-md  outline-none
       ${" text-primary-900 "}
-      ${hideBackButton && "hidden"}
+      ${hideBackButton && "invisible"}
       `}
           onClick={onBackClick}
         >
@@ -31,8 +31,6 @@ export default function NavigationButtons({
       <div>
         <Button
           className={`mt-3 font-semibold text-md h-[50px] min-w-[190px]
-          
-      
       ${
         !disableNextButton
           ? "bg-primary-700 text-white hover:bg-primary-500"

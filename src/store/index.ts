@@ -1,17 +1,21 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore } from "@reduxjs/toolkit";
 
-import { authApiSlice } from './auth/auth-api';
-import authSlice from './auth/auth-slice';
-import { userApiSlice } from './auth/user-api';
-import { generalInfoApiSlice } from './onboarding/general-info/general-info-api';
-import generalInfoSlice from './onboarding/general-info/general-info-slice';
-import onboardingSlice from './onboarding/onboarding-slice';
+import { authApiSlice } from "./auth/auth-api";
+import authSlice from "./auth/auth-slice";
+import { userApiSlice } from "./auth/user-api";
+import workHistorySlice from "./onboarding/work-history/work-history-slice";
+import { generalInfoApiSlice } from "./onboarding/general-info/general-info-api";
+import generalInfoSlice from "./onboarding/general-info/general-info-slice";
+import onboardingSlice from "./onboarding/onboarding-slice";
+import skillsSlice from "./onboarding/skills/skills-slice";
 
 export const store = configureStore({
   reducer: {
     auth: authSlice.reducer,
     onboarding: onboardingSlice.reducer,
     generalInfo: generalInfoSlice.reducer,
+    workHistory: workHistorySlice.reducer,
+    skills: skillsSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,
     [userApiSlice.reducerPath]: userApiSlice.reducer,
     [generalInfoApiSlice.reducerPath]: generalInfoApiSlice.reducer,

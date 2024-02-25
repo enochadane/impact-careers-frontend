@@ -119,21 +119,23 @@ export default function GeneralInfo() {
         </div>
       ) : (
         <div className="w-full h-full overflow-hidden flex flex-col generalinfo">
-          <div className="flex-none text-xl font-semibold mb-6">
-            General Info
-          </div>
-          <div className="overflow-y-auto overflow-x-hidden">
-            <Location country={country} region={region} city={city} />
-            <LegallyAuthorized
-              isLegallyAuthorized={isLegallyAuthorized}
-              setIsLegallyAuthorized={(value) =>
-                dispatch(setLegallyAuthorized(value))
-              }
-            />
-            <About
-              about={about}
-              onChange={(newAbout) => dispatch(setAbout(newAbout))}
-            />
+          <div className="flex-1 flex flex-col overflow-hidden">
+            <div className="flex-none text-xl font-semibold mb-6">
+              General Info
+            </div>
+            <div className="flex-1 overflow-y-auto overflow-x-hidden">
+              <Location country={country} region={region} city={city} />
+              <LegallyAuthorized
+                isLegallyAuthorized={isLegallyAuthorized}
+                setIsLegallyAuthorized={(value) =>
+                  dispatch(setLegallyAuthorized(value))
+                }
+              />
+              <About
+                about={about}
+                onChange={(newAbout) => dispatch(setAbout(newAbout))}
+              />
+            </div>
           </div>
           <div className="flex-none pb-6 mb-5">
             <NavigationButtons
