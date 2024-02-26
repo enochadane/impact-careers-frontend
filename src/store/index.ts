@@ -1,14 +1,15 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { configureStore } from '@reduxjs/toolkit';
 
-import { authApiSlice } from "./auth/auth-api";
-import authSlice from "./auth/auth-slice";
-import { userApiSlice } from "./auth/user-api";
-import { skillsApiSlice } from "./onboarding/skills/skills-api";
-import workHistorySlice from "./onboarding/work-history/work-history-slice";
-import { generalInfoApiSlice } from "./onboarding/general-info/general-info-api";
-import generalInfoSlice from "./onboarding/general-info/general-info-slice";
-import onboardingSlice from "./onboarding/onboarding-slice";
-import skillsSlice from "./onboarding/skills/skills-slice";
+import { authApiSlice } from './auth/auth-api';
+import authSlice from './auth/auth-slice';
+import { userApiSlice } from './auth/user-api';
+import { generalInfoApiSlice } from './onboarding/general-info/general-info-api';
+import generalInfoSlice from './onboarding/general-info/general-info-slice';
+import onboardingSlice from './onboarding/onboarding-slice';
+import { skillsApiSlice } from './onboarding/skills/skills-api';
+import skillsSlice from './onboarding/skills/skills-slice';
+import { workHistoryApiSlice } from './onboarding/work-history/work-history-api';
+import workHistorySlice from './onboarding/work-history/work-history-slice';
 
 export const store = configureStore({
   reducer: {
@@ -21,13 +22,15 @@ export const store = configureStore({
     [userApiSlice.reducerPath]: userApiSlice.reducer,
     [generalInfoApiSlice.reducerPath]: generalInfoApiSlice.reducer,
     [skillsApiSlice.reducerPath]: skillsApiSlice.reducer,
+    [workHistoryApiSlice.reducerPath]: workHistoryApiSlice.reducer,
   },
   middleware: (getDefaultMiddleware) => {
     return getDefaultMiddleware().concat(
       authApiSlice.middleware,
       userApiSlice.middleware,
       generalInfoApiSlice.middleware,
-      skillsApiSlice.middleware
+      skillsApiSlice.middleware,
+      workHistoryApiSlice.middleware
     );
   },
 });

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { useEffect } from "react";
 import toast from "react-hot-toast";
 
 import Button from "@/components/common/Button";
@@ -9,12 +11,20 @@ import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
+  usePostExperienceMutation,
+  useUpdateExperienceMutation,
+} from "@/store/onboarding/work-history/work-history-api";
+import {
   addExperience,
   editExperience,
   setModalExperience,
   setShowDeleteExperienceModal,
   setShowExperienceModal,
 } from "@/store/onboarding/work-history/work-history-slice";
+import IWorkExperience, {
+  IPostExperienceResponse,
+  IWorkExperienceDateFormated,
+} from "@/types/onboarding/work-history";
 import generateYearList from "@/utils/generate-year-list";
 
 const industryOptions = [
@@ -62,6 +72,71 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
       currentExperience.description
     );
   };
+
+  // Helper functions
+  const stringToDate = (month: string, year: string) => {
+    return new Date(parseInt(year), monthsOfYear.indexOf(month), 1);
+  };
+
+  const experienceDateFormatter = (
+    experience: IWorkExperience
+  ): IWorkExperienceDateFormated => {
+    return {
+      ...experience,
+      startDate: stringToDate(
+        experience.startDate.month,
+        experience.startDate.year
+      ),
+      endDate: stringToDate(experience.endDate.month, experience.endDate.year),
+    };
+  };
+
+  const [
+    postExperience,
+    {
+      data: postExperienceData,
+      isSuccess: isPostExperienceSuccess,
+      isError: isPostExperienceError,
+      isLoading: isPostExperienceLoading,
+    },
+  ] = usePostExperienceMutation();
+
+  const [
+    updateExperience,
+    {
+      isSuccess: isUpdateExperienceSuccess,
+      isError: isUpdateExperienceError,
+      isLoading: isUpdateExperienceLoading,
+    },
+  ] = useUpdateExperienceMutation();
+
+  useEffect(() => {
+    if (isPostExperienceSuccess) {
+      if (postExperienceData) {
+        const data = (postExperienceData as IPostExperienceResponse)
+          .workHistory;
+        dispatch(addExperience({ ...currentExperience, id: data.id }));
+      }
+      toast.success("Added successfully!");
+      dispatch(setShowExperienceModal(false));
+    }
+    if (isPostExperienceError) {
+      toast.error("Error adding work experience");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPostExperienceError, isPostExperienceSuccess, postExperienceData]);
+
+  useEffect(() => {
+    if (isUpdateExperienceSuccess) {
+      dispatch(editExperience({ ...currentExperience }));
+      toast.success("Edited successfully!");
+      dispatch(setShowExperienceModal(false));
+    }
+    if (isUpdateExperienceError) {
+      toast.error("Error editing work experience");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isUpdateExperienceSuccess, isUpdateExperienceError]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -295,7 +370,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
 
           <div className="flex-1 w-full  flex justify-between items-center gap-2 md:gap-6">
             <Button
-              className="flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold"
+              className="flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]"
               onClick={() => {
                 setOpen(false);
               }}
@@ -303,7 +378,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
               Cancel
             </Button>
             <Button
-              className={`flex-1 mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap
+              className={`flex-1 mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap h-[50px]
             ${
               isExperienceCompleted()
                 ? "bg-primary-700 text-white hover:bg-primary-500"
@@ -313,17 +388,22 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
               disabled={!isExperienceCompleted()}
               onClick={(event) => {
                 if (isEditing) {
-                  dispatch(editExperience());
-                  toast.success("Edits saved successfully");
-                  dispatch(setShowExperienceModal(false));
+                  updateExperience(experienceDateFormatter(currentExperience));
                 } else {
-                  dispatch(addExperience());
-                  toast.success("Saved successfully");
-                  dispatch(setShowExperienceModal(false));
+                  postExperience(experienceDateFormatter(currentExperience));
                 }
               }}
             >
-              Save {isEditing && "Edits"}
+              {isPostExperienceLoading || isUpdateExperienceLoading ? (
+                <Image
+                  src="/images/auth/EllipsisLoading.gif"
+                  alt=""
+                  width={35}
+                  height={35}
+                />
+              ) : (
+                <>Save {isEditing && "Edits"}</>
+              )}
             </Button>
           </div>
         </div>

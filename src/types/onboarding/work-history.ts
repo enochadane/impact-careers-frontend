@@ -1,4 +1,5 @@
 export default interface IWorkExperience {
+  id: string;
   jobTitle: string;
   companyName: string;
   industry: string;
@@ -16,18 +17,43 @@ export default interface IWorkExperience {
 }
 
 export const emptyWorkExperience: IWorkExperience = {
-  jobTitle: "Hello",
-  companyName: "Hello",
-  industry: "Hello",
-  employmentType: "Hello",
-  locationType: "Hello",
+  id: "",
+  jobTitle: "",
+  companyName: "",
+  industry: "",
+  employmentType: "",
+  locationType: "",
   startDate: {
-    month: "Hello",
-    year: "Hello",
+    month: "",
+    year: "",
   },
   endDate: {
-    month: "Hello",
-    year: "Hello",
+    month: "",
+    year: "",
   },
-  description: "Hello",
+  description: "",
 };
+
+export interface IWorkExperienceDateFormated {
+  id: string;
+  jobTitle: string;
+  companyName: string;
+  industry: string;
+  employmentType: string;
+  locationType: string;
+  startDate: Date;
+  endDate: Date;
+  description: string;
+}
+
+export interface IGetExperiencesResponse {
+  workHistories: IWorkExperienceDateFormated[];
+}
+
+export interface IPostExperienceResponse {
+  workHistory: IWorkExperienceDateFormated;
+}
+
+export interface IEditExperienceResponse {
+  updatedWorkHistory: IWorkExperienceDateFormated;
+}

@@ -16,14 +16,15 @@ const workHistorySlice = createSlice({
   name: "onboarding/work-history",
   initialState,
   reducers: {
-    addExperience(state) {
-      state.experiences.push(state.modalExperience);
+    setExperiences(state, action: PayloadAction<IWorkExperience[]>) {
+      state.experiences = action.payload;
     },
-    editExperience(state) {
+    addExperience(state, action: PayloadAction<IWorkExperience>) {
+      state.experiences.push(action.payload);
+    },
+    editExperience(state, action: PayloadAction<IWorkExperience>) {
       state.experiences = state.experiences.map((experience, index) =>
-        index == state.editingExperienceIndex
-          ? state.modalExperience
-          : experience
+        index == state.editingExperienceIndex ? action.payload : experience
       );
     },
     deleteExperience(state) {
@@ -50,6 +51,7 @@ const workHistorySlice = createSlice({
 });
 
 export const {
+  setExperiences,
   addExperience,
   editExperience,
   deleteExperience,

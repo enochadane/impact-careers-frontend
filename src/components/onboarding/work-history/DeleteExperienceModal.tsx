@@ -1,17 +1,44 @@
 "use client";
 
+import Image from "next/image";
 import toast from "react-hot-toast";
 
-import { useAppDispatch } from "@/store/hooks";
+import Button from "@/components/common/Button";
+import Modal, { ModalProps } from "@/components/common/Modal";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useDeleteExperienceMutation } from "@/store/onboarding/work-history/work-history-api";
 import {
-  deleteExperience,
+  deleteExperience as deleteExperienceState,
   setShowDeleteExperienceModal,
 } from "@/store/onboarding/work-history/work-history-slice";
-import Modal, { ModalProps } from "@/components/common/Modal";
-import Button from "@/components/common/Button";
+import { useEffect } from "react";
 
 export default function DeleteExperienceModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
+  const experience = useAppSelector(
+    (state) => state.workHistory.modalExperience
+  );
+
+  const [
+    deleteExperience,
+    {
+      isSuccess: isDeleteExperienceSuccess,
+      isError: isDeleteExperienceError,
+      isLoading: isDeleteExperienceLoading,
+    },
+  ] = useDeleteExperienceMutation();
+
+  useEffect(() => {
+    if (isDeleteExperienceSuccess) {
+      dispatch(deleteExperienceState());
+      dispatch(setShowDeleteExperienceModal(false));
+      toast.success("Experience deleted");
+    }
+    if (isDeleteExperienceError) {
+      dispatch(setShowDeleteExperienceModal(false));
+      toast.error("Couldn't delete");
+    }
+  }, [isDeleteExperienceSuccess, isDeleteExperienceError]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -25,7 +52,7 @@ export default function DeleteExperienceModal({ open, setOpen }: ModalProps) {
         <div className="text-gray-500">This action cannot be undone</div>
         <div className="flex justify-between gap-6 mt-6">
           <Button
-            className="mt-3 py-3 px-14 border-primary-700 text-primary-700 text-md font-semibold"
+            className="mt-3 py-3 px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]"
             onClick={() => {
               setOpen(false);
             }}
@@ -33,14 +60,19 @@ export default function DeleteExperienceModal({ open, setOpen }: ModalProps) {
             Cancel
           </Button>
           <Button
-            className={`mt-3 w-full font-semibold text-md py-3 px-14 bg-primary-700 text-white hover:bg-primary-500`}
-            onClick={() => {
-              dispatch(deleteExperience());
-              dispatch(setShowDeleteExperienceModal(false));
-              toast.success("Experience deleted");
-            }}
+            className={`mt-3 font-semibold text-md py-3 px-14 bg-primary-700 text-white hover:bg-primary-500 h-[50px]`}
+            onClick={() => deleteExperience(experience.id)}
           >
-            Delete
+            {isDeleteExperienceLoading ? (
+              <Image
+                src="/images/auth/EllipsisLoading.gif"
+                alt=""
+                width={35}
+                height={35}
+              />
+            ) : (
+              <span>Delete</span>
+            )}
           </Button>
         </div>
       </div>
