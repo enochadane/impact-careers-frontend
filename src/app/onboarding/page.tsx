@@ -29,7 +29,7 @@ export default function OnboardingPage() {
 
   const Step = Steps[currentStep];
 
-  const [screenHeight, setScreenHeight] = useState<number>(window.innerHeight);
+  const [screenHeight, setScreenHeight] = useState<number>();
 
   useEffect(() => {
     function handleResize() {
