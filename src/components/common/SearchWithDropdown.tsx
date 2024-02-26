@@ -1,51 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import Input from "./Input";
+
+export interface SearchWithDropdownProps extends React.ComponentProps<"div"> {
+  options: string[];
+  placeholder: string;
+  selectedValue: string;
+  onChoose: (value: string) => void;
+  showIcon?: boolean;
+}
 
 export default function SearchWithDropdown({
   options,
-  showIcon = true,
-  selectedValue,
-  onChange,
   placeholder,
-  handleKeyPress,
-}: {
-  options: string[];
-  showIcon?: boolean;
-  selectedValue: string;
-  onChange: (value: string) => void;
-  placeholder: string;
-  handleKeyPress?: (event: any) => void;
-}) {
-  const [focused, setFocused] = useState(false);
+  selectedValue,
+  onChoose,
+  showIcon = true,
+}: SearchWithDropdownProps) {
+  const [focused, setFocused] = useState<boolean>(false);
+  const [inputValue, setInputValue] = useState<string>("");
+  const [filteredOptions, setFilteredOptions] = useState<string[]>(options);
+
+  useEffect(() => {
+    setInputValue(selectedValue);
+  }, [selectedValue]);
+
+  useEffect(() => {
+    setFilteredOptions(
+      options.filter((option) =>
+        option.toLowerCase().includes(inputValue.toLowerCase())
+      )
+    );
+  }, [inputValue, options]);
 
   return (
-    <div className="relative">
-      <div
-        onClick={() => {
-          setFocused(true);
-        }}
-        onBlur={() => {
-          setFocused(false);
-        }}
-      >
-        <input
-          type="text"
+    <div className="relative w-full">
+      <div onClick={() => setFocused(true)} onBlur={() => setFocused(false)}>
+        <Input
           placeholder={placeholder}
-          className={`w-full rounded-md outline-none border-[1px] border-gray-300 p-2 ${
-            focused && "border-primary-700"
-          }`}
-          value={selectedValue}
-          onChange={(event) => onChange(event.target.value)}
-          onKeyPress={(event) => {
-            setFocused(false);
-            if (handleKeyPress) handleKeyPress(event);
-          }} // Attach the event handler to the onKeyPress event
+          autoComplete="off"
+          value={inputValue}
+          onChange={(event) => setInputValue(event.target.value)}
+          onFocus={() => setFocused(true)}
         />
         {showIcon && (
           <div
-            className={`flex absolute inset-y-0 right-2 items-center pl-3 pointer-events-none transition-transform duration-600 
-        ${focused && "rotate-180 transform translate-x-1/4"}`}
+            className={`flex absolute inset-y-0 right-2 items-center pl-3 pointer-events-none transition-transform duration-600 ${
+              focused && "rotate-180 transform translate-x-1/4"
+            }`}
           >
             <svg
               width="24"
@@ -72,27 +76,19 @@ export default function SearchWithDropdown({
       </div>
 
       {/* Dropdown on focus */}
-
       <ul
-        className={`flex flex-col absolute z-10 shadow-lg border-2 border-gray-200 bg-white rounded-lg text-base overflow-y-auto max-h-64 w-full overflow-x-hidden
-        ${!focused && "invisible"}`}
+        className={`flex flex-col absolute z-50 shadow-lg border-2 border-gray-200 bg-white rounded-lg text-base overflow-y-auto max-h-64 w-full overflow-x-hidden
+        ${(!focused || filteredOptions.length == 0) && "hidden"}`}
       >
-        {options
-          .filter((option) =>
-            option.toLowerCase().includes(selectedValue.toLowerCase())
-          )
-          .map((option, index) => (
-            <button
-              className="hover:cursor-pointer hover:bg-primary-50 px-3 py-2 text-gray-700 text-left"
-              key={index}
-              onClick={() => {
-                onChange(option);
-                console.log("calling here");
-              }}
-            >
-              {option}
-            </button>
-          ))}
+        {filteredOptions.map((option, index) => (
+          <li
+            className="hover:cursor-pointer hover:bg-gray-100 px-3 py-2 text-gray-700 text-left"
+            key={index}
+            onMouseDown={() => onChoose(option)}
+          >
+            {option}
+          </li>
+        ))}
       </ul>
     </div>
   );

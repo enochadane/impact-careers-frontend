@@ -1,59 +1,43 @@
 "use client";
 
-import { useState, useEffect } from "react";
-
 import Link from "next/link";
 import Image from "next/image";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-
-import { setCookie } from "@/utils/cookie";
-
-/*
-
-
-*/
-
 import toast from "react-hot-toast";
 
-import Button from "@/components/common/Button";
-import InputField from "@/components/auth/InputField";
-import VerifyOtpModal from "@/components/auth/VerifyOtpModal";
-
-import validateEmail from "@/utils/email-validator";
-
-// import {
-//   GOOGLE_OAUTH_URL,
-//   FACEBOOK_OAUTH_URL,
-//   LINKEDIN_OAUTH_URL,
-// } from "@/lib/auth";
-
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { setLoginEmail, setLoginRememberMe } from "@/store/auth/auth-slice";
+import IOtpResponse from "@/types/auth/otp-response";
 import {
   useLoginUserMutation,
   useVerifyLoginOtpMutation,
 } from "@/store/auth/auth-api";
 
+import { setCookie } from "@/utils/cookie";
+import validateEmail from "@/utils/email-validator";
+
+import Button from "@/components/common/Button";
+import InputField from "@/components/auth/InputField";
+import VerifyOtpModal from "@/components/auth/VerifyOtpModal";
 import GoogleIcon from "@/components/auth/Icons/GoogleIcon";
 import LinkedInIcon from "@/components/auth/Icons/LinkedInIcon";
 import FacebookIcon from "@/components/auth/Icons/FacebookIcon";
-import OtpResponse from "@/types/auth/otp-response";
 
-export default function Signup() {
-  const [email, setEmail] = useState<string>();
-  const [rememberMe, setRememberMe] = useState<boolean>(false);
-
-  const [showOtpVerification, setShowOtpVerification] = useState(false);
-
+export default function Login() {
   const router = useRouter();
+  const dispatch = useAppDispatch();
 
-  const handleEmailChange = (newEmail: string) => {
-    setEmail(newEmail);
-  };
+  const email = useAppSelector((state) => state.auth.login.email);
+  const rememberMe = useAppSelector((state) => state.auth.login.rememberMe);
+
+  const [isEmailValid, setIsEmailValid] = useState(true);
+  const [showOtpVerification, setShowOtpVerification] = useState(false);
 
   const [
     loginUser,
     {
       isSuccess: isLoginSuccess,
-      error: loginError,
       isError: isLoginError,
       isLoading: isLoginLoading,
     },
@@ -64,23 +48,22 @@ export default function Signup() {
     {
       data: otpData,
       isSuccess: isOtpSuccess,
-      error: otpError,
       isError: isOtpError,
       isLoading: isOtpLoading,
     },
   ] = useVerifyLoginOtpMutation();
 
-  const handleUserLogin = async () => {
-    await loginUser({
-      email: email!,
+  const handleUserLogin = () => {
+    loginUser({
+      email: email,
     });
   };
 
   const handleOptVerification = (otpValues: string[]) => {
     const otp = otpValues.join("");
     verifyLoginOtp({
-      email: email!,
-      otp: otp!,
+      email: email,
+      otp: otp,
     });
   };
 
@@ -96,24 +79,22 @@ export default function Signup() {
       if (rememberMe) {
         var expirationDate = new Date();
         expirationDate.setMonth(expirationDate.getMonth() + 1); // Expires after one month
-        setCookie("jwtToken", (otpData as OtpResponse).token, {
+        setCookie("jwtToken", (otpData as IOtpResponse).accessToken, {
           expires: expirationDate,
         });
       } else {
-        setCookie("jwtToken", (otpData as OtpResponse).token);
+        setCookie("jwtToken", (otpData as IOtpResponse).accessToken);
       }
-
       router.push("/onboarding");
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOtpSuccess, otpData]);
+  }, [isOtpSuccess, otpData, rememberMe, router]);
 
   return (
     <div className="flex flex-col justify-center items-center min-h-full">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold">Login to your account</h1>
+        <h1 className="text-2xl font-medium">Login to your account</h1>
       </div>
-      <form action="">
+      <form>
         <div>
           <InputField
             placeholder="Enter your email"
@@ -121,8 +102,12 @@ export default function Signup() {
             id="email"
             type="email"
             value={email}
-            isValid={email == undefined || validateEmail(email)}
-            onChange={(event) => handleEmailChange(event.target.value)}
+            isValid={isEmailValid}
+            onFocus={() => setIsEmailValid(validateEmail(email))}
+            onChange={(event) => {
+              dispatch(setLoginEmail(event.target.value));
+              setIsEmailValid(validateEmail(event.target.value));
+            }}
           />
           <div className="text-red-500 italic mt-3">
             {(isLoginError || isOtpError) &&
@@ -132,7 +117,7 @@ export default function Signup() {
         <div
           className="flex items-center gap-2 my-4"
           role="button"
-          onClick={() => setRememberMe(!rememberMe)}
+          onClick={() => dispatch(setLoginRememberMe(!rememberMe))}
         >
           <Image
             src={`${
@@ -151,12 +136,12 @@ export default function Signup() {
             className={`mt-3 w-full font-bold text-md
             ${!(isLoginLoading || isOtpLoading) && "py-3"}
             ${
-              email && email.length
+              email && validateEmail(email)
                 ? "bg-primary-700 text-white hover:bg-primary-500"
-                : "bg-gray-100 text-gray-400 outline-none cursor-auto"
+                : "bg-gray-100 text-gray-400 outline-none cursor-not-allowed"
             }
             `}
-            disabled={!email}
+            disabled={!(email && validateEmail(email))}
             onClick={(event) => {
               event.preventDefault();
               handleUserLogin();
@@ -180,32 +165,20 @@ export default function Signup() {
             verify={handleOptVerification}
           ></VerifyOtpModal>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<GoogleIcon />}
-            onClick={(event) => {
-              event.preventDefault();
-              // window.location.href = GOOGLE_OAUTH_URL;
-            }}
           >
             Continue with Google
           </Button>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<LinkedInIcon />}
-            onClick={(event) => {
-              event.preventDefault();
-              // window.location.href = LINKEDIN_OAUTH_URL;
-            }}
           >
             Continue with LinkedIn
           </Button>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<FacebookIcon />}
-            onClick={(event) => {
-              event.preventDefault();
-              // window.location.href = FACEBOOK_OAUTH_URL;
-            }}
           >
             Continue with Facebook
           </Button>

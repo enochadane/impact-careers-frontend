@@ -1,53 +1,55 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+
 import Button from "@/components/common/Button";
 import InputField from "@/components/auth/InputField";
 import VerifyOtpModal from "@/components/auth/VerifyOtpModal";
-import {
-  useSignupUserMutation,
-  useVerifySignupOtpMutation,
-} from "@/store/auth/auth-api";
-
-import SignupResponse from "@/types/auth/signup-response";
-
-import toast from "react-hot-toast";
-
-// import {
-//   GOOGLE_OAUTH_URL,
-//   FACEBOOK_OAUTH_URL,
-//   LINKEDIN_OAUTH_URL,
-// } from "@/lib/auth";
-
 import GoogleIcon from "@/components/auth/Icons/GoogleIcon";
 import LinkedInIcon from "@/components/auth/Icons/LinkedInIcon";
 import FacebookIcon from "@/components/auth/Icons/FacebookIcon";
 
+import SignupResponse from "@/types/auth/signup-response";
+import { useAppSelector, useAppDispatch } from "@/store/hooks";
+import {
+  useSignupUserMutation,
+  useVerifySignupOtpMutation,
+} from "@/store/auth/auth-api";
+import {
+  setSignupFirstName,
+  setSignupEmail,
+  setSignupLastName,
+  setSignupAgreedToTerms,
+} from "@/store/auth/auth-slice";
+
 import validateEmail from "@/utils/email-validator";
 
 export default function Signup() {
-  const [firstName, setFirstName] = useState<string>();
-  const [lastName, setlastName] = useState<string>();
-  const [email, setEmail] = useState<string>();
-
-  const [agreedToTerms, setagreedToTerms] = useState<boolean>(false);
-
-  const [showOtpVerification, setShowOtpVerification] = useState(false);
-
-  const handleFieldChange = (setState: any) => (event: any) =>
-    setState(event.target.value);
-
   const router = useRouter();
+  const dispatch = useAppDispatch();
+
+  const firstName = useAppSelector((state) => state.auth.signup.firstName);
+  const lastName = useAppSelector((state) => state.auth.signup.lastName);
+  const email = useAppSelector((state) => state.auth.signup.email);
+  const role = useAppSelector((state) => state.auth.signup.role);
+  const agreedToTerms = useAppSelector(
+    (state) => state.auth.signup.agreedToTerms
+  );
+
+  const [isFirstNameValid, setIsFirstNameValid] = useState(true);
+  const [isLastNameValid, setIsLastNameValid] = useState(true);
+  const [isEmailValid, setIsEmailValid] = useState(true);
+  const [showOtpVerification, setShowOtpVerification] = useState(false);
 
   const [
     signupUser,
     {
       data: signupData,
       isSuccess: isSignupSuccess,
-      error: signupError,
       isError: isSignupError,
       isLoading: isSignupLoading,
     },
@@ -55,21 +57,15 @@ export default function Signup() {
 
   const [
     verifySignupOtp,
-    {
-      data: otpData,
-      isSuccess: isOtpSuccess,
-      error: otpError,
-      isError: isOtpError,
-      isLoading: isOtpLoading,
-    },
+    { isSuccess: isOtpSuccess, isError: isOtpError, isLoading: isOtpLoading },
   ] = useVerifySignupOtpMutation();
 
-  const handleUserSignup = async () => {
-    await signupUser({
-      firstName: firstName!,
-      lastName: lastName!,
-      email: email!,
-      roleNames: ["EMPLOYEE"],
+  const handleUserSignup = () => {
+    signupUser({
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      roleNames: [role.toUpperCase()],
     });
   };
 
@@ -82,41 +78,54 @@ export default function Signup() {
   };
 
   useEffect(() => {
+    if (!role) {
+      router.push("/role");
+    }
+  }, [role, router]);
+
+  useEffect(() => {
     if (isSignupSuccess) {
       toast.success("OTP sent to your email!");
       setShowOtpVerification(true);
     }
-  }, [isSignupSuccess, signupData]);
+  }, [isSignupSuccess]);
 
   useEffect(() => {
     if (isOtpSuccess) {
       router.push("/login");
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOtpSuccess]);
+  }, [isOtpSuccess, router]);
 
   return (
     <div className="flex flex-col justify-center items-center min-h-full">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold">Create an account</h1>
+        <h1 className="text-2xl font-medium">Create an account</h1>
       </div>
-      <form action="">
+      <form>
         <div>
           <InputField
             placeholder="Enter your first name"
             label="First name"
             id="first-name"
             value={firstName}
-            isValid={firstName == undefined || firstName.length > 3}
-            onChange={handleFieldChange(setFirstName)}
+            isValid={isFirstNameValid}
+            onFocus={() => setIsFirstNameValid(firstName.length > 1)}
+            onChange={(event) => {
+              dispatch(setSignupFirstName(event.target.value));
+              setIsFirstNameValid(event.target.value.length > 1);
+            }}
           />
           <InputField
             placeholder="Enter your last name"
             label="Last name"
             id="last-name"
             value={lastName}
-            isValid={lastName == undefined || lastName.length > 3}
-            onChange={handleFieldChange(setlastName)}
+            isValid={isLastNameValid}
+            onFocus={() => setIsLastNameValid(lastName.length > 1)}
+            onChange={(event) => {
+              dispatch(setSignupLastName(event.target.value));
+              setIsLastNameValid(event.target.value.length > 1);
+            }}
           />
           <InputField
             placeholder="Enter your email"
@@ -124,8 +133,12 @@ export default function Signup() {
             id="email"
             type="email"
             value={email}
-            isValid={email == undefined || validateEmail(email)}
-            onChange={handleFieldChange(setEmail)}
+            isValid={isEmailValid}
+            onFocus={() => setIsEmailValid(validateEmail(email))}
+            onChange={(event) => {
+              dispatch(setSignupEmail(event.target.value));
+              setIsEmailValid(validateEmail(event.target.value));
+            }}
           />
           <div className="text-red-500 italic mt-3">
             {(isSignupError || isOtpError) &&
@@ -135,7 +148,9 @@ export default function Signup() {
         <div
           className="flex items-center gap-2 my-4"
           role="button"
-          onClick={() => setagreedToTerms(!agreedToTerms)}
+          onClick={() => {
+            dispatch(setSignupAgreedToTerms(agreedToTerms ? false : true));
+          }}
         >
           <Image
             src={`${
@@ -163,12 +178,28 @@ export default function Signup() {
             className={`mt-3 w-full font-bold text-md
             ${!(isSignupLoading || isOtpLoading) && "py-3"}
             ${
-              firstName && email && lastName && agreedToTerms
+              firstName &&
+              lastName &&
+              email &&
+              isFirstNameValid &&
+              isLastNameValid &&
+              isEmailValid &&
+              agreedToTerms
                 ? "bg-primary-700 text-white hover:bg-primary-500"
-                : "bg-gray-100 text-gray-400 outline-none cursor-auto"
+                : "bg-gray-100 text-gray-400 outline-none cursor-not-allowed"
             }
             `}
-            disabled={!(firstName && email && lastName && agreedToTerms)}
+            disabled={
+              !(
+                firstName &&
+                lastName &&
+                email &&
+                isFirstNameValid &&
+                isLastNameValid &&
+                isEmailValid &&
+                agreedToTerms
+              )
+            }
             onClick={(event) => {
               event.preventDefault();
               handleUserSignup();
@@ -192,32 +223,20 @@ export default function Signup() {
             verify={handleOptVerification}
           ></VerifyOtpModal>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<GoogleIcon />}
-            onClick={(event) => {
-              event.preventDefault();
-              // window.location.href = GOOGLE_OAUTH_URL;
-            }}
           >
             Continue with Google
           </Button>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<LinkedInIcon />}
-            onClick={(event) => {
-              event.preventDefault();
-              // window.location.href = LINKEDIN_OAUTH_URL;
-            }}
           >
             Continue with LinkedIn
           </Button>
           <Button
-            className="mt-3 w-full font-bold text-md text-primary-900 hover:bg-primary-50 py-3"
+            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
             startIcon={<FacebookIcon />}
-            onClick={(event) => {
-              event.preventDefault();
-              // window.location.href = FACEBOOK_OAUTH_URL;
-            }}
           >
             Continue with Facebook
           </Button>

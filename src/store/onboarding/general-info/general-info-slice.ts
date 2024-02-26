@@ -1,8 +1,8 @@
-import GeneralInfoState from "@/types/onboarding/general-info/general-info-state";
+import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import IGeneralInfo from "@/types/onboarding/general-info";
 
-const initialState: GeneralInfoState = {
+const initialState: IGeneralInfo = {
   location: {
     country: "",
     region: "",
@@ -13,7 +13,7 @@ const initialState: GeneralInfoState = {
 };
 
 const generalInfoSlice = createSlice({
-  name: "general-info",
+  name: "onboarding/general-info",
   initialState,
   reducers: {
     setCountry(state, action: PayloadAction<string>) {
@@ -35,10 +35,10 @@ const generalInfoSlice = createSlice({
 });
 
 export const {
+  setLegallyAuthorized,
+  setAbout,
   setCountry,
   setRegion,
   setCity,
-  setLegallyAuthorized,
-  setAbout,
 } = generalInfoSlice.actions;
-export default generalInfoSlice.reducer;
+export default generalInfoSlice;

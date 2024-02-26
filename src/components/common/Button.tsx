@@ -1,3 +1,5 @@
+"use client";
+
 import { ReactNode } from "react";
 
 interface ButtonProps extends React.ComponentProps<"button"> {
@@ -25,9 +27,9 @@ export default function Button({
 }: ButtonProps) {
   return (
     <button
-      {...props}
       className={`
         outline outline-1 flex justify-center items-center gap-x-3 text-md rounded-md ${className}`}
+      {...props}
     >
       {startIcon && startIcon} {props.children} {endIcon && endIcon}
     </button>

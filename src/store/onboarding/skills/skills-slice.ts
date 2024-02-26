@@ -1,11 +1,11 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   skills: [] as string[],
 };
 
 const skillsSlice = createSlice({
-  name: "skills",
+  name: "onboarding/skills",
   initialState,
   reducers: {
     addSkill(state, action: PayloadAction<string>) {
@@ -18,4 +18,4 @@ const skillsSlice = createSlice({
 });
 
 export const { addSkill, removeSkill } = skillsSlice.actions;
-export default skillsSlice.reducer;
+export default skillsSlice;
