@@ -14,8 +14,11 @@ const skillsSlice = createSlice({
     removeSkill(state, action: PayloadAction<string>) {
       state.skills = state.skills.filter((skill) => skill != action.payload);
     },
+    setSkills(state, action: PayloadAction<string[]>) {
+      state.skills = action.payload;
+    },
   },
 });
 
-export const { addSkill, removeSkill } = skillsSlice.actions;
+export const { addSkill, removeSkill, setSkills } = skillsSlice.actions;
 export default skillsSlice;

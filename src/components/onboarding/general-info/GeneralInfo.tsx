@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
+import Spinner from "@/components/common/Spinner";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   useGetGeneralInfoQuery,
@@ -62,7 +63,12 @@ export default function GeneralInfo() {
   ] = useUpdateGeneralInfoMutation();
 
   useEffect(() => {
-    if (generalInfoFetchedSuccesfully) {
+    if (
+      generalInfoFetchedSuccesfully &&
+      !country &&
+      !about &&
+      isLegallyAuthorized == undefined
+    ) {
       const data = (generalInfoData as unknown as IGeneralInfoResponse)
         .generalInfo;
       dispatch(setCountry(data.currentCountry));
@@ -112,50 +118,46 @@ export default function GeneralInfo() {
   }, [country, region, city, isLegallyAuthorized, about]);
 
   return (
-    <>
-      {isGeneralInfoLoading ? (
-        <div className="h-full flex items-center justify-center text-xl">
-          Loading...
-        </div>
-      ) : (
-        <div className="w-full h-full overflow-hidden flex flex-col generalinfo">
-          <div className="flex-1 flex flex-col overflow-hidden">
-            <div className="flex-none text-xl font-semibold mb-6">
-              General Info
-            </div>
-            <div className="flex-1 overflow-y-auto overflow-x-hidden">
-              <Location country={country} region={region} city={city} />
-              <LegallyAuthorized
-                isLegallyAuthorized={isLegallyAuthorized}
-                setIsLegallyAuthorized={(value) =>
-                  dispatch(setLegallyAuthorized(value))
-                }
-              />
-              <About
-                about={about}
-                onChange={(newAbout) => dispatch(setAbout(newAbout))}
-              />
-            </div>
+    <div className="w-full h-full overflow-hidden flex flex-col generalinfo">
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex-none text-xl font-semibold mb-6">General Info</div>
+        {isGeneralInfoLoading ? (
+          <div className="h-full flex items-center justify-center text-xl">
+            <Spinner size={4} />
           </div>
-          <div className="flex-none pb-6 mb-5">
-            <NavigationButtons
-              isInProgress={isSettingInProgress || isUpdatingInProgress}
-              hideBackButton={true}
-              disableNextButton={disableNextButton}
-              onNextClick={() => {
-                const data = {
-                  legallyAuthorized: isLegallyAuthorized!,
-                  bio: about,
-                  currentCountry: country,
-                  currentRegion: region,
-                  currentCity: city,
-                };
-                (isFirstTime ? setGeneralInfo : updateGeneralInfo)(data);
-              }}
+        ) : (
+          <div className="flex-1 overflow-y-auto overflow-x-hidden">
+            <Location country={country} region={region} city={city} />
+            <LegallyAuthorized
+              isLegallyAuthorized={isLegallyAuthorized}
+              setIsLegallyAuthorized={(value) =>
+                dispatch(setLegallyAuthorized(value))
+              }
+            />
+            <About
+              about={about}
+              onChange={(newAbout) => dispatch(setAbout(newAbout))}
             />
           </div>
-        </div>
-      )}
-    </>
+        )}
+      </div>
+      <div className="flex-none">
+        <NavigationButtons
+          isInProgress={isSettingInProgress || isUpdatingInProgress}
+          hideBackButton={true}
+          disableNextButton={disableNextButton}
+          onNextClick={() => {
+            const data = {
+              legallyAuthorized: isLegallyAuthorized!,
+              bio: about,
+              currentCountry: country,
+              currentRegion: region,
+              currentCity: city,
+            };
+            (isFirstTime ? setGeneralInfo : updateGeneralInfo)(data);
+          }}
+        />
+      </div>
+    </div>
   );
 }

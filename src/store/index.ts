@@ -3,6 +3,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { authApiSlice } from "./auth/auth-api";
 import authSlice from "./auth/auth-slice";
 import { userApiSlice } from "./auth/user-api";
+import { skillsApiSlice } from "./onboarding/skills/skills-api";
 import workHistorySlice from "./onboarding/work-history/work-history-slice";
 import { generalInfoApiSlice } from "./onboarding/general-info/general-info-api";
 import generalInfoSlice from "./onboarding/general-info/general-info-slice";
@@ -19,12 +20,14 @@ export const store = configureStore({
     [authApiSlice.reducerPath]: authApiSlice.reducer,
     [userApiSlice.reducerPath]: userApiSlice.reducer,
     [generalInfoApiSlice.reducerPath]: generalInfoApiSlice.reducer,
+    [skillsApiSlice.reducerPath]: skillsApiSlice.reducer,
   },
   middleware: (getDefaultMiddleware) => {
     return getDefaultMiddleware().concat(
       authApiSlice.middleware,
       userApiSlice.middleware,
-      generalInfoApiSlice.middleware
+      generalInfoApiSlice.middleware,
+      skillsApiSlice.middleware
     );
   },
 });

@@ -34,11 +34,13 @@ export default function OnboardingPage() {
   useEffect(() => {
     function handleResize() {
       const chromeHeight = window.outerHeight - window.innerHeight;
-      const newScreenHeight = window.innerHeight - chromeHeight;
+      const newScreenHeight = window.outerHeight - chromeHeight;
       setScreenHeight(newScreenHeight);
     }
 
     window.addEventListener("resize", handleResize);
+
+    handleResize();
 
     return () => {
       window.removeEventListener("resize", handleResize);
@@ -47,7 +49,7 @@ export default function OnboardingPage() {
 
   return (
     <div
-      className={`flex justify-center w-[100vw] overflow-hidden`}
+      className={`flex justify-center w-[100vw] h-[100vh] overflow-hidden`}
       style={{ height: screenHeight }}
     >
       <div className="w-[90%] pt-8 pb-2 flex flex-col h-full overflow-hidden">

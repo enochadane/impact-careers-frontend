@@ -1,11 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
+import Spinner from "@/components/common/Spinner";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
-import { addSkill, removeSkill } from "@/store/onboarding/skills/skills-slice";
+import {
+  useGetSkillsOptionsQuery,
+  useGetSkillsQuery,
+  useUpdateSkillsMutation,
+} from "@/store/onboarding/skills/skills-api";
+import {
+  addSkill,
+  removeSkill,
+  setSkills,
+} from "@/store/onboarding/skills/skills-slice";
+import {
+  ISkillsOption,
+  ISkillsOptionsResponse,
+} from "@/types/onboarding/skills";
 
 import Chips from "../Chips";
 import NavigationButtons from "../NavigationButtons";
@@ -20,35 +35,59 @@ const suggestedSkills = [
   "Paper Prototyping",
 ];
 
-const skillsOptions = [
-  "Software Engineer",
-  "Frontend Developer",
-  "Backend Developer",
-  "Graphics Designer",
-  "Translator",
-  "Video Editor",
-  "UI/UX Designer",
-  "Full Stack Developer",
-  "Data Scientist",
-  "Digital Marketer",
-  "Content Writer",
-  "Project Manager",
-  "Sales Representative",
-  "Customer Support Specialist",
-  "Social Media Manager",
-  "SEO Specialist",
-  "Mobile App Developer",
-  "Quality Assurance Analyst",
-  "Business Analyst",
-  "Financial Analyst",
-  "Other",
-];
-
 export default function Skills() {
   const dispatch = useAppDispatch();
 
   const skills = useAppSelector((state) => state.skills.skills);
   const [disableNextButton, setDisableNextButton] = useState<boolean>(true);
+  const [skillsOptions, setSkillsOptions] = useState<ISkillsOption[]>([]);
+
+  const {
+    data: skillsOptionsData,
+    isSuccess: skillsOptionsDataLoadedSuccessfully,
+  } = useGetSkillsOptionsQuery({});
+
+  const {
+    data: skillsData,
+    isSuccess: skillsDataLoadedSuccessfully,
+    isLoading: isSkillsDataLoading,
+  } = useGetSkillsQuery({});
+
+  const [
+    updateSkills,
+    {
+      isSuccess: isSkillsUpdateSuccess,
+      isError: isSkillsUpdateFail,
+      isLoading: isUpdating,
+    },
+  ] = useUpdateSkillsMutation();
+
+  useEffect(() => {
+    if (isSkillsUpdateSuccess) {
+      toast.success("Saved successfully!");
+      dispatch(stepForward());
+    }
+    if (isSkillsUpdateFail) {
+      toast.error("Error saving your data!");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSkillsUpdateFail, isSkillsUpdateSuccess]);
+
+  useEffect(() => {
+    if (skillsDataLoadedSuccessfully && skills.length == 0) {
+      const data = (skillsData as ISkillsOptionsResponse).skills.map(
+        (skill) => skill.name
+      );
+      dispatch(setSkills(data));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [skillsData, skillsDataLoadedSuccessfully]);
+
+  useEffect(() => {
+    if (skillsOptionsDataLoadedSuccessfully) {
+      setSkillsOptions((skillsOptionsData as ISkillsOptionsResponse).skills);
+    }
+  }, [skillsOptionsData, skillsOptionsDataLoadedSuccessfully]);
 
   useEffect(() => {
     setDisableNextButton(skills.length == 0);
@@ -67,44 +106,63 @@ export default function Skills() {
               onChoose={(newSkill) => {
                 if (!skills.includes(newSkill)) dispatch(addSkill(newSkill));
               }}
-              options={skillsOptions}
+              options={skillsOptions.map((skill) => skill.name)}
               showIcon={false}
             />
           </div>
         </div>
+
         <div className="mt-10">
-          <div className={`font-medium mb-3 ${skills.length > 0 && "hidden"}`}>
-            Suggested Skills
-          </div>
           <div
-            className={`flex flex-wrap gap-2 ${
-              skills.length > 0 &&
-              "rounded-md w-full bg-[#fafafa] border-[1px] p-2"
+            className={`font-medium mb-3 ${
+              (skills.length > 0 || isSkillsDataLoading) && "hidden"
             }`}
           >
-            {(skills.length > 0 ? skills : suggestedSkills).map(
-              (skill, index) => {
-                return (
-                  <Chips
-                    key={index}
-                    showDeleteIcon={skills.length > 0}
-                    deleteChip={() => dispatch(removeSkill(skill))}
-                  >
-                    {skill}
-                  </Chips>
-                );
-              }
-            )}
+            Suggested Skills
           </div>
+          {isSkillsDataLoading ? (
+            <div className="mt-5 h-full flex items-center justify-center text-xl">
+              <Spinner size={3} />
+            </div>
+          ) : (
+            <div
+              className={`flex flex-wrap gap-2 ${
+                skills.length > 0 &&
+                "rounded-md w-full bg-[#fafafa] border-[1px] p-2"
+              }`}
+            >
+              {(skills.length > 0 ? skills : suggestedSkills).map(
+                (skill, index) => {
+                  return (
+                    <Chips
+                      key={index}
+                      showDeleteIcon={skills.length > 0}
+                      deleteChip={() => dispatch(removeSkill(skill))}
+                    >
+                      {skill}
+                    </Chips>
+                  );
+                }
+              )}
+            </div>
+          )}
         </div>
       </div>
-      <div className="flex-none pb-6 mb-5">
+      <div className="flex-none">
         <NavigationButtons
-          isInProgress={false}
+          isInProgress={isUpdating}
           hideBackButton={false}
           disableNextButton={disableNextButton}
           onBackClick={() => dispatch(stepBack())}
-          onNextClick={() => dispatch(stepForward())}
+          onNextClick={() => {
+            const data = {
+              skillIds: skills.map(
+                (name) =>
+                  skillsOptions.filter((option) => option.name == name)[0].id
+              ),
+            };
+            updateSkills(data);
+          }}
         />
       </div>
     </div>

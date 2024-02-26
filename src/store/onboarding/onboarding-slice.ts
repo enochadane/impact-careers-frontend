@@ -7,7 +7,7 @@ import IOnboardingState from "@/types/onboarding/onboarding-state";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState: IOnboardingState = {
-  currentStep: 2,
+  currentStep: 0,
   certification: {
     certifications: [],
     editingCertificationIndex: 0,

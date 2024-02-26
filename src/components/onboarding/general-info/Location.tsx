@@ -65,7 +65,7 @@ export default function Location({
   return (
     <div className="flex-1">
       <div className="font-medium text-lg mb-4">Location</div>
-      <div className="flex justify-between items-center gap-5">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-5">
         <div className="flex-1">
           <div className="mb-2">Country</div>
           <SearchWithDropdown
