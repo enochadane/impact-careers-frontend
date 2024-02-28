@@ -6,15 +6,6 @@ import IGeneralInfo from "./general-info";
 export default interface IOnboardingState {
   currentStep: number;
 
-
-  certification: {
-    certifications: ICertification[];
-    editingCertificationIndex: number;
-    modalCertification: ICertification;
-    showDeleteModal: boolean;
-    showCertificationModal: boolean;
-    isModalEditing: boolean;
-  };
   education: {
     educations: IEducation[];
     editingEducationIndex: number;

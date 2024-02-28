@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import Spinner from "@/components/common/Spinner";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   useGetGeneralInfoQuery,
@@ -22,6 +21,7 @@ import NavigationButtons from "../NavigationButtons";
 import About from "./About";
 import LegallyAuthorized from "./LegallyAuthorized";
 import Location from "./Location";
+import PropagateLoader from "@/components/common/PropagateLoader";
 
 export default function GeneralInfo() {
   const dispatch = useAppDispatch();
@@ -123,7 +123,7 @@ export default function GeneralInfo() {
         <div className="flex-none text-xl font-semibold mb-6">General Info</div>
         {isGeneralInfoLoading ? (
           <div className="h-full flex items-center justify-center text-xl">
-            <Spinner size={4} />
+            <PropagateLoader size={15} />
           </div>
         ) : (
           <div className="flex-1 overflow-y-auto overflow-x-hidden">

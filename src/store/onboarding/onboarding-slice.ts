@@ -1,6 +1,3 @@
-import ICertification, {
-  emptyCertification,
-} from "@/types/onboarding/certification";
 import IEducation, { emptyEducation } from "@/types/onboarding/education";
 import IOnboardingState from "@/types/onboarding/onboarding-state";
 
@@ -8,14 +5,6 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState: IOnboardingState = {
   currentStep: 0,
-  certification: {
-    certifications: [],
-    editingCertificationIndex: 0,
-    modalCertification: emptyCertification,
-    showDeleteModal: false,
-    showCertificationModal: false,
-    isModalEditing: false,
-  },
   education: {
     educations: [],
     editingEducationIndex: 0,
@@ -38,45 +27,6 @@ const onboardingSlice = createSlice({
     },
     stepForward(state) {
       state.currentStep++;
-    },
-
-    /**
-     * Certification
-     */
-    addCertification(state) {
-      state.certification.certifications.push(
-        state.certification.modalCertification
-      );
-    },
-    editCertification(state) {
-      state.certification.certifications =
-        state.certification.certifications.map((certification, index) =>
-          index == state.certification.editingCertificationIndex
-            ? state.certification.modalCertification
-            : certification
-        );
-    },
-    deleteCertification(state) {
-      state.certification.certifications =
-        state.certification.certifications.filter(
-          (certification, index) =>
-            index != state.certification.editingCertificationIndex
-        );
-    },
-    setEditingCertificationIndex(state, action: PayloadAction<number>) {
-      state.certification.editingCertificationIndex = action.payload;
-    },
-    setModalCertification(state, action: PayloadAction<ICertification>) {
-      state.certification.modalCertification = action.payload;
-    },
-    setShowDeleteCertificationModal(state, action: PayloadAction<boolean>) {
-      state.certification.showDeleteModal = action.payload;
-    },
-    setShowCertificationModal(state, action: PayloadAction<boolean>) {
-      state.certification.showCertificationModal = action.payload;
-    },
-    setIsCertificationModalEditing(state, action: PayloadAction<boolean>) {
-      state.certification.isModalEditing = action.payload;
     },
     /**
      * Education
@@ -118,15 +68,6 @@ const onboardingSlice = createSlice({
 export const {
   stepBack,
   stepForward,
-
-  addCertification,
-  editCertification,
-  deleteCertification,
-  setModalCertification,
-  setShowDeleteCertificationModal,
-  setEditingCertificationIndex,
-  setShowCertificationModal,
-  setIsCertificationModalEditing,
   addEducation,
   editEducation,
   deleteEducation,

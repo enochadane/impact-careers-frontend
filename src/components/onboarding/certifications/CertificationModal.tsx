@@ -1,30 +1,41 @@
 "use client";
 
+import { useEffect } from "react";
 import toast from "react-hot-toast";
 
-import Modal, { ModalProps } from "@/components/common/Modal";
 import Button from "@/components/common/Button";
 import Input from "@/components/common/Input";
+import Modal, { ModalProps } from "@/components/common/Modal";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
-import generateYearList from "@/utils/generate-year-list";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  usePostCertificationMutation,
+  useUpdateCertificationMutation,
+} from "@/store/onboarding/certifications/certifications-api";
 import {
   addCertification,
   editCertification,
   setModalCertification,
-  setShowDeleteCertificationModal,
   setShowCertificationModal,
-} from "@/store/onboarding/onboarding-slice";
+  setShowDeleteCertificationModal,
+} from "@/store/onboarding/certifications/certifications-slice";
+import ICertification, {
+  ICertificationDateFormatted,
+  IPostCertificationResponse,
+} from "@/types/onboarding/certification";
+import { stringToDate } from "@/utils/date-utils";
+import generateYearList from "@/utils/generate-year-list";
+import PulseLoader from "@/components/common/PulseLoader";
 
 export default function CertificationModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
 
   const currentCertification = useAppSelector(
-    (state) => state.onboarding.certification.modalCertification
+    (state) => state.certifications.modalCertification
   );
   const isEditing = useAppSelector(
-    (state) => state.onboarding.certification.isModalEditing
+    (state) => state.certifications.isModalEditing
   );
 
   const isCertificationCompleted = () => {
@@ -40,9 +51,76 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
     );
   };
 
+  const certificationDateFormatter = (
+    certification: ICertification
+  ): ICertificationDateFormatted => {
+    return {
+      ...certification,
+      issueDate: stringToDate(
+        certification.issueDate.month,
+        certification.issueDate.year
+      ),
+      expirationDate: stringToDate(
+        certification.expirationDate.month,
+        certification.expirationDate.year
+      ),
+    };
+  };
+
+  const [
+    postCertification,
+    {
+      data: postCertificationData,
+      isSuccess: isPostCertificationSuccess,
+      isError: isPostCertificationError,
+      isLoading: isPostCertificationLoading,
+    },
+  ] = usePostCertificationMutation();
+
+  const [
+    updateCertification,
+    {
+      isSuccess: isUpdateCertificationSuccess,
+      isError: isUpdateCertificationError,
+      isLoading: isUpdateCertificationLoading,
+    },
+  ] = useUpdateCertificationMutation();
+
+  useEffect(() => {
+    if (isPostCertificationSuccess) {
+      if (postCertificationData) {
+        const data = (postCertificationData as IPostCertificationResponse)
+          .certification;
+        dispatch(addCertification({ ...currentCertification, id: data.id }));
+      }
+      toast.success("Added successfully!");
+      dispatch(setShowCertificationModal(false));
+    }
+    if (isPostCertificationError) {
+      toast.error("Error adding certification");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    isPostCertificationError,
+    isPostCertificationSuccess,
+    postCertificationData,
+  ]);
+
+  useEffect(() => {
+    if (isUpdateCertificationSuccess) {
+      dispatch(editCertification({ ...currentCertification }));
+      toast.success("Edited successfully!");
+      dispatch(setShowCertificationModal(false));
+    }
+    if (isUpdateCertificationError) {
+      toast.error("Error editing certification");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isUpdateCertificationSuccess, isUpdateCertificationError]);
+
   return (
     <Modal open={open} setOpen={setOpen}>
-      <div className="pt-2">
+      <div className="pt-2 overflow-hidden flex flex-col h-[550px] md:h-[630px] lg:h-[700px]">
         {/* Header */}
         <div className="px-8 py-4 font-medium text-2xl mb-4 border-b-[1px] border-gray-200 flex items-center">
           {isEditing ? "Edit" : "Add"} Certificate or Award
@@ -89,7 +167,7 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
           </div>
 
           {/* Issue and Expiration Date */}
-          <div className="flex justify-between gap-6 my-4">
+          <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
             <div className="flex-1">
               <div className="mb-2">Issue date</div>
               <div className="flex gap-2">
@@ -211,10 +289,10 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
 
         {/* Footer Buttons */}
         <div className="flex justify-between items-center p-4">
-          <div>
+          <div className="flex-1">
             {isEditing && (
               <Button
-                className={`mt-3 ml-4 font-semibold text-md  outline-none ${" text-primary-900 "}`}
+                className={`mt-3 ml-4 font-semibold text-md hidden md:block outline-none ${" text-primary-900 "}`}
                 onClick={() => {
                   dispatch(setShowDeleteCertificationModal(true));
                   dispatch(setShowCertificationModal(false));
@@ -225,9 +303,9 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
             )}
           </div>
 
-          <div className="flex justify-between gap-6 min-w-max">
+          <div className="flex-1 w-full  flex justify-between items-center gap-2 md:gap-6">
             <Button
-              className="mt-3 py-3 px-14 border-primary-700 text-primary-700 text-md font-semibold"
+              className="flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]"
               onClick={() => {
                 setOpen(false);
               }}
@@ -235,7 +313,7 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
               Cancel
             </Button>
             <Button
-              className={`mt-3 w-full font-semibold text-md py-3 px-14
+              className={`flex-1 mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap h-[50px]
             ${
               isCertificationCompleted()
                 ? "bg-primary-700 text-white hover:bg-primary-500"
@@ -245,17 +323,21 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
               disabled={!isCertificationCompleted()}
               onClick={(event) => {
                 if (isEditing) {
-                  dispatch(editCertification());
-                  toast.success("Edits saved successfully");
-                  dispatch(setShowCertificationModal(false));
+                  updateCertification(
+                    certificationDateFormatter(currentCertification)
+                  );
                 } else {
-                  dispatch(addCertification());
-                  toast.success("Saved successfully");
-                  dispatch(setShowCertificationModal(false));
+                  postCertification(
+                    certificationDateFormatter(currentCertification)
+                  );
                 }
               }}
             >
-              Save {isEditing && "Edits"}
+              {isPostCertificationLoading || isUpdateCertificationLoading ? (
+                <PulseLoader color="white" size={13} />
+              ) : (
+                <>Save {isEditing && "Edits"}</>
+              )}
             </Button>
           </div>
         </div>

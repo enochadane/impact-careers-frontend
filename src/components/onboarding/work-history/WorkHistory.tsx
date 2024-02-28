@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import Button from "@/components/common/Button";
+import PropagateLoader from "@/components/common/PropagateLoader";
 import AddItemIcon from "@/components/onboarding/AddItemIcon";
 import Background from "@/components/onboarding/work-history/Background";
 import ExperienceModal from "@/components/onboarding/work-history/ExperienceModal";
@@ -21,12 +22,11 @@ import IWorkExperience, {
   emptyWorkExperience,
   IGetExperiencesResponse,
 } from "@/types/onboarding/work-history";
+import { dateToMonthYearFormat } from "@/utils/date-utils";
 
 import NavigationButtons from "../NavigationButtons";
 import DeleteExperienceModal from "./DeleteExperienceModal";
 import ExperienceCard from "./ExperienceCard";
-import monthsOfYear from "@/constants/months-of-year";
-import Spinner from "@/components/common/Spinner";
 
 export default function WorkHistory() {
   const dispatch = useAppDispatch();
@@ -47,15 +47,6 @@ export default function WorkHistory() {
     isError: isExperiencesDataError,
     isLoading: isExperiencesDataLoading,
   } = useGetAllExperiencesQuery({});
-
-  const dateToMonthYearFormat = (date: Date) => {
-    date = new Date(date);
-    console.log("date here is ", date);
-    return {
-      month: monthsOfYear[date.getMonth()],
-      year: date.getFullYear().toString(),
-    };
-  };
 
   useEffect(() => {
     if (isExperiencesDataSuccess) {
@@ -114,7 +105,7 @@ export default function WorkHistory() {
         {/* Experiences */}
         {isExperiencesDataLoading ? (
           <div className="mt-5 h-full flex items-center justify-center text-xl">
-            <Spinner size={3} />
+            <PropagateLoader size={15} />
           </div>
         ) : (
           <>

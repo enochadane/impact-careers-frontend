@@ -25,7 +25,9 @@ import IWorkExperience, {
   IPostExperienceResponse,
   IWorkExperienceDateFormated,
 } from "@/types/onboarding/work-history";
+import { stringToDate } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
+import PulseLoader from "@/components/common/PulseLoader";
 
 const industryOptions = [
   "Software Engineering",
@@ -71,11 +73,6 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
       currentExperience.endDate.year &&
       currentExperience.description
     );
-  };
-
-  // Helper functions
-  const stringToDate = (month: string, year: string) => {
-    return new Date(parseInt(year), monthsOfYear.indexOf(month), 1);
   };
 
   const experienceDateFormatter = (
@@ -395,12 +392,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
               }}
             >
               {isPostExperienceLoading || isUpdateExperienceLoading ? (
-                <Image
-                  src="/images/auth/EllipsisLoading.gif"
-                  alt=""
-                  width={35}
-                  height={35}
-                />
+                <PulseLoader color="white" size={13} />
               ) : (
                 <>Save {isEditing && "Edits"}</>
               )}

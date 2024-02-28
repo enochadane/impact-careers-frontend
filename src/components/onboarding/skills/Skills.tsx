@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
+import PropagateLoader from "@/components/common/PropagateLoader";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
-import Spinner from "@/components/common/Spinner";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
 import {
@@ -122,7 +122,7 @@ export default function Skills() {
           </div>
           {isSkillsDataLoading ? (
             <div className="mt-5 h-full flex items-center justify-center text-xl">
-              <Spinner size={3} />
+              <PropagateLoader size={15} />
             </div>
           ) : (
             <div

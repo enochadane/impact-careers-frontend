@@ -1,20 +1,49 @@
 "use client";
 
+import { useEffect } from "react";
 import toast from "react-hot-toast";
 
-import { useAppDispatch } from "@/store/hooks";
-import {
-  deleteCertification,
-  setShowDeleteCertificationModal,
-} from "@/store/onboarding/onboarding-slice";
-import Modal, { ModalProps } from "@/components/common/Modal";
 import Button from "@/components/common/Button";
+import Modal, { ModalProps } from "@/components/common/Modal";
+import PulseLoader from "@/components/common/PulseLoader";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useDeleteCertificationMutation } from "@/store/onboarding/certifications/certifications-api";
+import {
+  deleteCertification as deleteCertificationState,
+  setShowDeleteCertificationModal,
+} from "@/store/onboarding/certifications/certifications-slice";
 
 export default function DeleteCertificationModal({
   open,
   setOpen,
 }: ModalProps) {
   const dispatch = useAppDispatch();
+
+  const certification = useAppSelector(
+    (state) => state.certifications.modalCertification
+  );
+
+  const [
+    deleteCertification,
+    {
+      isSuccess: isDeleteCertificationSuccess,
+      isError: isDeleteCertificationError,
+      isLoading: isDeleteCertificationLoading,
+    },
+  ] = useDeleteCertificationMutation();
+
+  useEffect(() => {
+    if (isDeleteCertificationSuccess) {
+      dispatch(deleteCertificationState());
+      dispatch(setShowDeleteCertificationModal(false));
+      toast.success("Certification deleted");
+    }
+    if (isDeleteCertificationError) {
+      dispatch(setShowDeleteCertificationModal(false));
+      toast.error("Couldn't delete");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDeleteCertificationSuccess, isDeleteCertificationError]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -50,7 +79,7 @@ export default function DeleteCertificationModal({
         <div className="text-gray-500">This action cannot be undone</div>
         <div className="flex justify-between gap-6 mt-6">
           <Button
-            className="mt-3 py-3 px-14 border-primary-700 text-primary-700 text-md font-semibold"
+            className="flex-1 mt-3 min-w-max py-3 px-14 border-primary-700 text-primary-700 text-md font-semibold"
             onClick={() => {
               setOpen(false);
             }}
@@ -58,14 +87,14 @@ export default function DeleteCertificationModal({
             Cancel
           </Button>
           <Button
-            className={`mt-3 w-full font-semibold text-md py-3 px-14 bg-primary-700 text-white hover:bg-primary-500`}
-            onClick={() => {
-              dispatch(deleteCertification());
-              dispatch(setShowDeleteCertificationModal(false));
-              toast.success("Certificate deleted");
-            }}
+            className={`flex-1 mt-3 min-w-max font-semibold text-md py-3 px-14 bg-primary-700 text-white hover:bg-primary-500`}
+            onClick={() => deleteCertification(certification.id)}
           >
-            Delete
+            {isDeleteCertificationLoading ? (
+              <PulseLoader size={12} />
+            ) : (
+              <span>Delete</span>
+            )}
           </Button>
         </div>
       </div>
