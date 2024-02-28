@@ -1,4 +1,5 @@
 export default interface IEducation {
+  id?: string;
   school: string;
   degree: string;
   fieldOfStudy: string;
@@ -10,11 +11,11 @@ export default interface IEducation {
     month: string;
     year: string;
   };
-  grade: string;
   description: string;
 }
 
 export const emptyEducation: IEducation = {
+  id: "",
   school: "",
   degree: "",
   fieldOfStudy: "",
@@ -26,6 +27,27 @@ export const emptyEducation: IEducation = {
     month: "",
     year: "",
   },
-  grade: "",
+
   description: "",
 };
+
+export interface IEducationDateFormatted {
+  id?: string;
+  school: string;
+  degree: string;
+  fieldOfStudy: string;
+  startDate: Date;
+  endDate: Date;
+  description: string;
+}
+export interface IGetEducationsResponse {
+  educations: IEducationDateFormatted[];
+}
+
+export interface IPostEducationResponse {
+  education: IEducationDateFormatted;
+}
+
+export interface IEditEducationResponse {
+  updatedEducation: IEducationDateFormatted;
+}

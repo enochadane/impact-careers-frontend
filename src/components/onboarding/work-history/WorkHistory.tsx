@@ -122,7 +122,7 @@ export default function WorkHistory() {
                 )}
               </div>
             ) : (
-              <div className="w-full flex-1 flex flex-col items-center justify-center">
+              <div className="w-full flex-1 overflow-y-scroll flex flex-col items-center justify-center">
                 <div className="">
                   <Background className="w-full" />
                 </div>

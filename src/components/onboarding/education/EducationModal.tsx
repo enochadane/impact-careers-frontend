@@ -1,32 +1,43 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import Modal, { ModalProps } from "@/components/common/Modal";
 import Button from "@/components/common/Button";
 import Input from "@/components/common/Input";
+import Modal, { ModalProps } from "@/components/common/Modal";
+import PulseLoader from "@/components/common/PulseLoader";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
-import generateYearList from "@/utils/generate-year-list";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  usePostEducationMutation,
+  useUpdateEducationMutation,
+} from "@/store/onboarding/education/education-api";
 import {
   addEducation,
   editEducation,
   setModalEducation,
   setShowDeleteEducationModal,
   setShowEducationModal,
-} from "@/store/onboarding/onboarding-slice";
+} from "@/store/onboarding/education/education-slice";
+import IEducation, {
+  IEducationDateFormatted,
+  IPostEducationResponse,
+} from "@/types/onboarding/education";
+import { stringToDate } from "@/utils/date-utils";
+import generateYearList from "@/utils/generate-year-list";
 
 export default function EducationModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
 
   const currentEducation = useAppSelector(
-    (state) => state.onboarding.education.modalEducation
+    (state) => state.education.modalEducation
   );
-  const isEditing = useAppSelector(
-    (state) => state.onboarding.education.isModalEditing
-  );
+  const isEditing = useAppSelector((state) => state.education.isModalEditing);
 
+  console.log("current education is", currentEducation);
+  
   const isEducationCompleted = () => {
     return (
       currentEducation.school &&
@@ -36,21 +47,79 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
       currentEducation.startDate.year &&
       currentEducation.endDate.month &&
       currentEducation.endDate.year &&
-      currentEducation.grade &&
       currentEducation.description
     );
   };
 
+  const educationDateFormatter = (
+    education: IEducation
+  ): IEducationDateFormatted => {
+    return {
+      ...education,
+      startDate: stringToDate(
+        education.startDate.month,
+        education.startDate.year
+      ),
+      endDate: stringToDate(education.endDate.month, education.endDate.year),
+    };
+  };
+
+  const [
+    postEducation,
+    {
+      data: postEducationData,
+      isSuccess: isPostEducationSuccess,
+      isError: isPostEducationError,
+      isLoading: isPostEducationLoading,
+    },
+  ] = usePostEducationMutation();
+
+  const [
+    updateEducation,
+    {
+      isSuccess: isUpdateEducationSuccess,
+      isError: isUpdateEducationError,
+      isLoading: isUpdateEducationLoading,
+    },
+  ] = useUpdateEducationMutation();
+
+  useEffect(() => {
+    if (isPostEducationSuccess) {
+      if (postEducationData) {
+        const data = (postEducationData as IPostEducationResponse).education;
+        dispatch(addEducation({ ...currentEducation, id: data.id }));
+      }
+      toast.success("Added successfully!");
+      dispatch(setShowEducationModal(false));
+    }
+    if (isPostEducationError) {
+      toast.error("Error adding  Education");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPostEducationError, isPostEducationSuccess, postEducationData]);
+
+  useEffect(() => {
+    if (isUpdateEducationSuccess) {
+      dispatch(editEducation({ ...currentEducation }));
+      toast.success("Edited successfully!");
+      dispatch(setShowEducationModal(false));
+    }
+    if (isUpdateEducationError) {
+      toast.error("Error editing education");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isUpdateEducationSuccess, isUpdateEducationError]);
+
   return (
     <Modal open={open} setOpen={setOpen}>
-      <div className="pt-2">
+      <div className="pt-2 overflow-hidden flex flex-col h-[550px] md:h-[630px] lg:h-[700px]">
         {/* Header */}
-        <div className="px-8 py-4 font-medium text-2xl mb-4 border-b-[1px] border-gray-200 flex items-center">
+        <div className="flex-none px-8 py-4 font-medium text-2xl mb-4 border-b-[1px] border-gray-200 flex items-center">
           {isEditing ? "Edit" : "Add"} Education
         </div>
 
         {/* Main Content */}
-        <div className="px-8 max-h-[550px] overflow-y-auto font-normal">
+        <div className="flex-1 px-8 overflow-y-auto font-normal">
           {/* School */}
           <div className="my-4">
             <div className="mb-2">School</div>
@@ -133,7 +202,7 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
           </div>
 
           {/* Start and End Date */}
-          <div className="flex justify-between gap-6 my-4">
+          <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
             <div className="flex-1">
               <div className="mb-2">Start date</div>
               <div className="flex gap-2">
@@ -214,26 +283,6 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
             </div>
           </div>
 
-          {/* Grade */}
-          <div className="my-4">
-            <div className="mb-2">Grade</div>
-            <div>
-              <Input
-                placeholder="Enter grade amount"
-                value={currentEducation.grade}
-                type="number"
-                onChange={(event) =>
-                  dispatch(
-                    setModalEducation({
-                      ...currentEducation,
-                      grade: event.target.value,
-                    })
-                  )
-                }
-              />
-            </div>
-          </div>
-
           <div className="">
             <div className="my-4">Description</div>
             <div className="flex flex-col gap-1 w-full">
@@ -259,11 +308,11 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
         </div>
 
         {/* Footer Buttons */}
-        <div className="flex justify-between items-center p-4">
-          <div>
+        <div className="flex-none flex justify-between items-center p-4">
+          <div className="flex-1">
             {isEditing && (
               <Button
-                className={`mt-3 ml-4 font-semibold text-md  outline-none ${" text-primary-900 "}`}
+                className={`mt-3 ml-4 font-semibold text-md hidden md:block outline-none ${" text-primary-900 "}`}
                 onClick={() => {
                   dispatch(setShowDeleteEducationModal(true));
                   dispatch(setShowEducationModal(false));
@@ -274,9 +323,9 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
             )}
           </div>
 
-          <div className="flex justify-between gap-6 min-w-max">
+          <div className="flex-1 w-full  flex justify-between items-center gap-2 md:gap-6">
             <Button
-              className="mt-3 py-3 px-14 border-primary-700 text-primary-700 text-md font-semibold"
+              className="flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]"
               onClick={() => {
                 setOpen(false);
               }}
@@ -284,7 +333,7 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
               Cancel
             </Button>
             <Button
-              className={`mt-3 w-full font-semibold text-md py-3 px-14
+              className={`flex-1 mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap h-[50px]
             ${
               isEducationCompleted()
                 ? "bg-primary-700 text-white hover:bg-primary-500"
@@ -293,18 +342,19 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
             `}
               disabled={!isEducationCompleted()}
               onClick={(event) => {
+                console.log("about to post ", currentEducation);
                 if (isEditing) {
-                  dispatch(editEducation());
-                  toast.success("Edits saved successfully");
-                  dispatch(setShowEducationModal(false));
+                  updateEducation(educationDateFormatter(currentEducation));
                 } else {
-                  dispatch(addEducation());
-                  toast.success("Saved successfully");
-                  dispatch(setShowEducationModal(false));
+                  postEducation(educationDateFormatter(currentEducation));
                 }
               }}
             >
-              Save {isEditing && "Edits"}
+              {isPostEducationLoading || isUpdateEducationLoading ? (
+                <PulseLoader color="white" size={13} />
+              ) : (
+                <>Save {isEditing && "Edits"}</>
+              )}
             </Button>
           </div>
         </div>

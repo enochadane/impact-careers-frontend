@@ -26,8 +26,7 @@ export default function EducationCard({
         </div>
       </div>
       <div className="font-medium my-1">
-        {education.degree} degree - {education.fieldOfStudy} - Grade{" "}
-        {education.grade}
+        {education.degree} degree - {education.fieldOfStudy}
       </div>
       <div className="font-normal text-gray-600">
         {education.startDate.month} {education.startDate.year} {" - "}

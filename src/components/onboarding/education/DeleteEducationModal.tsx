@@ -1,17 +1,42 @@
 "use client";
 
-import toast from "react-hot-toast";
+import { useEffect } from 'react';
+import toast from 'react-hot-toast';
 
-import { useAppDispatch } from "@/store/hooks";
+import Button from '@/components/common/Button';
+import Modal, { ModalProps } from '@/components/common/Modal';
+import PulseLoader from '@/components/common/PulseLoader';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useDeleteEducationMutation } from '@/store/onboarding/education/education-api';
 import {
-  deleteEducation,
-  setShowDeleteEducationModal,
-} from "@/store/onboarding/onboarding-slice";
-import Modal, { ModalProps } from "@/components/common/Modal";
-import Button from "@/components/common/Button";
+    deleteEducation as deleteEducationState, setShowDeleteEducationModal
+} from '@/store/onboarding/education/education-slice';
 
 export default function DeleteEducationModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
+
+  const education = useAppSelector((state) => state.education.modalEducation);
+
+  const [
+    deleteEducation,
+    {
+      isSuccess: isDeleteEducationSuccess,
+      isError: isDeleteEducationError,
+      isLoading: isDeleteEducationLoading,
+    },
+  ] = useDeleteEducationMutation();
+
+  useEffect(() => {
+    if (isDeleteEducationSuccess) {
+      dispatch(deleteEducationState());
+      dispatch(setShowDeleteEducationModal(false));
+      toast.success("Education deleted");
+    }
+    if (isDeleteEducationError) {
+      dispatch(setShowDeleteEducationModal(false));
+      toast.error("Couldn't delete");
+    }
+  }, [isDeleteEducationSuccess, isDeleteEducationError]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -56,13 +81,13 @@ export default function DeleteEducationModal({ open, setOpen }: ModalProps) {
           </Button>
           <Button
             className={`mt-3 w-full font-semibold text-md py-3 px-14 bg-primary-700 text-white hover:bg-primary-500`}
-            onClick={() => {
-              dispatch(deleteEducation());
-              dispatch(setShowDeleteEducationModal(false));
-              toast.success("Education deleted");
-            }}
+            onClick={() => deleteEducation(education.id!)}
           >
-            Delete
+            {isDeleteEducationLoading ? (
+              <PulseLoader size={12} />
+            ) : (
+              <span>Delete</span>
+            )}
           </Button>
         </div>
       </div>

@@ -16,18 +16,18 @@ export default interface ICertification {
 
 export const emptyCertification: ICertification = {
   id: "",
-  title: "Hello",
-  issuingOrganization: "Hello",
+  title: "",
+  issuingOrganization: "",
   issueDate: {
-    month: "January",
-    year: "2023",
+    month: "",
+    year: "",
   },
   expirationDate: {
-    month: "January",
-    year: "2024",
+    month: "",
+    year: "",
   },
-  credentialId: "Hello",
-  credentialUrl: "http://www.google.com",
+  credentialId: "",
+  credentialUrl: "",
 };
 
 export interface ICertificationDateFormatted {

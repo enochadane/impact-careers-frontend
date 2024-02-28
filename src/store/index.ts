@@ -5,6 +5,8 @@ import authSlice from "./auth/auth-slice";
 import { userApiSlice } from "./auth/user-api";
 import { certificationsApiSlice } from "./onboarding/certifications/certifications-api";
 import certificationsSlice from "./onboarding/certifications/certifications-slice";
+import { educationApiSlice } from "./onboarding/education/education-api";
+import educationSlice from "./onboarding/education/education-slice";
 import { generalInfoApiSlice } from "./onboarding/general-info/general-info-api";
 import generalInfoSlice from "./onboarding/general-info/general-info-slice";
 import onboardingSlice from "./onboarding/onboarding-slice";
@@ -21,12 +23,14 @@ export const store = configureStore({
     workHistory: workHistorySlice.reducer,
     skills: skillsSlice.reducer,
     certifications: certificationsSlice.reducer,
+    education: educationSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,
     [userApiSlice.reducerPath]: userApiSlice.reducer,
     [generalInfoApiSlice.reducerPath]: generalInfoApiSlice.reducer,
     [skillsApiSlice.reducerPath]: skillsApiSlice.reducer,
     [workHistoryApiSlice.reducerPath]: workHistoryApiSlice.reducer,
     [certificationsApiSlice.reducerPath]: certificationsApiSlice.reducer,
+    [educationApiSlice.reducerPath]: educationApiSlice.reducer,
   },
   middleware: (getDefaultMiddleware) => {
     return getDefaultMiddleware().concat(
@@ -35,7 +39,8 @@ export const store = configureStore({
       generalInfoApiSlice.middleware,
       skillsApiSlice.middleware,
       workHistoryApiSlice.middleware,
-      certificationsApiSlice.middleware
+      certificationsApiSlice.middleware,
+      educationApiSlice.middleware
     );
   },
 });
