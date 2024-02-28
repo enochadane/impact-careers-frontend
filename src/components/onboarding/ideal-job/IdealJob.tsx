@@ -1,240 +1,234 @@
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+
 import Input from "@/components/common/Input";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
-import Checkbox from "./Checkbox";
-import Chips from "../Chips";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  useGetIdealJobQuery,
+  usePostIdealJobMutation,
+  useUpdateIdealJobMutation,
+} from "@/store/onboarding/ideal-job/ideal-job-api";
+import { setIdealJob } from "@/store/onboarding/ideal-job/ideal-job-slice";
+import { stepBack } from "@/store/onboarding/onboarding-slice";
+import { useGetSkillsOptionsQuery } from "@/store/onboarding/skills/skills-api";
+import IIdealJob, { IIdealJobResponse } from "@/types/onboarding/ideal-job";
+import {
+  ISkillsOption,
+  ISkillsOptionsResponse,
+} from "@/types/onboarding/skills";
 
-const skills: string[] = [];
+import Chips from "../Chips";
+import NavigationButtons from "../NavigationButtons";
+import Checkbox from "./Checkbox";
+import Comment from "./Comment";
+import Compensation from "./Compensation";
+import EmploymentType from "./EmploymentType";
+import Industry from "./Industry";
+import JobTitle from "./JobTitle";
+import LocationType from "./LocationType";
+import PreferredLocation from "./PreferredLocation";
+import Responsibility from "./Responsibility";
+import Skills from "./Skills";
+import PropagateLoader from "@/components/common/PropagateLoader";
 
 export default function IdealJob() {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const idealJob = useAppSelector((state) => state.idealJob);
+  const [isFirstTime, setIsFirstTime] = useState<boolean>(false);
+  const [disableNextButton, setDisableNextButton] = useState(false);
+
+  useEffect(() => {
+    setDisableNextButton(
+      idealJob.additionalComments.length == 0 ||
+        idealJob.preferredCountry.length == 0 ||
+        idealJob.preferredCity.length == 0 ||
+        idealJob.preferredRegion.length == 0 ||
+        idealJob.jobTitle.length == 0 ||
+        idealJob.preferredIndustry.length == 0
+    );
+  }, [idealJob]);
+
+  const {
+    data: idealJobData,
+    isLoading: isIdealJobLoading,
+    isSuccess: isIdealJobSuccess,
+    isError: isIdealJobError,
+    error: idealJobError,
+  } = useGetIdealJobQuery({});
+
+  const [
+    postIdealJob,
+    {
+      isLoading: isPostIdealJobLoading,
+      isSuccess: isPostIdealJobSuccess,
+      isError: isPostIdealJobError,
+    },
+  ] = usePostIdealJobMutation();
+
+  const [
+    updateIdealJob,
+    {
+      isLoading: isUpdateIdealJobLoading,
+      isSuccess: isUpdateIdealJobSuccess,
+      isError: isUpdateIdealJobError,
+    },
+  ] = useUpdateIdealJobMutation();
+
+  useEffect(() => {
+    if (isIdealJobSuccess) {
+      let data = (idealJobData as unknown as IIdealJobResponse).idealJob;
+
+      data = { ...data, skills: data.skills.map((skill) => skill.name) };
+
+      dispatch(setIdealJob(data));
+    }
+    if (isIdealJobError && "status" in idealJobError) {
+      if (idealJobError.status == 404) {
+        setIsFirstTime(true);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idealJobData, isIdealJobSuccess, isIdealJobError, idealJobError]);
+
+  useEffect(() => {
+    if (isPostIdealJobSuccess || isUpdateIdealJobSuccess) {
+      toast.success("Saved successfully!");
+      router.push("/");
+    }
+    if (isPostIdealJobError || isUpdateIdealJobError) {
+      toast.error("Error saving your data!");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    isPostIdealJobSuccess,
+    isPostIdealJobError,
+    isUpdateIdealJobSuccess,
+    isUpdateIdealJobError,
+  ]);
+
+  const [skillsOptions, setSkillsOptions] = useState<ISkillsOption[]>([]);
+
+  const {
+    data: skillsOptionsData,
+    isSuccess: skillsOptionsDataLoadedSuccessfully,
+  } = useGetSkillsOptionsQuery({});
+
+  useEffect(() => {
+    if (skillsOptionsDataLoadedSuccessfully) {
+      setSkillsOptions((skillsOptionsData as ISkillsOptionsResponse).skills);
+    }
+  }, [skillsOptionsData, skillsOptionsDataLoadedSuccessfully]);
+
   return (
-    <div>
-      <div className="text-xl font-medium">Ideal Job</div>
-      <div className="mt-6">
-        <div className="text-lg font-medium">Main Job Info</div>
-        <div className="my-4">
-          <div className="mb-2">Job title</div>
-          <div>
-            <Input
-              placeholder="Enter Job Title"
-              value={""}
-              onChange={() => {}}
+    <div className="h-full overflow-hidden flex flex-col">
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex-none text-xl font-medium">Ideal Job</div>
+        {isIdealJobLoading ? (
+          <div className="mt-5 h-full flex items-center justify-center text-xl">
+            <PropagateLoader size={15} />
+          </div>
+        ) : (
+          <div className="flex-1 overflow-y-scroll pr-2 mt-4">
+            <div className="text-lg font-medium">Main Job Info</div>
+            <JobTitle
+              idealJob={idealJob}
+              onChange={(value) =>
+                dispatch(setIdealJob({ ...idealJob, jobTitle: value }))
+              }
             />
-          </div>
-        </div>
-        <div className="my-4">
-          <div className="mb-2">Preferred Industry</div>
-          <div>
-            <SearchWithDropdown
-              options={[]}
-              selectedValue={""}
-              placeholder="Select Industry"
-              onChoose={() => {}}
+            <Industry
+              idealJob={idealJob}
+              onChange={(value) =>
+                dispatch(setIdealJob({ ...idealJob, preferredIndustry: value }))
+              }
             />
-          </div>
-        </div>
-
-        {/* Employment Type */}
-        <div className="my-4">
-          <div className="">Employment Type</div>
-          <div className="w-[60%] flex items-center justify-between mt-3">
-            <div className="flex flex-col justify-between gap-4">
-              <Checkbox label="Full-time" checked={false} onClick={() => {}} />
-              <Checkbox label="Part-time" checked={false} onClick={() => {}} />
-            </div>
-            <div className="flex flex-col justify-between gap-4">
-              <Checkbox label="Hourly Job" checked={false} onClick={() => {}} />
-              <Checkbox
-                label="Flexible Schedule"
-                checked={false}
-                onClick={() => {}}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Location Type */}
-        <div className="my-4">
-          <div className="">Location Type</div>
-          <div className="w-[60%] flex items-center justify-between mt-3">
-            <div className="flex flex-col justify-between gap-4">
-              <Checkbox label="On-site" checked={false} onClick={() => {}} />
-              <Checkbox label="Remote" checked={false} onClick={() => {}} />
-            </div>
-            <div className="flex flex-col justify-between gap-4">
-              <Checkbox label="Hybrid" checked={false} onClick={() => {}} />
-              <Checkbox label="Relocation" checked={false} onClick={() => {}} />
-            </div>
-          </div>
-        </div>
-
-        {/* Preferred compensation */}
-        <div className="my-4">
-          <div className="">Preferred Compensation</div>
-          <div className="w-[50%] mt-3 flex flex-col justify-between gap-4">
-            <Checkbox label="Full-time" checked={false} onClick={() => {}} />
-            <Checkbox label="Part-time" checked={false} onClick={() => {}} />
-          </div>
-        </div>
-
-        {/* Preferred Location */}
-        <div>
-          <div className="mb-4">Preferred Location</div>
-          <div className="flex justify-between items-center gap-5">
-            <div className="flex-1">
-              <div className="mb-2">Country</div>
-              <SearchWithDropdown
-                placeholder="Select country"
-                selectedValue={""}
-                onChoose={() => {}}
-                options={[]}
-              />
-            </div>
-
-            <div className="flex-1">
-              <div className="mb-2">Region</div>
-              <SearchWithDropdown
-                placeholder="Select region"
-                selectedValue={""}
-                onChoose={() => {}}
-                options={[]}
-              />
-            </div>
-
-            <div className="flex-1">
-              <div className="mb-2">City</div>
-              <SearchWithDropdown
-                placeholder="Select city"
-                selectedValue={""}
-                onChoose={() => {}}
-                options={[]}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Skills */}
-        <div className="my-4">
-          <div className="">Skills</div>
-          <div className="mt-2">
-            <div className="mb-2">Skill</div>
-            <div>
-              <SearchWithDropdown
-                placeholder="Enter Skill"
-                selectedValue=""
-                onChoose={() => {}}
-                options={[
-                  "Software Engineer",
-                  "Frontend Developer",
-                  "Backend Developer",
-                  "Graphics Designer",
-                  "Translator",
-                  "Video Editor",
-                ]}
-                showIcon={false}
-              />
-            </div>
-          </div>
-          <div className="mt-4">
-            <div
-              className={`flex flex-wrap gap-2 ${
-                skills.length > 0 &&
-                "rounded-md w-full bg-[#fafafa] border-[1px] p-2"
-              }`}
-            >
-              {skills.map((skill, index) => {
-                return (
-                  <Chips
-                    key={index}
-                    showDeleteIcon={skills.length > 0}
-                    deleteChip={() => {}}
-                  >
-                    {skill}
-                  </Chips>
+            <EmploymentType
+              idealJob={idealJob}
+              onChange={(value) =>
+                dispatch(setIdealJob({ ...idealJob, employmentType: value }))
+              }
+            />
+            <LocationType
+              idealJob={idealJob}
+              onChange={(value) =>
+                dispatch(setIdealJob({ ...idealJob, locationType: value }))
+              }
+            />
+            <Compensation
+              idealJob={idealJob}
+              onChange={(value) =>
+                dispatch(
+                  setIdealJob({
+                    ...idealJob,
+                    preferredCompensation: value,
+                  })
+                )
+              }
+            />
+            <PreferredLocation
+              idealJob={idealJob}
+              onCountryChange={(value) =>
+                dispatch(setIdealJob({ ...idealJob, preferredCountry: value }))
+              }
+              onRegionChange={(value) =>
+                dispatch(setIdealJob({ ...idealJob, preferredRegion: value }))
+              }
+              onCityChange={(value) =>
+                dispatch(setIdealJob({ ...idealJob, preferredCity: value }))
+              }
+            />
+            <Skills
+              idealJob={idealJob}
+              skillsOptions={skillsOptions}
+              onSelect={(value) => {
+                if (!idealJob.skills.includes(value)) {
+                  const newSkills = [...idealJob.skills];
+                  newSkills.push(value);
+                  dispatch(setIdealJob({ ...idealJob, skills: newSkills }));
+                }
+              }}
+              onRemove={(value) => {
+                dispatch(
+                  setIdealJob({
+                    ...idealJob,
+                    skills: idealJob.skills.filter((skill) => skill != value),
+                  })
                 );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Desired Respons.. */}
-        <div className="my-4">
-          <div className="">
-            Desired Responsibilities: (select all that apply)
-          </div>
-          <div className="w-[50%] flex items-center justify-between mt-3">
-            <div className="flex flex-col justify-between gap-4">
-              <Checkbox
-                label="Designing and creating visual assets"
-                checked={true}
-                onClick={() => {}}
-              />
-              <Checkbox
-                label="Managing social media accounts"
-                checked={false}
-                onClick={() => {}}
-              />
-              <Checkbox
-                label="Conducting market research"
-                checked={false}
-                onClick={() => {}}
-              />
-              <Checkbox
-                label="Writing and editing content"
-                checked={false}
-                onClick={() => {}}
-              />
-            </div>
-            <div className="flex flex-col justify-between gap-4">
-              <Checkbox
-                label="Interacting with clients/customers"
-                checked={false}
-                onClick={() => {}}
-              />
-              <Checkbox
-                label="Analyzing data and generating reports"
-                checked={false}
-                onClick={() => {}}
-              />
-              <Checkbox
-                label="Leading teams or projects"
-                checked={false}
-                onClick={() => {}}
-              />
-              <Checkbox
-                label="Developing and implementing marketing campaigns"
-                checked={false}
-                onClick={() => {}}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/*  */}
-        <div className="my-2">
-          <div className="mb-2">Other: </div>
-          <div>
-            <Input
-              placeholder="Enter responsibilities"
-              value={""}
-              onChange={() => {}}
+              }}
+            />
+            <Responsibility />
+            <Comment
+              idealJob={idealJob}
+              onChange={(value) =>
+                dispatch(
+                  setIdealJob({ ...idealJob, additionalComments: value })
+                )
+              }
             />
           </div>
-        </div>
+        )}
+      </div>
 
-        {/*  */}
-        <div className="">
-          <div className="my-4">Additional comments or preferences</div>
-          <div className="flex flex-col gap-1 w-full">
-            <textarea
-              rows={5}
-              className="border-2 border-gray-200 outline-none p-3 rounded-md w-full"
-              value={""}
-              onChange={(event) => {}}
-              placeholder="Add info about years of experience, industry, skills, achievements or previous job experiences"
-            ></textarea>
-            <div className="self-end text-gray-500">{0}/2000</div>
-          </div>
-        </div>
+      <div className="flex-none">
+        <NavigationButtons
+          isInProgress={isPostIdealJobLoading || isUpdateIdealJobLoading}
+          hideBackButton={false}
+          disableNextButton={disableNextButton}
+          onBackClick={() => dispatch(stepBack())}
+          onNextClick={() => {
+            const data = {
+              ...idealJob,
+              skillIds: idealJob.skills.map(
+                (name) =>
+                  skillsOptions.filter((option) => option.name == name)[0].id
+              ),
+            };
+            (isFirstTime ? postIdealJob : updateIdealJob)(data);
+          }}
+        />
       </div>
     </div>
   );
