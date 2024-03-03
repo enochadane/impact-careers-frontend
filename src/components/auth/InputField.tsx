@@ -48,9 +48,7 @@ export default function InputField({
 }: InputFieldProps) {
   return (
     <div className="h-full w-full mt-3">
-      <label htmlFor={id}>
-        {label}
-      </label>
+      <label htmlFor={id}>{label}</label>
       <input
         className={`mt-2 h-full w-full min-h-[44px] min-w-[300px] rounded-[7px] border px-3 py-4 text-base font-normal text-blue-gray-900 outline outline-0 focus:border-1 
          focus:border-primary-500 ${props.className}

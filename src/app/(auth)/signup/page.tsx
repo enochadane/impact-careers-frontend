@@ -1,32 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import Button from "@/components/common/Button";
+import AuthButton from "@/components/auth/AuthButton";
+import Checkbox from "@/components/auth/Checkbox";
 import InputField from "@/components/auth/InputField";
+import SocialButton from "@/components/auth/SocialButton";
 import VerifyOtpModal from "@/components/auth/VerifyOtpModal";
-import GoogleIcon from "@/components/auth/Icons/GoogleIcon";
-import LinkedInIcon from "@/components/auth/Icons/LinkedInIcon";
-import FacebookIcon from "@/components/auth/Icons/FacebookIcon";
-
-import SignupResponse from "@/types/auth/signup-response";
-import { useAppSelector, useAppDispatch } from "@/store/hooks";
 import {
   useSignupUserMutation,
   useVerifySignupOtpMutation,
 } from "@/store/auth/auth-api";
-import {
-  setSignupFirstName,
-  setSignupEmail,
-  setSignupLastName,
-  setSignupAgreedToTerms,
-} from "@/store/auth/auth-slice";
-
+import { updateSignup as updateSignupState } from "@/store/auth/auth-slice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { ISignupResponse } from "@/types/auth";
 import validateEmail from "@/utils/email-validator";
+import FacebookIcon from "@public/images/auth/facebook.svg";
+import GoogleIcon from "@public/images/auth/google.svg";
+import LinkedInIcon from "@public/images/auth/linkedin.svg";
 
 export default function Signup() {
   const router = useRouter();
@@ -39,7 +33,7 @@ export default function Signup() {
   const agreedToTerms = useAppSelector(
     (state) => state.auth.signup.agreedToTerms
   );
-
+  const [isFormValid, setIsFormValid] = useState<boolean>(false);
   const [isFirstNameValid, setIsFirstNameValid] = useState(true);
   const [isLastNameValid, setIsLastNameValid] = useState(true);
   const [isEmailValid, setIsEmailValid] = useState(true);
@@ -72,7 +66,7 @@ export default function Signup() {
   const handleOptVerification = (otpValues: string[]) => {
     const otp = otpValues.join("");
     verifySignupOtp({
-      email: (signupData as SignupResponse).user.email,
+      email: (signupData as ISignupResponse).user.email,
       otp,
     });
   };
@@ -82,6 +76,27 @@ export default function Signup() {
       router.push("/role");
     }
   }, [role, router]);
+
+  useEffect(() => {
+    const isValid = !!(
+      firstName &&
+      lastName &&
+      email &&
+      isFirstNameValid &&
+      isLastNameValid &&
+      isEmailValid &&
+      agreedToTerms
+    );
+    setIsFormValid(isValid);
+  }, [
+    firstName,
+    lastName,
+    email,
+    isFirstNameValid,
+    isLastNameValid,
+    isEmailValid,
+    agreedToTerms,
+  ]);
 
   useEffect(() => {
     if (isSignupSuccess) {
@@ -97,7 +112,7 @@ export default function Signup() {
   }, [isOtpSuccess, router]);
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-full">
+    <div className="flex flex-col justify-center items-center min-h-full w-full">
       <div className="mb-6">
         <h1 className="text-2xl font-medium">Create an account</h1>
       </div>
@@ -111,7 +126,7 @@ export default function Signup() {
             isValid={isFirstNameValid}
             onFocus={() => setIsFirstNameValid(firstName.length > 1)}
             onChange={(event) => {
-              dispatch(setSignupFirstName(event.target.value));
+              dispatch(updateSignupState({ firstName: event.target.value }));
               setIsFirstNameValid(event.target.value.length > 1);
             }}
           />
@@ -123,7 +138,7 @@ export default function Signup() {
             isValid={isLastNameValid}
             onFocus={() => setIsLastNameValid(lastName.length > 1)}
             onChange={(event) => {
-              dispatch(setSignupLastName(event.target.value));
+              dispatch(updateSignupState({ lastName: event.target.value }));
               setIsLastNameValid(event.target.value.length > 1);
             }}
           />
@@ -136,7 +151,7 @@ export default function Signup() {
             isValid={isEmailValid}
             onFocus={() => setIsEmailValid(validateEmail(email))}
             onChange={(event) => {
-              dispatch(setSignupEmail(event.target.value));
+              dispatch(updateSignupState({ email: event.target.value }));
               setIsEmailValid(validateEmail(event.target.value));
             }}
           />
@@ -145,101 +160,43 @@ export default function Signup() {
               `* Something went wrong. Please try again.`}
           </div>
         </div>
-        <div
-          className="flex items-center gap-2 my-4"
-          role="button"
-          onClick={() => {
-            dispatch(setSignupAgreedToTerms(agreedToTerms ? false : true));
-          }}
+        <Checkbox
+          checked={agreedToTerms}
+          onClick={() =>
+            dispatch(
+              updateSignupState({ agreedToTerms: agreedToTerms ? false : true })
+            )
+          }
         >
-          <Image
-            src={`${
-              agreedToTerms
-                ? "/images/auth/checkbox-filled.png"
-                : "/images/auth/checkbox-empty.png"
-            }`}
-            alt="Checkbox"
-            width={22}
-            height={22}
-          />
-          <span>
-            I agree with the{" "}
-            <Link href="/terms" className="font-semibold text-primary-900">
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link href="/privacy" className="font-semibold text-primary-900">
-              Privacy Policy
-            </Link>
-          </span>
-        </div>
+          I agree with the{" "}
+          <Link href="/terms" className="font-semibold text-primary-900">
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="font-semibold text-primary-900">
+            Privacy Policy
+          </Link>
+        </Checkbox>
+
         <div className="mt-10">
-          <Button
-            className={`mt-3 w-full font-bold text-md
-            ${!(isSignupLoading || isOtpLoading) && "py-3"}
-            ${
-              firstName &&
-              lastName &&
-              email &&
-              isFirstNameValid &&
-              isLastNameValid &&
-              isEmailValid &&
-              agreedToTerms
-                ? "bg-primary-700 text-white hover:bg-primary-500"
-                : "bg-gray-100 text-gray-400 outline-none cursor-not-allowed"
-            }
-            `}
-            disabled={
-              !(
-                firstName &&
-                lastName &&
-                email &&
-                isFirstNameValid &&
-                isLastNameValid &&
-                isEmailValid &&
-                agreedToTerms
-              )
-            }
+          <AuthButton
+            text="Sign Up"
+            loading={isSignupLoading || isOtpLoading}
+            disabled={!isFormValid}
             onClick={(event) => {
               event.preventDefault();
               handleUserSignup();
             }}
-          >
-            {isSignupLoading || isOtpLoading ? (
-              <Image
-                src="/images/auth/EllipsisLoading.gif"
-                alt=""
-                width={50}
-                height={50}
-                className="h-max"
-              />
-            ) : (
-              "Sign Up"
-            )}
-          </Button>
+          />
           <VerifyOtpModal
             open={showOtpVerification}
             setOpen={setShowOtpVerification}
             verify={handleOptVerification}
           ></VerifyOtpModal>
-          <Button
-            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
-            startIcon={<GoogleIcon />}
-          >
-            Continue with Google
-          </Button>
-          <Button
-            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
-            startIcon={<LinkedInIcon />}
-          >
-            Continue with LinkedIn
-          </Button>
-          <Button
-            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
-            startIcon={<FacebookIcon />}
-          >
-            Continue with Facebook
-          </Button>
+
+          <SocialButton icon={<GoogleIcon />} text="Continue with Google" />
+          <SocialButton icon={<LinkedInIcon />} text="Continue with LinkedIn" />
+          <SocialButton icon={<FacebookIcon />} text="Continue with Facebook" />
         </div>
       </form>
       <div className="mt-6 text-gray-400">

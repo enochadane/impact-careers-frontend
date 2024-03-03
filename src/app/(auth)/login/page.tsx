@@ -1,28 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { setLoginEmail, setLoginRememberMe } from "@/store/auth/auth-slice";
-import IOtpResponse from "@/types/auth/otp-response";
+import AuthButton from "@/components/auth/AuthButton";
+import Checkbox from "@/components/auth/Checkbox";
+import InputField from "@/components/auth/InputField";
+import SocialButton from "@/components/auth/SocialButton";
+import VerifyOtpModal from "@/components/auth/VerifyOtpModal";
 import {
   useLoginUserMutation,
   useVerifyLoginOtpMutation,
 } from "@/store/auth/auth-api";
-
+import { updateLogin as updateLoginState } from "@/store/auth/auth-slice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { IOtpResponse } from "@/types/auth";
 import { setCookie } from "@/utils/cookie";
 import validateEmail from "@/utils/email-validator";
-
-import Button from "@/components/common/Button";
-import InputField from "@/components/auth/InputField";
-import VerifyOtpModal from "@/components/auth/VerifyOtpModal";
-import GoogleIcon from "@/components/auth/Icons/GoogleIcon";
-import LinkedInIcon from "@/components/auth/Icons/LinkedInIcon";
-import FacebookIcon from "@/components/auth/Icons/FacebookIcon";
+import FacebookIcon from "@public/images/auth/facebook.svg";
+import GoogleIcon from "@public/images/auth/google.svg";
+import LinkedInIcon from "@public/images/auth/linkedin.svg";
 
 export default function Login() {
   const router = useRouter();
@@ -30,7 +29,6 @@ export default function Login() {
 
   const email = useAppSelector((state) => state.auth.login.email);
   const rememberMe = useAppSelector((state) => state.auth.login.rememberMe);
-
   const [isEmailValid, setIsEmailValid] = useState(true);
   const [showOtpVerification, setShowOtpVerification] = useState(false);
 
@@ -85,12 +83,12 @@ export default function Login() {
       } else {
         setCookie("jwtToken", (otpData as IOtpResponse).accessToken);
       }
-      router.push("/onboarding");
+      router.push("/");
     }
   }, [isOtpSuccess, otpData, rememberMe, router]);
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-full">
+    <div className="flex flex-col justify-center items-center min-h-full w-full">
       <div className="mb-6">
         <h1 className="text-2xl font-medium">Login to your account</h1>
       </div>
@@ -105,7 +103,7 @@ export default function Login() {
             isValid={isEmailValid}
             onFocus={() => setIsEmailValid(validateEmail(email))}
             onChange={(event) => {
-              dispatch(setLoginEmail(event.target.value));
+              dispatch(updateLoginState({ email: event.target.value }));
               setIsEmailValid(validateEmail(event.target.value));
             }}
           />
@@ -114,74 +112,32 @@ export default function Login() {
               `* Something went wrong. Please try again.`}
           </div>
         </div>
-        <div
-          className="flex items-center gap-2 my-4"
-          role="button"
-          onClick={() => dispatch(setLoginRememberMe(!rememberMe))}
+        <Checkbox
+          checked={rememberMe}
+          onClick={() =>
+            dispatch(updateLoginState({ rememberMe: !rememberMe }))
+          }
         >
-          <Image
-            src={`${
-              rememberMe
-                ? "/images/auth/checkbox-filled.png"
-                : "/images/auth/checkbox-empty.png"
-            }`}
-            alt="Checkbox"
-            width={22}
-            height={22}
-          />
-          <span>Remember me</span>
-        </div>
+          Remember me
+        </Checkbox>
         <div className="mt-10">
-          <Button
-            className={`mt-3 w-full font-bold text-md
-            ${!(isLoginLoading || isOtpLoading) && "py-3"}
-            ${
-              email && validateEmail(email)
-                ? "bg-primary-700 text-white hover:bg-primary-500"
-                : "bg-gray-100 text-gray-400 outline-none cursor-not-allowed"
-            }
-            `}
+          <AuthButton
+            text="Login"
+            loading={isLoginLoading || isOtpLoading}
             disabled={!(email && validateEmail(email))}
             onClick={(event) => {
               event.preventDefault();
               handleUserLogin();
             }}
-          >
-            {isLoginLoading || isOtpLoading ? (
-              <Image
-                src="/images/auth/EllipsisLoading.gif"
-                alt=""
-                width={50}
-                height={50}
-                className="h-max"
-              />
-            ) : (
-              "Login"
-            )}
-          </Button>
+          />
           <VerifyOtpModal
             open={showOtpVerification}
             setOpen={setShowOtpVerification}
             verify={handleOptVerification}
           ></VerifyOtpModal>
-          <Button
-            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
-            startIcon={<GoogleIcon />}
-          >
-            Continue with Google
-          </Button>
-          <Button
-            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
-            startIcon={<LinkedInIcon />}
-          >
-            Continue with LinkedIn
-          </Button>
-          <Button
-            className="mt-3 w-full font-semibold text-base text-primary-900 hover:bg-primary-50 py-3"
-            startIcon={<FacebookIcon />}
-          >
-            Continue with Facebook
-          </Button>
+          <SocialButton icon={<GoogleIcon />} text="Continue with Google" />
+          <SocialButton icon={<LinkedInIcon />} text="Continue with LinkedIn" />
+          <SocialButton icon={<FacebookIcon />} text="Continue with Facebook" />
         </div>
       </form>
       <div className="mt-6 text-gray-400">

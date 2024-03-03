@@ -1,8 +1,8 @@
-import { useState, useRef } from "react";
 import Image from "next/image";
+import { useRef, useState } from "react";
 
-import Modal, { ModalProps } from "@/components/common/Modal";
 import Button from "@/components/common/Button";
+import Modal, { ModalProps } from "@/components/common/Modal";
 
 export interface VerifyOtpModalProps extends ModalProps {
   /**

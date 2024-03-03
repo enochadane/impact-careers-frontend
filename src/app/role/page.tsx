@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import { setSignupRole } from "@/store/auth/auth-slice";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import Button from "@/components/common/Button";
+import { updateSignup as updateSignupState } from "@/store/auth/auth-slice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
 const RolePage = () => {
   const router = useRouter();
@@ -15,7 +15,7 @@ const RolePage = () => {
   const selectedRole = useAppSelector((state) => state.auth.signup.role);
 
   const handleRoleSelection = (role: string) => {
-    dispatch(setSignupRole(role));
+    dispatch(updateSignupState({ role: role }));
   };
 
   return (
@@ -49,11 +49,13 @@ const RolePage = () => {
               >
                 {"I'm looking for employment"}
               </p>
-              <p className="text-sm text-nowrap">{"I'm an employee looking for a job"}</p>
+              <p className="text-sm text-nowrap">
+                {"I'm an employee looking for a job"}
+              </p>
             </div>
           </Button>
           <Button
-            className={`flex items-center space-x-4 py-2 pl-3 pr-12 w-full border rounded-lg outline-none ${
+            className={`flex items-center space-x-4 py-2 pl-6 pr-12 w-full border rounded-lg outline-none ${
               selectedRole === "employer" ? "border-primary-500" : ""
             }`}
             onClick={() => handleRoleSelection("employer")}
@@ -78,7 +80,9 @@ const RolePage = () => {
               >
                 I want to hire employees
               </p>
-              <p className="text-sm text-nowrap">{"I'm employer hiring talents"}</p>
+              <p className="text-sm text-nowrap">
+                {"I'm employer hiring talents"}
+              </p>
             </div>
           </Button>
         </div>
