@@ -17,7 +17,7 @@ import {
 import { updateLogin as updateLoginState } from "@/store/auth/auth-slice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { IOtpResponse } from "@/types/auth";
-import { setCookie } from "@/utils/cookie";
+import { saveToken, setCookie } from "@/utils/cookie";
 import validateEmail from "@/utils/email-validator";
 import FacebookIcon from "@public/images/auth/facebook.svg";
 import GoogleIcon from "@public/images/auth/google.svg";
@@ -74,15 +74,7 @@ export default function Login() {
 
   useEffect(() => {
     if (isOtpSuccess) {
-      if (rememberMe) {
-        var expirationDate = new Date();
-        expirationDate.setMonth(expirationDate.getMonth() + 1); // Expires after one month
-        setCookie("jwtToken", (otpData as IOtpResponse).accessToken, {
-          expires: expirationDate,
-        });
-      } else {
-        setCookie("jwtToken", (otpData as IOtpResponse).accessToken);
-      }
+      saveToken(otpData, rememberMe);
       router.push("/");
     }
   }, [isOtpSuccess, otpData, rememberMe, router]);

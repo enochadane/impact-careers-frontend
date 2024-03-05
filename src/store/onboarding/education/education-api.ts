@@ -9,7 +9,7 @@ export const educationApiSlice = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: `${BACKEND_URL}/api/survey/educations/`,
     prepareHeaders: (headers) => {
-      const token = getCookie("jwtToken");
+      const token = getCookie("accessToken");
       if (token) {
         headers.set("authorization", `Bearer ${token}`);
       }

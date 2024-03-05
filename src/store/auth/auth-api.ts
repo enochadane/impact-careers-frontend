@@ -1,46 +1,48 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "../baseQuery";
 
-import { IOtpRequest, ISignupRequest, ILoginRequest } from "@/types/auth";
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+import {
+  IOtpRequest,
+  ISignupRequest,
+  ILoginRequest,
+  ISignupResponse,
+  IOtpResponse,
+} from "@/types/auth";
 
 export const authApiSlice = createApi({
   reducerPath: "auth/api",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${BACKEND_URL}/api/auth/`,
-  }),
-
+  baseQuery: baseQuery,
   endpoints(builder) {
     return {
-      signupUser: builder.mutation({
-        query: (body: ISignupRequest) => {
+      signupUser: builder.mutation<ISignupResponse, ISignupRequest>({
+        query: (body) => {
           return {
-            url: "signup",
+            url: "auth/signup",
             method: "POST",
             body,
           };
         },
       }),
 
-      verifySignupOtp: builder.mutation({
+      verifySignupOtp: builder.mutation<IOtpResponse, IOtpRequest>({
         query: (body: IOtpRequest) => {
           return {
-            url: "signup/verify-otp",
+            url: "auth/signup/verify-otp",
             method: "POST",
             body,
           };
         },
       }),
 
-      loginUser: builder.mutation({
-        query: (body: ILoginRequest) => {
-          return { url: "signin", method: "POST", body };
+      loginUser: builder.mutation<any, ILoginRequest>({
+        query: (body) => {
+          return { url: "auth/signin", method: "POST", body };
         },
       }),
 
-      verifyLoginOtp: builder.mutation({
-        query: (body: IOtpRequest) => {
-          return { url: "signin/verify-otp", method: "POST", body };
+      verifyLoginOtp: builder.mutation<IOtpResponse, IOtpRequest>({
+        query: (body) => {
+          return { url: "auth/signin/verify-otp", method: "POST", body };
         },
       }),
     };

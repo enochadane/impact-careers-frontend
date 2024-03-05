@@ -21,6 +21,7 @@ import validateEmail from "@/utils/email-validator";
 import FacebookIcon from "@public/images/auth/facebook.svg";
 import GoogleIcon from "@public/images/auth/google.svg";
 import LinkedInIcon from "@public/images/auth/linkedin.svg";
+import { saveToken } from "@/utils/cookie";
 
 export default function Signup() {
   const router = useRouter();
@@ -51,7 +52,12 @@ export default function Signup() {
 
   const [
     verifySignupOtp,
-    { isSuccess: isOtpSuccess, isError: isOtpError, isLoading: isOtpLoading },
+    {
+      isSuccess: isOtpSuccess,
+      isError: isOtpError,
+      isLoading: isOtpLoading,
+      data: otpData,
+    },
   ] = useVerifySignupOtpMutation();
 
   const handleUserSignup = () => {
@@ -106,10 +112,11 @@ export default function Signup() {
   }, [isSignupSuccess]);
 
   useEffect(() => {
-    if (isOtpSuccess) {
-      router.push("/login");
+    if (isOtpSuccess && otpData) {
+      saveToken(otpData, true);
+      router.push("/");
     }
-  }, [isOtpSuccess, router]);
+  }, [isOtpSuccess, otpData]);
 
   return (
     <div className="flex flex-col justify-center items-center min-h-full w-full">

@@ -1,4 +1,4 @@
-import Cookies from 'js-cookie';
+import Cookies from "js-cookie";
 
 export const setCookie = (key: string, value: string, options?: object) => {
   Cookies.set(key, value, options);
@@ -10,4 +10,39 @@ export const getCookie = (key: string) => {
 
 export const removeCookie = (key: string) => {
   Cookies.remove(key);
+};
+
+export const saveToken = (
+  {
+    accessToken = "",
+    refreshToken = "",
+  }: { accessToken?: string; refreshToken?: string },
+  rememberMe = false
+) => {
+  if (rememberMe) {
+    var expirationDate = new Date();
+    expirationDate.setMonth(expirationDate.getMonth() + 12); // Expires after one year
+    if (accessToken) {
+      setCookie("accessToken", accessToken, {
+        expires: expirationDate,
+      });
+    }
+    if (refreshToken) {
+      setCookie("refreshToken", refreshToken, {
+        expires: expirationDate,
+      });
+    }
+  } else {
+    if (accessToken) {
+      setCookie("accessToken", accessToken);
+    }
+    if (refreshToken) {
+      setCookie("refreshToken", refreshToken);
+    }
+  }
+};
+
+export const removeToken = () => {
+  removeCookie("accessToken");
+  removeCookie("refreshToken");
 };

@@ -14,10 +14,10 @@ export default function TokenProvider({
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    const jwtToken = getCookie("jwtToken");
+    const accessToken = getCookie("accessToken");
 
-    if (jwtToken) {
-      dispatch(setToken(jwtToken));
+    if (accessToken) {
+      dispatch(setToken(accessToken));
     }
   });
 

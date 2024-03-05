@@ -10,7 +10,7 @@ export const skillsApiSlice = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: `${BACKEND_URL}/api/`,
     prepareHeaders: (headers) => {
-      const token = getCookie("jwtToken");
+      const token = getCookie("accessToken");
       if (token) {
         headers.set("authorization", `Bearer ${token}`);
       }

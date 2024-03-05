@@ -47,3 +47,8 @@ export interface ISignupResponse {
     email: string;
   };
 }
+
+export interface IRefreshTokenResponse {
+  message: string;
+  accessToken: string;
+}

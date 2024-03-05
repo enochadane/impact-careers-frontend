@@ -1,23 +1,13 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-
-import { getCookie } from "@/utils/cookie";
+import { baseQueryWithReauth } from "@/store/baseQuery";
 import { IGeneralInfoRequest } from "@/types/onboarding/general-info";
+import { getCookie } from "@/utils/cookie";
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
 export const generalInfoApiSlice = createApi({
   reducerPath: "onboarding/general-info/api",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${BACKEND_URL}/api/survey/general-info`,
-    prepareHeaders: (headers) => {
-      const token = getCookie("jwtToken");
-      if (token) {
-        headers.set("authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
-
+  baseQuery: baseQueryWithReauth,
   endpoints(builder) {
     return {
       setGeneralInfo: builder.mutation({
@@ -32,7 +22,7 @@ export const generalInfoApiSlice = createApi({
 
       getGeneralInfo: builder.query({
         query: () => ({
-          url: "",
+          url: "survey/general-info",
           method: "GET",
         }),
       }),

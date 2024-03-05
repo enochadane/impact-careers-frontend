@@ -16,8 +16,8 @@ interface User {
 export default function Home() {
   const router = useRouter();
 
-  const [jwtToken, setJwtToken] = useState<string>();
-  const [jwtTokenLoaded, setJwtTokenLoaded] = useState<boolean>(false);
+  const [accessToken, setaccessToken] = useState<string>();
+  const [accessTokenLoaded, setaccessTokenLoaded] = useState<boolean>(false);
 
   const {
     data: userInfoData,
@@ -26,15 +26,15 @@ export default function Home() {
   } = useGetUserInfoQuery({});
 
   useEffect(() => {
-    setJwtToken(getCookie("jwtToken"));
-    setJwtTokenLoaded(true);
+    setaccessToken(getCookie("accessToken"));
+    setaccessTokenLoaded(true);
   }, []);
 
   useEffect(() => {
-    if (jwtTokenLoaded) {
-      if (!jwtToken) router.push("/login");
+    if (accessTokenLoaded) {
+      if (!accessToken) router.push("/login");
     }
-  }, [jwtToken, jwtTokenLoaded, router]);
+  }, [accessToken, accessTokenLoaded, router]);
 
   return (
     <h1 className="flex justify-center min-h-full p-40 text-3xl">
