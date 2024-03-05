@@ -1,58 +1,64 @@
-import { ICertificationDateFormatted } from "@/types/onboarding/certification";
-import { getCookie } from "@/utils/cookie";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithReauth } from "@/store/baseQuery";
+import {
+  ICertificationDateFormatted,
+  IEditCertificationResponse,
+  IGetCertificationsResponse,
+  IPostCertificationResponse,
+} from "@/types/onboarding/certification";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const baseUrl = "survey/certifications/";
 
 export const certificationsApiSlice = createApi({
   reducerPath: "onboarding/certifications/api",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${BACKEND_URL}/api/survey/certifications/`,
-    prepareHeaders: (headers) => {
-      const token = getCookie("accessToken");
-      if (token) {
-        headers.set("authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
-
+  baseQuery: baseQueryWithReauth,
+  tagTypes: ["certifications"],
   endpoints(builder) {
     return {
-      postCertification: builder.mutation({
-        query: (body: ICertificationDateFormatted) => {
+      postCertification: builder.mutation<
+        IPostCertificationResponse,
+        ICertificationDateFormatted
+      >({
+        query: (body) => {
           return {
-            url: "",
+            url: baseUrl,
             method: "POST",
             body: body,
           };
         },
+        invalidatesTags: ["certifications"],
       }),
 
-      deleteCertification: builder.mutation({
-        query: (id: string) => {
+      deleteCertification: builder.mutation<any, string>({
+        query: (id) => {
           return {
-            url: `${id}`,
+            url: `${baseUrl}${id}`,
             method: "DELETE",
           };
         },
+        invalidatesTags: ["certifications"],
       }),
 
-      updateCertification: builder.mutation({
-        query: (body: ICertificationDateFormatted) => {
+      updateCertification: builder.mutation<
+        IEditCertificationResponse,
+        ICertificationDateFormatted
+      >({
+        query: (body) => {
           return {
-            url: `${body.id}`,
+            url: `${baseUrl}${body.id}`,
             method: "PATCH",
             body: body,
           };
         },
+        invalidatesTags: ["certifications"],
       }),
 
-      getAllCertifications: builder.query({
+      getAllCertifications: builder.query<IGetCertificationsResponse, void>({
         query: () => ({
-          url: "",
+          url: baseUrl,
           method: "GET",
         }),
+        providesTags: ["certifications"],
       }),
     };
   },
