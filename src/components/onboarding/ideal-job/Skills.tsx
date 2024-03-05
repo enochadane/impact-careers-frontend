@@ -4,10 +4,7 @@ import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import { useAppSelector } from "@/store/hooks";
 import { useGetSkillsOptionsQuery } from "@/store/onboarding/skills/skills-api";
 import IIdealJob from "@/types/onboarding/ideal-job";
-import {
-  ISkillsOption,
-  ISkillsOptionsResponse,
-} from "@/types/onboarding/skills";
+import { ISkillsOption } from "@/types/onboarding/skills";
 
 import Chips from "../Chips";
 
@@ -27,11 +24,10 @@ export default function Skills({
   onRemove,
 }: {
   idealJob: IIdealJob;
-  skillsOptions: ISkillsOption[],
+  skillsOptions: ISkillsOption[];
   onSelect: (x: string) => void;
   onRemove: (x: string) => void;
 }) {
-
   return (
     <div className="my-4">
       <div className="">Skills</div>

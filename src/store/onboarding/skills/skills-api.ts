@@ -1,43 +1,38 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithReauth } from "@/store/baseQuery";
+import {
+  ISkillsOptionsResponse,
+  ISkillsUpdateRequest,
+} from "@/types/onboarding/skills";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
-import { getCookie } from "@/utils/cookie";
-import { ISkillsUpdateRequest } from "@/types/onboarding/skills";
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const baseUrl = "survey/skills";
 
 export const skillsApiSlice = createApi({
   reducerPath: "onboarding/skills/api",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${BACKEND_URL}/api/`,
-    prepareHeaders: (headers) => {
-      const token = getCookie("accessToken");
-      if (token) {
-        headers.set("authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
-
+  baseQuery: baseQueryWithReauth,
+  tagTypes: ["Skills"],
   endpoints(builder) {
     return {
-      getSkills: builder.query({
+      getSkills: builder.query<ISkillsOptionsResponse, void>({
         query: () => ({
-          url: "survey/skills",
+          url: baseUrl,
           method: "GET",
         }),
+        providesTags: ["Skills"],
       }),
 
-      updateSkills: builder.mutation({
-        query: (body: ISkillsUpdateRequest) => {
+      updateSkills: builder.mutation<any, ISkillsUpdateRequest>({
+        query: (body) => {
           return {
-            url: "survey/skills",
+            url: baseUrl,
             method: "PATCH",
             body: body,
           };
         },
+        invalidatesTags: ["Skills"],
       }),
 
-      getSkillsOptions: builder.query({
+      getSkillsOptions: builder.query<ISkillsOptionsResponse, void>({
         query: () => ({
           url: "skills",
           method: "GET",

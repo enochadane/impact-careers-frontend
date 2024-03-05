@@ -17,10 +17,7 @@ import {
   removeSkill,
   setSkills,
 } from "@/store/onboarding/skills/skills-slice";
-import {
-  ISkillsOption,
-  ISkillsOptionsResponse,
-} from "@/types/onboarding/skills";
+import { ISkillsOption } from "@/types/onboarding/skills";
 
 import Chips from "../Chips";
 import NavigationButtons from "../NavigationButtons";
@@ -45,13 +42,13 @@ export default function Skills() {
   const {
     data: skillsOptionsData,
     isSuccess: skillsOptionsDataLoadedSuccessfully,
-  } = useGetSkillsOptionsQuery({});
+  } = useGetSkillsOptionsQuery();
 
   const {
     data: skillsData,
     isSuccess: skillsDataLoadedSuccessfully,
     isLoading: isSkillsDataLoading,
-  } = useGetSkillsQuery({});
+  } = useGetSkillsQuery();
 
   const [
     updateSkills,
@@ -74,10 +71,8 @@ export default function Skills() {
   }, [isSkillsUpdateFail, isSkillsUpdateSuccess]);
 
   useEffect(() => {
-    if (skillsDataLoadedSuccessfully && skills.length == 0) {
-      const data = (skillsData as ISkillsOptionsResponse).skills.map(
-        (skill) => skill.name
-      );
+    if (skillsDataLoadedSuccessfully) {
+      const data = skillsData.skills.map((skill) => skill.name);
       dispatch(setSkills(data));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -85,7 +80,7 @@ export default function Skills() {
 
   useEffect(() => {
     if (skillsOptionsDataLoadedSuccessfully) {
-      setSkillsOptions((skillsOptionsData as ISkillsOptionsResponse).skills);
+      setSkillsOptions(skillsOptionsData.skills);
     }
   }, [skillsOptionsData, skillsOptionsDataLoadedSuccessfully]);
 

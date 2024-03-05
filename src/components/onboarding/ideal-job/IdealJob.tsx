@@ -14,10 +14,7 @@ import { setIdealJob } from "@/store/onboarding/ideal-job/ideal-job-slice";
 import { stepBack } from "@/store/onboarding/onboarding-slice";
 import { useGetSkillsOptionsQuery } from "@/store/onboarding/skills/skills-api";
 import IIdealJob, { IIdealJobResponse } from "@/types/onboarding/ideal-job";
-import {
-  ISkillsOption,
-  ISkillsOptionsResponse,
-} from "@/types/onboarding/skills";
+import { ISkillsOption } from "@/types/onboarding/skills";
 
 import Chips from "../Chips";
 import NavigationButtons from "../NavigationButtons";
@@ -114,11 +111,11 @@ export default function IdealJob() {
   const {
     data: skillsOptionsData,
     isSuccess: skillsOptionsDataLoadedSuccessfully,
-  } = useGetSkillsOptionsQuery({});
+  } = useGetSkillsOptionsQuery();
 
   useEffect(() => {
     if (skillsOptionsDataLoadedSuccessfully) {
-      setSkillsOptions((skillsOptionsData as ISkillsOptionsResponse).skills);
+      setSkillsOptions(skillsOptionsData.skills);
     }
   }, [skillsOptionsData, skillsOptionsDataLoadedSuccessfully]);
 
