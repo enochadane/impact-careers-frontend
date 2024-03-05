@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PropagateLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
-import PropagateLoader from "@/components/common/PropagateLoader";
 import AddItemIcon from "@/components/onboarding/AddItemIcon";
 import Background from "@/components/onboarding/work-history/Background";
 import ExperienceModal from "@/components/onboarding/work-history/ExperienceModal";
@@ -123,7 +123,7 @@ export default function WorkHistory() {
                 <div className="">
                   <Background className="w-full" />
                 </div>
-                <div className="font-light text-gray-600 text-lg tracking-wide">
+                <div className="font-light text-gray-600 text-lg tracking-wide text-center">
                   Please add upto 10 experiences
                 </div>
                 <div>

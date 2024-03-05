@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import toast from "react-hot-toast";
+import { PulseLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
 import Input from "@/components/common/Input";
 import Modal, { ModalProps } from "@/components/common/Modal";
-import PulseLoader from "@/components/common/PulseLoader";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -23,10 +23,33 @@ import {
 } from "@/store/onboarding/education/education-slice";
 import IEducation, {
   IEducationDateFormatted,
-  IPostEducationResponse,
 } from "@/types/onboarding/education";
 import { stringToDate } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
+
+const universityOptions = [
+  "Harvard University",
+  "Stanford University",
+  "Massachusetts Institute of Technology (MIT)",
+  "University of Oxford",
+  "University of Cambridge",
+  "University of California, Berkeley",
+  "ETH Zurich - Swiss Federal Institute of Technology",
+  "University of Tokyo",
+  "National University of Singapore (NUS)",
+  "Peking University",
+  "University of Melbourne",
+  "University of Cape Town",
+  "McGill University",
+  "University of Toronto",
+  "University of Sao Paulo",
+  "University of Cape Town",
+  "Tsinghua University",
+  "University of British Columbia",
+  "London School of Economics and Political Science (LSE)",
+  "University of Sydney",
+  // Add more as needed
+];
 
 export default function EducationModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
@@ -36,8 +59,6 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
   );
   const isEditing = useAppSelector((state) => state.education.isModalEditing);
 
-  console.log("current education is", currentEducation);
-  
   const isEducationCompleted = () => {
     return (
       currentEducation.school &&
@@ -86,7 +107,7 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
   useEffect(() => {
     if (isPostEducationSuccess) {
       if (postEducationData) {
-        const data = (postEducationData as IPostEducationResponse).education;
+        const data = postEducationData.education;
         dispatch(addEducation({ ...currentEducation, id: data.id }));
       }
       toast.success("Added successfully!");
@@ -125,29 +146,7 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
             <div className="mb-2">School</div>
             <div>
               <SearchWithDropdown
-                options={[
-                  "Harvard University",
-                  "Stanford University",
-                  "Massachusetts Institute of Technology (MIT)",
-                  "University of Oxford",
-                  "University of Cambridge",
-                  "University of California, Berkeley",
-                  "ETH Zurich - Swiss Federal Institute of Technology",
-                  "University of Tokyo",
-                  "National University of Singapore (NUS)",
-                  "Peking University",
-                  "University of Melbourne",
-                  "University of Cape Town",
-                  "McGill University",
-                  "University of Toronto",
-                  "University of Sao Paulo",
-                  "University of Cape Town",
-                  "Tsinghua University",
-                  "University of British Columbia",
-                  "London School of Economics and Political Science (LSE)",
-                  "University of Sydney",
-                  // Add more as needed
-                ].sort()}
+                options={universityOptions.sort()}
                 selectedValue={currentEducation.school}
                 placeholder="Select school"
                 onChoose={(value) =>
@@ -342,7 +341,6 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
             `}
               disabled={!isEducationCompleted()}
               onClick={(event) => {
-                console.log("about to post ", currentEducation);
                 if (isEditing) {
                   updateEducation(educationDateFormatter(currentEducation));
                 } else {

@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 import toast from "react-hot-toast";
+import { PulseLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
-import PulseLoader from "@/components/common/PulseLoader";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { useDeleteCertificationMutation } from "@/store/onboarding/certifications/certifications-api";
 import {

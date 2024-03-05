@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-
-import PropagateLoader from "@/components/common/PropagateLoader";
+import COLORS from "@/constants/colors";
+import { PropagateLoader } from "react-spinners";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   useGetGeneralInfoQuery,
@@ -117,7 +117,7 @@ export default function GeneralInfo() {
         <div className="flex-none text-xl font-semibold mb-6">General Info</div>
         {isGeneralInfoLoading ? (
           <div className="h-full flex items-center justify-center text-xl">
-            <PropagateLoader size={15} />
+            <PropagateLoader size={15} color={COLORS.primary[500]} />
           </div>
         ) : (
           <div className="flex-1 overflow-y-auto overflow-x-hidden">

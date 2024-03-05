@@ -26,8 +26,9 @@ import ICertification, {
 } from "@/types/onboarding/certification";
 import { stringToDate } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
-import PulseLoader from "@/components/common/PulseLoader";
 
+
+import { PulseLoader } from "react-spinners";
 export default function CertificationModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
 

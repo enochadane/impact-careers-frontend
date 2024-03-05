@@ -1,63 +1,65 @@
-import { IEducationDateFormatted } from "@/types/onboarding/education";
-import { getCookie } from "@/utils/cookie";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithReauth } from "@/store/baseQuery";
+import {
+  IEducationDateFormatted,
+  IGetEducationsResponse,
+  IPostEducationResponse,
+} from "@/types/onboarding/education";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const baseUrl = "survey/educations/";
 
 export const educationApiSlice = createApi({
   reducerPath: "onboarding/education/api",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${BACKEND_URL}/api/survey/educations/`,
-    prepareHeaders: (headers) => {
-      const token = getCookie("accessToken");
-      if (token) {
-        headers.set("authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
-
+  baseQuery: baseQueryWithReauth,
+  tagTypes: ["educations"],
   endpoints(builder) {
     return {
-      postEducation: builder.mutation({
-        query: (body: IEducationDateFormatted) => {
+      postEducation: builder.mutation<
+        IPostEducationResponse,
+        IEducationDateFormatted
+      >({
+        query: (body) => {
           delete body.id;
 
           return {
-            url: "",
+            url: baseUrl,
             method: "POST",
             body: body,
           };
         },
+        invalidatesTags: ["educations"],
       }),
 
-      deleteEducation: builder.mutation({
-        query: (id: string) => {
+      deleteEducation: builder.mutation<any, string>({
+        query: (id) => {
           return {
-            url: `${id}`,
+            url: `${baseUrl}${id}`,
             method: "DELETE",
           };
         },
+        invalidatesTags: ["educations"],
       }),
 
       updateEducation: builder.mutation({
         query: (body: IEducationDateFormatted) => {
           const id = body.id;
           delete body.id;
-          console.log("the body is", body);
+
           return {
-            url: `${id}`,
+            url: `${baseUrl}${id}`,
             method: "PATCH",
             body: body,
           };
         },
+        invalidatesTags: ["educations"],
       }),
 
-      getAllEducations: builder.query({
+      getAllEducations: builder.query<IGetEducationsResponse, void>({
         query: () => ({
-          url: "",
+          url: baseUrl,
           method: "GET",
         }),
+        providesTags: ["educations"],
       }),
     };
   },

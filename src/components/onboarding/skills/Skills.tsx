@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import PropagateLoader from "@/components/common/PropagateLoader";
+import { PropagateLoader } from "react-spinners";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
@@ -116,9 +116,7 @@ export default function Skills() {
             Suggested Skills
           </div>
           {isSkillsDataLoading ? (
-            <div className="mt-5 h-full flex items-center justify-center text-xl">
-              <PropagateLoader size={15} />
-            </div>
+            <div className="mt-5 h-full flex items-center justify-center text-xl"></div>
           ) : (
             <div
               className={`flex flex-wrap gap-2 ${

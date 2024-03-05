@@ -28,7 +28,8 @@ import LocationType from "./LocationType";
 import PreferredLocation from "./PreferredLocation";
 import Responsibility from "./Responsibility";
 import Skills from "./Skills";
-import PropagateLoader from "@/components/common/PropagateLoader";
+
+import { PropagateLoader } from "react-spinners";
 
 export default function IdealJob() {
   const router = useRouter();

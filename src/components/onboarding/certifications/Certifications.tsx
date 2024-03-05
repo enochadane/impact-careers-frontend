@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PropagateLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
-import PropagateLoader from "@/components/common/PropagateLoader";
 import AddItemIcon from "@/components/onboarding/AddItemIcon";
 import Background from "@/components/onboarding/certifications/Background";
 import CertificationCard from "@/components/onboarding/certifications/CertificationCard";
@@ -27,6 +27,7 @@ import { dateToMonthYearFormat } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
 
 import NavigationButtons from "../NavigationButtons";
+import COLORS from "@/constants/colors";
 
 export default function Certifications() {
   const dispatch = useAppDispatch();
@@ -110,7 +111,7 @@ export default function Certifications() {
         {/* Certifications */}
         {isCertificationsDataLoading ? (
           <div className="mt-5 h-full flex items-center justify-center text-xl">
-            <PropagateLoader size={15} />
+            <PropagateLoader size={15} color={COLORS.primary[500]} />
           </div>
         ) : (
           <>
@@ -131,7 +132,7 @@ export default function Certifications() {
                 <div>
                   <Background className="w-full" />
                 </div>
-                <div className="font-light text-gray-600 text-lg tracking-wide">
+                <div className="font-light text-gray-600 text-lg tracking-wide text-center">
                   Please add up to 10 certifications / awards
                 </div>
                 <div>
