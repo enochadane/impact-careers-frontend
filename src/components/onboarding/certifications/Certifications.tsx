@@ -5,10 +5,10 @@ import { PropagateLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
 import AddItemIcon from "@/components/onboarding/AddItemIcon";
-import Background from "@/components/onboarding/certifications/Background";
 import CertificationCard from "@/components/onboarding/certifications/CertificationCard";
 import CertificationModal from "@/components/onboarding/certifications/CertificationModal";
 import DeleteCertificationModal from "@/components/onboarding/certifications/DeleteCertificationModal";
+import COLORS from "@/constants/colors";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { useGetAllCertificationsQuery } from "@/store/onboarding/certifications/certifications-api";
 import {
@@ -25,9 +25,9 @@ import ICertification, {
 } from "@/types/onboarding/certification";
 import { dateToMonthYearFormat } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
+import Background from "@public/images/onboarding/certifications-background.svg";
 
 import NavigationButtons from "../NavigationButtons";
-import COLORS from "@/constants/colors";
 
 export default function Certifications() {
   const dispatch = useAppDispatch();

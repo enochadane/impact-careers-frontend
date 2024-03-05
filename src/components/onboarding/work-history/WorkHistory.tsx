@@ -5,8 +5,8 @@ import { PropagateLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
 import AddItemIcon from "@/components/onboarding/AddItemIcon";
-import Background from "@/components/onboarding/work-history/Background";
 import ExperienceModal from "@/components/onboarding/work-history/ExperienceModal";
+import COLORS from "@/constants/colors";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
 import { useGetAllExperiencesQuery } from "@/store/onboarding/work-history/work-history-api";
@@ -23,6 +23,7 @@ import IWorkExperience, {
 } from "@/types/onboarding/work-history";
 import { dateToMonthYearFormat } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
+import Background from "@public/images/onboarding/work-history-background.svg";
 
 import NavigationButtons from "../NavigationButtons";
 import DeleteExperienceModal from "./DeleteExperienceModal";
@@ -102,7 +103,7 @@ export default function WorkHistory() {
         {/* Experiences */}
         {isExperiencesDataLoading ? (
           <div className="mt-5 h-full flex items-center justify-center text-xl">
-            <PropagateLoader size={15} />
+            <PropagateLoader size={15} color={COLORS.primary[500]} />
           </div>
         ) : (
           <>
