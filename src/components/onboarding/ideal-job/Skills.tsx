@@ -1,21 +1,8 @@
-import { useEffect, useState } from "react";
-
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
-import { useAppSelector } from "@/store/hooks";
-import { useGetSkillsOptionsQuery } from "@/store/onboarding/skills/skills-api";
 import IIdealJob from "@/types/onboarding/ideal-job";
 import { ISkillsOption } from "@/types/onboarding/skills";
 
 import Chips from "../Chips";
-
-const skillsOptions = [
-  "Software Engineer",
-  "Frontend Developer",
-  "Backend Developer",
-  "Graphics Designer",
-  "Translator",
-  "Video Editor",
-];
 
 export default function Skills({
   idealJob,

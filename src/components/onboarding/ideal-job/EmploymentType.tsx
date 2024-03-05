@@ -1,5 +1,6 @@
-import Checkbox from "./Checkbox";
 import IIdealJob from "@/types/onboarding/ideal-job";
+
+import Checkbox from "./Checkbox";
 
 export default function EmploymentType({
   idealJob,

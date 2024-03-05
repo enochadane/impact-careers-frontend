@@ -10,7 +10,11 @@ export default function Checkbox({
   onClick: () => void;
 }) {
   return (
-    <div className="flex-1 flex items-center gap-2" role="button" onClick={onClick}>
+    <div
+      className="flex-1 flex items-center gap-2"
+      role="button"
+      onClick={onClick}
+    >
       <Image
         src={`${
           checked

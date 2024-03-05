@@ -1,49 +1,43 @@
-import IIdealJob from "@/types/onboarding/ideal-job";
-import { getCookie } from "@/utils/cookie";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { baseQueryWithReauth } from "@/store/baseQuery";
+import IIdealJob, { IIdealJobResponse } from "@/types/onboarding/ideal-job";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const baseUrl = "survey/ideal-job/";
 
 export const idealJobApiSlice = createApi({
   reducerPath: "onboarding/ideal-job/api",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${BACKEND_URL}/api/survey/ideal-job/`,
-    prepareHeaders: (headers) => {
-      const token = getCookie("accessToken");
-      if (token) {
-        headers.set("authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
-
+  baseQuery: baseQueryWithReauth,
+  tagTypes: ["ideal-job"],
   endpoints(builder) {
     return {
-      postIdealJob: builder.mutation({
-        query: (body: IIdealJob) => {
+      postIdealJob: builder.mutation<IIdealJobResponse, IIdealJob>({
+        query: (body) => {
           return {
             url: "",
             method: "POST",
             body: body,
           };
         },
+        invalidatesTags: ["ideal-job"],
       }),
 
-      updateIdealJob: builder.mutation({
-        query: (body: IIdealJob) => {
+      updateIdealJob: builder.mutation<IIdealJobResponse, IIdealJob>({
+        query: (body) => {
           return {
-            url: "",
+            url: baseUrl,
             method: "PATCH",
             body: body,
           };
         },
+        invalidatesTags: ["ideal-job"],
       }),
 
-      getIdealJob: builder.query({
+      getIdealJob: builder.query<IIdealJobResponse, void>({
         query: () => ({
-          url: "",
+          url: baseUrl,
           method: "GET",
         }),
+        providesTags: ["ideal-job"],
       }),
     };
   },

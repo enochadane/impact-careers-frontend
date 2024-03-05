@@ -1,9 +1,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { PropagateLoader } from "react-spinners";
 
-import Input from "@/components/common/Input";
-import SearchWithDropdown from "@/components/common/SearchWithDropdown";
+import COLORS from "@/constants/colors";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   useGetIdealJobQuery,
@@ -13,12 +13,9 @@ import {
 import { setIdealJob } from "@/store/onboarding/ideal-job/ideal-job-slice";
 import { stepBack } from "@/store/onboarding/onboarding-slice";
 import { useGetSkillsOptionsQuery } from "@/store/onboarding/skills/skills-api";
-import IIdealJob, { IIdealJobResponse } from "@/types/onboarding/ideal-job";
 import { ISkillsOption } from "@/types/onboarding/skills";
 
-import Chips from "../Chips";
 import NavigationButtons from "../NavigationButtons";
-import Checkbox from "./Checkbox";
 import Comment from "./Comment";
 import Compensation from "./Compensation";
 import EmploymentType from "./EmploymentType";
@@ -29,25 +26,13 @@ import PreferredLocation from "./PreferredLocation";
 import Responsibility from "./Responsibility";
 import Skills from "./Skills";
 
-import { PropagateLoader } from "react-spinners";
-
 export default function IdealJob() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+
   const idealJob = useAppSelector((state) => state.idealJob);
   const [isFirstTime, setIsFirstTime] = useState<boolean>(false);
   const [disableNextButton, setDisableNextButton] = useState(false);
-
-  useEffect(() => {
-    setDisableNextButton(
-      idealJob.additionalComments.length == 0 ||
-        idealJob.preferredCountry.length == 0 ||
-        idealJob.preferredCity.length == 0 ||
-        idealJob.preferredRegion.length == 0 ||
-        idealJob.jobTitle.length == 0 ||
-        idealJob.preferredIndustry.length == 0
-    );
-  }, [idealJob]);
 
   const {
     data: idealJobData,
@@ -55,7 +40,7 @@ export default function IdealJob() {
     isSuccess: isIdealJobSuccess,
     isError: isIdealJobError,
     error: idealJobError,
-  } = useGetIdealJobQuery({});
+  } = useGetIdealJobQuery();
 
   const [
     postIdealJob,
@@ -76,11 +61,28 @@ export default function IdealJob() {
   ] = useUpdateIdealJobMutation();
 
   useEffect(() => {
-    if (isIdealJobSuccess) {
-      let data = (idealJobData as unknown as IIdealJobResponse).idealJob;
+    setDisableNextButton(
+      idealJob.jobTitle.length == 0 ||
+        idealJob.preferredCountry.length == 0 ||
+        idealJob.employmentType.length == 0 ||
+        idealJob.locationType.length == 0 ||
+        idealJob.preferredCompensation.length == 0 ||
+        idealJob.preferredCity.length == 0 ||
+        idealJob.preferredRegion.length == 0 ||
+        idealJob.preferredIndustry.length == 0 ||
+        idealJob.skills.length == 0 ||
+        idealJob.desiredResponsibilities.length == 0 ||
+        idealJob.additionalComments.length == 0
+    );
+  }, [idealJob]);
+
+  useEffect(() => {
+    if (isIdealJobSuccess && idealJobData) {
+      let data = idealJobData.idealJob;
 
       data = { ...data, skills: data.skills.map((skill) => skill.name) };
 
+      console.log("data is", data);
       dispatch(setIdealJob(data));
     }
     if (isIdealJobError && "status" in idealJobError) {
@@ -120,13 +122,15 @@ export default function IdealJob() {
     }
   }, [skillsOptionsData, skillsOptionsDataLoadedSuccessfully]);
 
+  // console.log("ideal job is", idealJob);
+
   return (
     <div className="h-full overflow-hidden flex flex-col">
       <div className="flex-1 flex flex-col overflow-hidden">
         <div className="flex-none text-xl font-medium">Ideal Job</div>
         {isIdealJobLoading ? (
           <div className="mt-5 h-full flex items-center justify-center text-xl">
-            <PropagateLoader size={15} />
+            <PropagateLoader size={15} color={COLORS.primary[500]} />
           </div>
         ) : (
           <div className="flex-1 overflow-y-scroll pr-2 mt-4">
@@ -197,7 +201,14 @@ export default function IdealJob() {
                 );
               }}
             />
-            <Responsibility />
+            <Responsibility
+              responsibilities={idealJob.desiredResponsibilities}
+              onChange={(value: string[]) => {
+                dispatch(
+                  setIdealJob({ ...idealJob, desiredResponsibilities: value })
+                );
+              }}
+            />
             <Comment
               idealJob={idealJob}
               onChange={(value) =>

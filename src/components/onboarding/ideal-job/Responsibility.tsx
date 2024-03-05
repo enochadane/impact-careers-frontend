@@ -1,8 +1,29 @@
-import Input from '@/components/common/Input';
+import Input from "@/components/common/Input";
 
-import Checkbox from './Checkbox';
+import Checkbox from "./Checkbox";
 
-export default function Responsibility() {
+const options = [
+  [
+    "Designing and creating visual assets",
+    "Managing social media accounts",
+    "Conducting market research",
+    "Writing and editing content",
+  ],
+  [
+    "Interacting with clients/customers",
+    "Analyzing data and generating reports",
+    "Leading teams or projects",
+    "Developing and implementing marketing campaigns",
+  ],
+];
+
+export default function Responsibility({
+  responsibilities,
+  onChange,
+}: {
+  responsibilities: string[];
+  onChange: (x: string[]) => void;
+}) {
   return (
     <div>
       <div className="my-4">
@@ -10,50 +31,28 @@ export default function Responsibility() {
           Desired Responsibilities: (select all that apply)
         </div>
         <div className="w-[50%] flex flex-col md:flex-row items-center justify-between mt-3">
-          <div className="flex flex-col justify-between gap-4">
-            <Checkbox
-              label="Designing and creating visual assets"
-              checked={false}
-              onClick={() => {}}
-            />
-            <Checkbox
-              label="Managing social media accounts"
-              checked={false}
-              onClick={() => {}}
-            />
-            <Checkbox
-              label="Conducting market research"
-              checked={false}
-              onClick={() => {}}
-            />
-            <Checkbox
-              label="Writing and editing content"
-              checked={false}
-              onClick={() => {}}
-            />
-          </div>
-          <div className="flex flex-col justify-between gap-4">
-            <Checkbox
-              label="Interacting with clients/customers"
-              checked={false}
-              onClick={() => {}}
-            />
-            <Checkbox
-              label="Analyzing data and generating reports"
-              checked={false}
-              onClick={() => {}}
-            />
-            <Checkbox
-              label="Leading teams or projects"
-              checked={false}
-              onClick={() => {}}
-            />
-            <Checkbox
-              label="Developing and implementing marketing campaigns"
-              checked={false}
-              onClick={() => {}}
-            />
-          </div>
+          {options.map((values, index) => (
+            <div key={index} className="flex flex-col justify-between gap-4">
+              {values.map((value, index) => (
+                <Checkbox
+                  key={index}
+                  label={value}
+                  checked={
+                    responsibilities.find((resp) => resp == value) != undefined
+                  }
+                  onClick={() => {
+                    if (responsibilities.find((resp) => resp == value)) {
+                      onChange(
+                        responsibilities.filter((resp) => resp != value)
+                      );
+                    } else {
+                      onChange([...responsibilities, value]);
+                    }
+                  }}
+                />
+              ))}
+            </div>
+          ))}
         </div>
       </div>
       <div className="my-2">
