@@ -73,7 +73,7 @@ export default function Login() {
   }, [isLoginSuccess]);
 
   useEffect(() => {
-    if (isOtpSuccess) {
+    if (isOtpSuccess && otpData) {
       saveToken(otpData, rememberMe);
       router.push("/");
     }
