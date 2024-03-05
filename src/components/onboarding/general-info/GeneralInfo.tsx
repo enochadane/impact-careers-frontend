@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
+import PropagateLoader from "@/components/common/PropagateLoader";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   useGetGeneralInfoQuery,
@@ -15,13 +16,11 @@ import {
   setRegion,
 } from "@/store/onboarding/general-info/general-info-slice";
 import { stepForward } from "@/store/onboarding/onboarding-slice";
-import { IGeneralInfoResponse } from "@/types/onboarding/general-info";
 
 import NavigationButtons from "../NavigationButtons";
 import About from "./About";
 import LegallyAuthorized from "./LegallyAuthorized";
 import Location from "./Location";
-import PropagateLoader from "@/components/common/PropagateLoader";
 
 export default function GeneralInfo() {
   const dispatch = useAppDispatch();
@@ -42,7 +41,7 @@ export default function GeneralInfo() {
     isSuccess: generalInfoFetchedSuccesfully,
     isError: generalInfoFetchedUnsuccesfully,
     error: generalInfoLoadingError,
-  } = useGetGeneralInfoQuery({});
+  } = useGetGeneralInfoQuery();
 
   const [
     setGeneralInfo,
@@ -63,20 +62,15 @@ export default function GeneralInfo() {
   ] = useUpdateGeneralInfoMutation();
 
   useEffect(() => {
-    if (
-      generalInfoFetchedSuccesfully &&
-      !country &&
-      !about &&
-      isLegallyAuthorized == undefined
-    ) {
-      const data = (generalInfoData as unknown as IGeneralInfoResponse)
-        .generalInfo;
+    if (generalInfoFetchedSuccesfully && generalInfoData) {
+      const data = generalInfoData.generalInfo;
       dispatch(setCountry(data.currentCountry));
       dispatch(setRegion(data.currentRegion));
       dispatch(setCity(data.currentCity));
       dispatch(setLegallyAuthorized(data.legallyAuthorized));
       dispatch(setAbout(data.bio));
     }
+
     if (
       generalInfoFetchedUnsuccesfully &&
       "status" in generalInfoLoadingError

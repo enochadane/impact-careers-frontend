@@ -1,40 +1,45 @@
 import { baseQueryWithReauth } from "@/store/baseQuery";
-import { IGeneralInfoRequest } from "@/types/onboarding/general-info";
-import { getCookie } from "@/utils/cookie";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+import {
+  IGeneralInfoRequest,
+  IGeneralInfoResponse,
+} from "@/types/onboarding/general-info";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
 export const generalInfoApiSlice = createApi({
   reducerPath: "onboarding/general-info/api",
   baseQuery: baseQueryWithReauth,
+  tagTypes: ["general-info"],
   endpoints(builder) {
+    const url = "survey/general-info";
     return {
-      setGeneralInfo: builder.mutation({
-        query: (body: IGeneralInfoRequest) => {
+      setGeneralInfo: builder.mutation<any, IGeneralInfoRequest>({
+        query: (body) => {
           return {
-            url: "",
+            url,
             method: "POST",
             body: body,
           };
         },
+        invalidatesTags: ["general-info"],
       }),
 
-      getGeneralInfo: builder.query({
+      getGeneralInfo: builder.query<IGeneralInfoResponse, void>({
         query: () => ({
-          url: "survey/general-info",
+          url,
           method: "GET",
         }),
+        providesTags: ["general-info"],
       }),
 
-      updateGeneralInfo: builder.mutation({
+      updateGeneralInfo: builder.mutation<any, IGeneralInfoRequest>({
         query: (body: IGeneralInfoRequest) => {
           return {
-            url: "",
+            url,
             method: "PATCH",
             body: body,
           };
         },
+        invalidatesTags: ["general-info"],
       }),
     };
   },

@@ -13,19 +13,19 @@ import Skills from "@/components/onboarding/skills/Skills";
 import WorkHistory from "@/components/onboarding/work-history/WorkHistory";
 import { useAppSelector } from "@/store/hooks";
 
+const Steps = [
+  GeneralInfo,
+  Skills,
+  WorkHistory,
+  Certifications,
+  Education,
+  IdealJob,
+];
+
 export default function OnboardingPage() {
   const currentStep = useAppSelector(
     (state) => state.onboarding.currentStep
   ) as number;
-
-  const Steps = [
-    GeneralInfo,
-    Skills,
-    WorkHistory,
-    Certifications,
-    Education,
-    IdealJob,
-  ];
 
   const Step = Steps[currentStep];
 

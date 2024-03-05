@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PulseLoader } from "react-spinners";
 
 import Button from "../common/Button";
 
@@ -41,12 +41,7 @@ export default function NavigationButtons({
           onClick={onNextClick}
         >
           {isInProgress ? (
-            <Image
-              src="/images/auth/EllipsisLoading.gif"
-              alt=""
-              width={35}
-              height={35}
-            />
+            <PulseLoader color="white" />
           ) : (
             <div className="flex items-center gap-3">
               <div>Next Step</div>
