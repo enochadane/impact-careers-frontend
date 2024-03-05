@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
+import { PulseLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
 import Input from "@/components/common/Input";
@@ -22,12 +22,10 @@ import {
   setShowExperienceModal,
 } from "@/store/onboarding/work-history/work-history-slice";
 import IWorkExperience, {
-  IPostExperienceResponse,
   IWorkExperienceDateFormated,
 } from "@/types/onboarding/work-history";
 import { stringToDate } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
-import PulseLoader from "@/components/common/PulseLoader";
 
 const industryOptions = [
   "Software Engineering",
@@ -110,8 +108,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
   useEffect(() => {
     if (isPostExperienceSuccess) {
       if (postExperienceData) {
-        const data = (postExperienceData as IPostExperienceResponse)
-          .workHistory;
+        const data = postExperienceData.workHistory;
         dispatch(addExperience({ ...currentExperience, id: data.id }));
       }
       toast.success("Added successfully!");

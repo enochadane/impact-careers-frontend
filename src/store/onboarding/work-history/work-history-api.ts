@@ -1,60 +1,64 @@
-import IWorkExperience, {
+import { baseQueryWithReauth } from "@/store/baseQuery";
+import {
+  IEditExperienceResponse,
+  IGetExperiencesResponse,
+  IPostExperienceResponse,
   IWorkExperienceDateFormated,
 } from "@/types/onboarding/work-history";
-import { getCookie } from "@/utils/cookie";
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const baseUrl = "survey/work-history/";
 
 export const workHistoryApiSlice = createApi({
   reducerPath: "onboarding/work-history/api",
-  baseQuery: fetchBaseQuery({
-    baseUrl: `${BACKEND_URL}/api/survey/work-history/`,
-    prepareHeaders: (headers) => {
-      const token = getCookie("accessToken");
-      if (token) {
-        headers.set("authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
-
+  baseQuery: baseQueryWithReauth,
+  tagTypes: ["work-history"],
   endpoints(builder) {
     return {
-      postExperience: builder.mutation({
+      postExperience: builder.mutation<
+        IPostExperienceResponse,
+        IWorkExperienceDateFormated
+      >({
         query: (body: IWorkExperienceDateFormated) => {
           return {
-            url: "",
+            url: baseUrl,
             method: "POST",
             body: body,
           };
         },
+        invalidatesTags: ["work-history"],
       }),
 
-      deleteExperience: builder.mutation({
-        query: (id: string) => {
+      deleteExperience: builder.mutation<any, string>({
+        query: (id) => {
           return {
-            url: `${id}`,
+            url: `${baseUrl}${id}`,
             method: "DELETE",
           };
         },
+        invalidatesTags: ["work-history"],
       }),
 
-      updateExperience: builder.mutation({
-        query: (body: IWorkExperienceDateFormated) => {
+      updateExperience: builder.mutation<
+        IEditExperienceResponse,
+        IWorkExperienceDateFormated
+      >({
+        query: (body) => {
           return {
-            url: `${body.id}`,
+            url: `${baseUrl}${body.id}`,
             method: "PATCH",
             body: body,
           };
         },
+        invalidatesTags: ["work-history"],
       }),
 
-      getAllExperiences: builder.query({
+      getAllExperiences: builder.query<IGetExperiencesResponse, void>({
         query: () => ({
-          url: "",
+          url: baseUrl,
           method: "GET",
         }),
+        providesTags: ["work-history"],
       }),
     };
   },
