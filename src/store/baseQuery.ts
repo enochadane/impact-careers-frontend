@@ -33,7 +33,7 @@ export const baseQueryWithReauth: BaseQueryFn<
     const refreshResult = await baseQuery(
       {
         url: "auth/token/refresh",
-        method: "POST",
+        method: "PATCH",
         body: { refreshToken },
       },
       api,
