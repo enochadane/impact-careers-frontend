@@ -16,12 +16,16 @@ import {
 } from "@/store/auth/auth-api";
 import { updateLogin as updateLoginState } from "@/store/auth/auth-slice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { IOtpResponse } from "@/types/auth";
-import { saveToken, setCookie } from "@/utils/cookie";
+import { useGetAllQuery as useGetAllOnboardingInfoQuery } from "@/store/onboarding/onboarding-api";
+import { saveToken } from "@/utils/cookie";
 import validateEmail from "@/utils/email-validator";
 import FacebookIcon from "@public/images/auth/facebook.svg";
 import GoogleIcon from "@public/images/auth/google.svg";
 import LinkedInIcon from "@public/images/auth/linkedin.svg";
+import {
+  CompletionStatus,
+  IGetAllOnboardingResponse,
+} from "@/types/onboarding";
 
 export default function Login() {
   const router = useRouter();
@@ -31,6 +35,7 @@ export default function Login() {
   const rememberMe = useAppSelector((state) => state.auth.login.rememberMe);
   const [isEmailValid, setIsEmailValid] = useState(true);
   const [showOtpVerification, setShowOtpVerification] = useState(false);
+  const [skipOnboardingFetch, setSkipOnboardingFetch] = useState(true);
 
   const [
     loginUser,
@@ -50,6 +55,11 @@ export default function Login() {
       isLoading: isOtpLoading,
     },
   ] = useVerifyLoginOtpMutation();
+
+  const { data: generalInfoData, isSuccess: isGeneralInfoDataSuccess } =
+    useGetAllOnboardingInfoQuery(undefined, {
+      skip: skipOnboardingFetch,
+    });
 
   const handleUserLogin = () => {
     loginUser({
@@ -75,9 +85,22 @@ export default function Login() {
   useEffect(() => {
     if (isOtpSuccess && otpData) {
       saveToken(otpData, rememberMe);
-      router.push("/");
+      setSkipOnboardingFetch(false);
     }
   }, [isOtpSuccess, otpData, rememberMe, router]);
+
+  useEffect(() => {
+    if (isGeneralInfoDataSuccess && generalInfoData) {
+      if (
+        generalInfoData.survey.completionStatus == CompletionStatus.COMPLETED
+      ) {
+        router.push("/");
+      } else {
+        router.push("/onboarding");
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isGeneralInfoDataSuccess, generalInfoData]);
 
   return (
     <div className="flex flex-col justify-center items-center min-h-full w-full">

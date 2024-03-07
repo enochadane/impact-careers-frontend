@@ -3,7 +3,6 @@ import { IAuthState } from "@/types/auth";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState: IAuthState = {
-  token: "",
   signup: {
     role: "",
     firstName: "",
@@ -21,9 +20,6 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    setToken(state, action: PayloadAction<string>) {
-      state.token = action.payload;
-    },
     updateSignup(state, action: PayloadAction<KeyValuePair>) {
       state.signup = { ...state.signup, ...action.payload };
     },
@@ -33,5 +29,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { setToken, updateSignup, updateLogin } = authSlice.actions;
+export const { updateSignup, updateLogin } = authSlice.actions;
 export default authSlice;

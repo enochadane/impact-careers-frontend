@@ -1,13 +1,16 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  currentStep: 0,
+  currentStep: -1,
 };
 
 const onboardingSlice = createSlice({
   name: "onboarding",
   initialState,
   reducers: {
+    setCurrentStep(state, action: PayloadAction<number>) {
+      state.currentStep = action.payload;
+    },
     stepBack(state) {
       state.currentStep--;
     },
@@ -17,5 +20,5 @@ const onboardingSlice = createSlice({
   },
 });
 
-export const { stepBack, stepForward } = onboardingSlice.actions;
+export const { stepBack, stepForward, setCurrentStep } = onboardingSlice.actions;
 export default onboardingSlice;

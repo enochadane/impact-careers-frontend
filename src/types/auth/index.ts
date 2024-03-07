@@ -1,5 +1,4 @@
 export interface IAuthState {
-  token: string;
   signup: ISignupState;
   login: ILoginState;
 }

@@ -1,23 +1,22 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { getCookie } from "@/utils/cookie";
-import { useAppDispatch } from "@/store/hooks";
-import { setToken } from "@/store/auth/auth-slice";
 
 export default function TokenProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const dispatch = useAppDispatch();
+  const router = useRouter();
 
   useEffect(() => {
     const accessToken = getCookie("accessToken");
 
-    if (accessToken) {
-      dispatch(setToken(accessToken));
+    if (!accessToken) {
+      router.push("/login");
     }
   });
 

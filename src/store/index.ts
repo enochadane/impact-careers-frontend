@@ -1,21 +1,22 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore } from "@reduxjs/toolkit";
 
-import { authApiSlice } from './auth/auth-api';
-import authSlice from './auth/auth-slice';
-import { userApiSlice } from './auth/user-api';
-import { certificationsApiSlice } from './onboarding/certifications/certifications-api';
-import certificationsSlice from './onboarding/certifications/certifications-slice';
-import { educationApiSlice } from './onboarding/education/education-api';
-import educationSlice from './onboarding/education/education-slice';
-import { generalInfoApiSlice } from './onboarding/general-info/general-info-api';
-import generalInfoSlice from './onboarding/general-info/general-info-slice';
-import { idealJobApiSlice } from './onboarding/ideal-job/ideal-job-api';
-import idealJobSlice from './onboarding/ideal-job/ideal-job-slice';
-import onboardingSlice from './onboarding/onboarding-slice';
-import { skillsApiSlice } from './onboarding/skills/skills-api';
-import skillsSlice from './onboarding/skills/skills-slice';
-import { workHistoryApiSlice } from './onboarding/work-history/work-history-api';
-import workHistorySlice from './onboarding/work-history/work-history-slice';
+import { authApiSlice } from "./auth/auth-api";
+import authSlice from "./auth/auth-slice";
+import { userApiSlice } from "./auth/user-api";
+import { certificationsApiSlice } from "./onboarding/certifications/certifications-api";
+import certificationsSlice from "./onboarding/certifications/certifications-slice";
+import { educationApiSlice } from "./onboarding/education/education-api";
+import educationSlice from "./onboarding/education/education-slice";
+import { generalInfoApiSlice } from "./onboarding/general-info/general-info-api";
+import generalInfoSlice from "./onboarding/general-info/general-info-slice";
+import { idealJobApiSlice } from "./onboarding/ideal-job/ideal-job-api";
+import idealJobSlice from "./onboarding/ideal-job/ideal-job-slice";
+import onboardingApiSlice from "./onboarding/onboarding-api";
+import onboardingSlice from "./onboarding/onboarding-slice";
+import { skillsApiSlice } from "./onboarding/skills/skills-api";
+import skillsSlice from "./onboarding/skills/skills-slice";
+import { workHistoryApiSlice } from "./onboarding/work-history/work-history-api";
+import workHistorySlice from "./onboarding/work-history/work-history-slice";
 
 export const store = configureStore({
   reducer: {
@@ -29,6 +30,7 @@ export const store = configureStore({
     idealJob: idealJobSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,
     [userApiSlice.reducerPath]: userApiSlice.reducer,
+    [onboardingApiSlice.reducerPath]: onboardingApiSlice.reducer,
     [generalInfoApiSlice.reducerPath]: generalInfoApiSlice.reducer,
     [skillsApiSlice.reducerPath]: skillsApiSlice.reducer,
     [workHistoryApiSlice.reducerPath]: workHistoryApiSlice.reducer,
@@ -40,6 +42,7 @@ export const store = configureStore({
     return getDefaultMiddleware().concat(
       authApiSlice.middleware,
       userApiSlice.middleware,
+      onboardingApiSlice.middleware,
       generalInfoApiSlice.middleware,
       skillsApiSlice.middleware,
       workHistoryApiSlice.middleware,

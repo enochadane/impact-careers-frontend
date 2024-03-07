@@ -114,8 +114,9 @@ export default function Signup() {
   useEffect(() => {
     if (isOtpSuccess && otpData) {
       saveToken(otpData, true);
-      router.push("/");
+      router.push("/onboarding");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOtpSuccess, otpData]);
 
   return (
