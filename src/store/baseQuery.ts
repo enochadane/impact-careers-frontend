@@ -29,7 +29,6 @@ export const baseQueryWithReauth: BaseQueryFn<
 
   if (result.error && result.error.status === 400) {
     const refreshToken = getCookie("refreshToken");
-    console.log("Token expired and refreshing ...");
     const refreshResult = await baseQuery(
       {
         url: "auth/token/refresh",
@@ -44,7 +43,6 @@ export const baseQueryWithReauth: BaseQueryFn<
       const accessToken = (refreshResult.data as IRefreshTokenResponse)
         .accessToken;
       saveToken({ accessToken }, true);
-      console.log("Token refreshed!");
       result = await baseQuery(args, api, extraOptions);
     } else {
       removeToken();

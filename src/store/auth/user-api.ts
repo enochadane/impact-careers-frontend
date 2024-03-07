@@ -1,10 +1,10 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 
-import { baseQuery } from "../baseQuery";
+import { baseQueryWithReauth } from "../baseQuery";
 
 export const userApiSlice = createApi({
   reducerPath: "user/api",
-  baseQuery: baseQuery,
+  baseQuery: baseQueryWithReauth,
 
   endpoints(builder) {
     return {

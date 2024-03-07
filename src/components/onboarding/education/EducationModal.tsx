@@ -222,9 +222,7 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
                   }
                 />
                 <SearchWithDropdown
-                  options={generateYearList(1995).map((year) =>
-                    year.toString()
-                  )}
+                  options={generateYearList().map((year) => year.toString())}
                   selectedValue={currentEducation.startDate.year}
                   placeholder="Select year"
                   onChoose={(value) =>
@@ -245,7 +243,12 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
               <div className="mb-2">End date (or expected)</div>
               <div className="flex gap-2">
                 <SearchWithDropdown
-                  options={monthsOfYear}
+                  options={
+                    currentEducation.startDate.year &&
+                    currentEducation.startDate.month
+                      ? monthsOfYear
+                      : []
+                  }
                   selectedValue={currentEducation.endDate.month}
                   placeholder="Select month"
                   onChoose={(value) =>
@@ -261,9 +264,14 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
                   }
                 />
                 <SearchWithDropdown
-                  options={generateYearList(1995).map((year) =>
-                    year.toString()
-                  )}
+                  options={
+                    currentEducation.startDate.year &&
+                    currentEducation.startDate.month
+                      ? generateYearList(
+                          parseInt(currentEducation.startDate.year)
+                        ).map((year) => year.toString())
+                      : []
+                  }
                   selectedValue={currentEducation.endDate.year}
                   placeholder="Select year"
                   onChoose={(value) =>

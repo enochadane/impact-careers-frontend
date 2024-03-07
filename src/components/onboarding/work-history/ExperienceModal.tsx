@@ -224,7 +224,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
               <div className="mb-2">Location type</div>
               <div>
                 <SearchWithDropdown
-                  options={["In-person", "Remote"]}
+                  options={["On-site", "Remote", "Hybrid"]}
                   selectedValue={currentExperience.locationType}
                   placeholder="Select location type"
                   onChoose={(value) =>
@@ -285,7 +285,12 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
               <div className="mb-2">End date</div>
               <div className="flex gap-2">
                 <SearchWithDropdown
-                  options={monthsOfYear}
+                  options={
+                    currentExperience.startDate.month &&
+                    currentExperience.startDate.year
+                      ? monthsOfYear
+                      : []
+                  }
                   selectedValue={currentExperience.endDate.month}
                   placeholder="Select month"
                   onChoose={(value) =>
@@ -301,9 +306,14 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
                   }
                 />
                 <SearchWithDropdown
-                  options={generateYearList(1995).map((year) =>
-                    year.toString()
-                  )}
+                  options={
+                    currentExperience.startDate.month &&
+                    currentExperience.startDate.year
+                      ? generateYearList(
+                          parseInt(currentExperience.startDate.year)
+                        ).map((year) => year.toString())
+                      : []
+                  }
                   selectedValue={currentExperience.endDate.year}
                   placeholder="Select year"
                   onChoose={(value) =>

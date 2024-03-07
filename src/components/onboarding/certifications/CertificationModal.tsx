@@ -27,7 +27,6 @@ import ICertification, {
 import { stringToDate } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
 
-
 import { PulseLoader } from "react-spinners";
 export default function CertificationModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
@@ -212,7 +211,12 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
               <div className="mb-2">Expiration date</div>
               <div className="flex gap-2">
                 <SearchWithDropdown
-                  options={monthsOfYear}
+                  options={
+                    currentCertification.issueDate.year &&
+                    currentCertification.issueDate.month
+                      ? monthsOfYear
+                      : []
+                  }
                   selectedValue={currentCertification.expirationDate.month}
                   placeholder="Select month"
                   onChoose={(value) =>
@@ -228,9 +232,14 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
                   }
                 />
                 <SearchWithDropdown
-                  options={generateYearList(1995).map((year) =>
-                    year.toString()
-                  )}
+                  options={
+                    currentCertification.issueDate.year &&
+                    currentCertification.issueDate.month
+                      ? generateYearList(
+                          parseInt(currentCertification.issueDate.year)
+                        ).map((year) => year.toString())
+                      : []
+                  }
                   selectedValue={currentCertification.expirationDate.year}
                   placeholder="Select year"
                   onChoose={(value) =>
