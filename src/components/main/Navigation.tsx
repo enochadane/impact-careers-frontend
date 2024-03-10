@@ -10,7 +10,7 @@ import NavPage from "./NavPage";
 
 export default function Navigation() {
   return (
-    <div className="flex justify-between items-center h-[72px] mt-1">
+    <div className="flex justify-between items-center h-[72px] pt-1 z-50 px-10">
       <Logo />
       <div className="flex gap-4">
         <NavPage text="Jobs" url="/jobs" active={true} />

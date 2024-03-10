@@ -7,7 +7,7 @@ export default function Button({
   return (
     <button
       className={`
-        outline outline-1 flex justify-center items-center gap-x-3 text-md rounded-md ${className}`}
+        outline outline-1 flex justify-center items-center gap-x-3 text-md rounded-md ${className} transition-colors duration-500 ease-in-out`}
       {...props}
     >
       {props.children}
