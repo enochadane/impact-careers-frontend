@@ -14,3 +14,12 @@
 .generalinfo ::-webkit-scrollbar {
   width: 0px;
 }
+
+.job-filter ::-webkit-scrollbar {
+  width: 3px;
+
+}
+
+.job-filter ::-webkit-scrollbar-thumb {
+  background-color: rgb(229 231 235);
+}

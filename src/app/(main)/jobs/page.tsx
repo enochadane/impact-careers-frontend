@@ -13,7 +13,7 @@ export default function Jobs() {
   const [selected, setSelected] = useState(-1);
 
   return (
-    <div className="w-full space-y-5">
+    <div className="space-y-5">
       <div className="text-2xl font-semibold">Jobs</div>
       <Search />
       <div className="flex gap-4 border-b-2 border-grap-500">
@@ -22,9 +22,9 @@ export default function Jobs() {
         <NavPage text="Saved vacancies" url="?tab=saved" />
       </div>
       <div className="font-medium text-lg">Feed</div>
-      <div className="flex flex-row gap-5">
+      <div className="flex gap-5">
         <div className="flex-1 space-y-10">
-          {Array.from({ length: 5 }, (_, index) => index + 1).map((_, key) => (
+          {Array.from({ length: 7 }, (_, index) => index + 1).map((_, key) => (
             <div
               onClick={() => {
                 setShowDetail(true);
@@ -40,7 +40,7 @@ export default function Jobs() {
 
         <div
           className={cn(
-            "flex-none transition-all duration-700 ease-in-out translate-x-[100rem] invisible relative h-0 w-0",
+            "flex-none transition-all duration-700 ease-in-out translate-x-[100rem] invisible h-0 w-0 overflow-hidden",
             showDetail && "translate-x-0 visible block h-auto w-1/2"
           )}
         >

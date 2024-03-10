@@ -1,11 +1,13 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import "rc-slider/assets/index.css";
+
 import { Prompt } from "next/font/google";
 
+import ToasterProvider from "@/components/common/ToasterProvider";
 import ReduxProvider from "@/components/ReduxProvider";
 import TokenProvider from "@/components/TokenProvider";
-import ToasterProvider from "@/components/common/ToasterProvider";
 
+import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Impact Careers",
   description: "",

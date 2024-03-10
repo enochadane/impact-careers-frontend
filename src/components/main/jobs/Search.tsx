@@ -5,7 +5,7 @@ import { useState } from "react";
 import Button from "@/components/common/Button";
 import { cn } from "@/utils/cn";
 import ClearSearchIcon from "@public/images/main/jobs/clear-search.svg";
-import FilterOffIcon from "@public/images/main/jobs/filter-off.svg";
+import Filter from "./filters/Filters";
 
 export default function Search() {
   const [focused, setFocused] = useState(false);
@@ -55,7 +55,7 @@ export default function Search() {
       </div>
 
       <div className="flex-none">
-        <FilterOffIcon />
+        <Filter />
       </div>
 
       <div className="flex-none">

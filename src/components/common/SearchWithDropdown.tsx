@@ -47,7 +47,7 @@ export default function SearchWithDropdown({
         />
         {showIcon && (
           <div
-            className={`flex absolute inset-y-0 right-2 items-center pl-3 pointer-events-none transition-transform duration-600 ${
+            className={`flex absolute inset-y-0 right-2 items-center pl-3 pointer-events-none transition-transform duration-600  text-gray-200 ${
               focused && "rotate-180 transform translate-x-1/4"
             }`}
           >
