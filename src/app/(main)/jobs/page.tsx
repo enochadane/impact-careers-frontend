@@ -10,7 +10,7 @@ import NavPage from "@/components/main/NavPage";
 import { cn } from "@/utils/cn";
 
 export default function Jobs() {
-  const tab = useSearchParams().get("tab");
+  const tab = "feed" as string;
 
   const [showDetail, setShowDetail] = useState(false);
   const [selected, setSelected] = useState(-1);
