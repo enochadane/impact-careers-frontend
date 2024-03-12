@@ -12,7 +12,7 @@ export default function Filter({
   selected?: number;
   children: React.ReactNode;
 }) {
-  const [showContent, setShowContent] = useState(true);
+  const [showContent, setShowContent] = useState(false);
 
   return (
     <div className="space-y-4 job-filter">
@@ -42,8 +42,8 @@ export default function Filter({
       </div>
       <div
         className={cn(
-          "max-h-[150px] px-3 overflow-hidden hover:overflow-y-auto",
-          !showContent && "hidden"
+          "max-h-[150px] px-3 overflow-hidden hover:overflow-y-auto transition-all duration-500 ease-in-out",
+          !showContent && "max-h-0"
         )}
       >
         {children}
