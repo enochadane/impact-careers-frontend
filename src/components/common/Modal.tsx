@@ -17,7 +17,7 @@ export interface ModalProps extends React.ComponentProps<"div"> {
 export default function Modal(props: ModalProps) {
   return (
     <Transition.Root show={props.open} as={Fragment}>
-      <Dialog as="div" className="relative z-10" onClose={props.setOpen}>
+      <Dialog as="div" className="relative z-50" onClose={props.setOpen}>
         <Transition.Child
           as={Fragment}
           enter="ease-out duration-500"
