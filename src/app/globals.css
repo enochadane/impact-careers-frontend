@@ -15,8 +15,9 @@
   width: 0px;
 }
 
-.hideScrollbar ::-webkit-scrollbar {
+[class~="hideScrollbar"]::-webkit-scrollbar {
   width: 0px;
+
 }
 
 .job-filter ::-webkit-scrollbar {
