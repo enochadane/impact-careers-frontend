@@ -65,7 +65,7 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Check details"
+        text="Check Details"
         id="check-details"
       />
     </div>

@@ -3,6 +3,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { authApiSlice } from "./auth/auth-api";
 import authSlice from "./auth/auth-slice";
 import { userApiSlice } from "./auth/user-api";
+import applyJobSlice from "./main/jobs/apply/apply-slice";
 import filtersSlice from "./main/jobs/filters/filters-slice";
 import { certificationsApiSlice } from "./onboarding/certifications/certifications-api";
 import certificationsSlice from "./onboarding/certifications/certifications-slice";
@@ -30,6 +31,7 @@ export const store = configureStore({
     education: educationSlice.reducer,
     idealJob: idealJobSlice.reducer,
     jobsfilters: filtersSlice.reducer,
+    applyjob: applyJobSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,
     [userApiSlice.reducerPath]: userApiSlice.reducer,
     [onboardingApiSlice.reducerPath]: onboardingApiSlice.reducer,

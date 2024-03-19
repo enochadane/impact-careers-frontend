@@ -1,6 +1,9 @@
 import { useState } from "react";
 
 import Button from "@/components/common/Button";
+import { useAppDispatch } from "@/store/hooks";
+import { setCurrentStep } from "@/store/main/jobs/apply/apply-slice";
+import { cn } from "@/utils/cn";
 import CreateCVSvgIcon from "@public/images/main/jobs/apply/create-cv.svg";
 
 const MyCV = `I am writing to express my strong interest in the vacant position of Graphic Designer at Roche Comoany. With my comprehensive skill set and a genuine passion for visual communication, I am confident in my ability to make a significant contribution to your creative team.
@@ -11,15 +14,20 @@ One of my core strengths is my ability to combine creativity with a strategic mi
 `;
 
 export default function CoverLetter() {
+  const dispatch = useAppDispatch();
   const [displayCV, setDisplayCV] = useState(false);
   const [generatedCV, setGeneratedCV] = useState(MyCV);
+  const [applyWithoutCV, setApplyWithoutCV] = useState(false);
 
   return (
     <div className="space-y-5 mb-40">
       <div className="text-xl font-medium">Cover Letter</div>
       <div
         className="flex items-center gap-4 border-[1px] p-5 border-gray-200 rounded-md cursor-pointer hover:border-primary-500 font-medium hover:bg-primary-100/30"
-        onClick={() => setDisplayCV(true)}
+        onClick={() => {
+          setDisplayCV(true);
+          setApplyWithoutCV(false);
+        }}
       >
         <CreateCVSvgIcon />
         <div className="flex flex-col">
@@ -30,8 +38,14 @@ export default function CoverLetter() {
         </div>
       </div>
       <Button
-        className="mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold w-full hover:bg-primary-100/30"
-        onClick={() => {}}
+        className={cn(
+          "mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold w-full hover:bg-primary-100/30",
+          applyWithoutCV && "bg-primary-100/30"
+        )}
+        onClick={() => {
+          setApplyWithoutCV(true);
+          setDisplayCV(false);
+        }}
       >
         Apply without Cover Letter
       </Button>
@@ -61,7 +75,7 @@ export default function CoverLetter() {
       ${" text-primary-900 "}
       ${false && "invisible"}
       `}
-            onClick={() => {}}
+            onClick={() => dispatch(setCurrentStep(0))}
           >
             Back
           </Button>
@@ -70,13 +84,13 @@ export default function CoverLetter() {
           <Button
             className={`mt-3 font-semibold text-md h-[50px] min-w-[190px]
       ${
-        !false
+        applyWithoutCV || displayCV
           ? "bg-primary-700 text-white hover:bg-primary-500"
           : "bg-gray-100 text-gray-400 outline-none cursor-not-allowed"
       }
       `}
-            disabled={false}
-            onClick={() => {}}
+            disabled={applyWithoutCV == false && displayCV == false}
+            onClick={() => dispatch(setCurrentStep(2))}
           >
             Check Application
           </Button>

@@ -6,8 +6,16 @@ import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
 import { cn } from "@/utils/cn";
 
-export default function CVLibraryModal({ open, setOpen }: ModalProps) {
-  const [picked, setPicked] = useState(false);
+interface CVLibraryModalProps extends ModalProps {
+  onSelect: () => void;
+}
+
+export default function CVLibraryModal({
+  open,
+  setOpen,
+  onSelect,
+}: CVLibraryModalProps) {
+  const [picked, setPicked] = useState(-1);
   const [focused, setFocused] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -48,7 +56,11 @@ export default function CVLibraryModal({ open, setOpen }: ModalProps) {
 
         <div className="h-[350px] overflow-auto hideScrollbar">
           {Array.from({ length: 10 }, (_, index) => index + 1).map((_, key) => (
-            <CVOption key={key} />
+            <CVOption
+              key={key}
+              onClick={() => setPicked(key)}
+              selected={picked == key}
+            />
           ))}
         </div>
         <div className="flex-1 w-full flex justify-end items-center gap-2 md:gap-6">
@@ -63,12 +75,12 @@ export default function CVLibraryModal({ open, setOpen }: ModalProps) {
           <Button
             className={cn(
               "mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap h-[50px]",
-              picked
+              picked >= 0
                 ? "bg-primary-700 text-white hover:bg-primary-500"
                 : "bg-gray-100 text-gray-400 outline-none cursor-auto"
             )}
-            disabled={picked}
-            onClick={(event) => {}}
+            disabled={picked == -1}
+            onClick={onSelect}
           >
             Select
           </Button>
@@ -78,9 +90,21 @@ export default function CVLibraryModal({ open, setOpen }: ModalProps) {
   );
 }
 
-function CVOption() {
+function CVOption({
+  onClick,
+  selected,
+}: {
+  onClick: () => void;
+  selected: boolean;
+}) {
   return (
-    <div className="flex items-center gap-5 border-[1px] border-white hover:border-primary-500 py-4 px-3 rounded-md cursor-pointer">
+    <div
+      className={cn(
+        "flex items-center gap-5 border-[1px] border-white hover:border-primary-500 py-4 px-3 rounded-md cursor-pointer",
+        selected && "bg-primary-100/50"
+      )}
+      onClick={onClick}
+    >
       <div>
         <svg
           width="40"

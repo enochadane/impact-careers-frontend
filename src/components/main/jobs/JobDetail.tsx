@@ -1,10 +1,15 @@
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+
 import Button from "@/components/common/Button";
-import LinkArrowIcon from "@public/images/main/jobs/link-arrow.svg";
-import Tags from "./Tags";
 import CloseIcon from "@public/images/main/jobs/close.svg";
+import LinkArrowIcon from "@public/images/main/jobs/link-arrow.svg";
+
+import Tags from "./Tags";
 
 export default function JobDetail({ onClose }: { onClose: () => void }) {
+  const router = useRouter();
+
   return (
     <div className="space-y-5 mx-5">
       <div className="flex justify-between">
@@ -30,11 +35,12 @@ export default function JobDetail({ onClose }: { onClose: () => void }) {
       <div>
         <Button
           className="px-3 font-semibold text-md h-[42px] outline-none bg-primary-700 text-white hover:bg-primary-500"
-          onClick={() => {}}
+          onClick={() => router.push("/jobs/1298/apply")}
         >
-          <div className="flex gap-3 items-center">
-            <div>Apply on the Source Website</div>
-            <LinkArrowIcon />
+          <div className="flex gap-3 items-center px-10">
+            Apply
+            {/* <div>Apply on the Source Website</div>
+            <LinkArrowIcon /> */}
           </div>
         </Button>
       </div>

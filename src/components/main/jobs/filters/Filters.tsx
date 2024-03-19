@@ -197,6 +197,7 @@ export default function Filters() {
                     <Filter title="Salary range">
                       <div className="space-y-3 mt-3">
                         <Slider
+                          className="text-primary-100"
                           range
                           allowCross={false}
                           min={0}
@@ -216,8 +217,8 @@ export default function Filters() {
                           }}
                         />
                         <div className="flex justify-between text-gray-400">
-                          <div>{filters.salarayRange.min}$</div>
-                          <div>{filters.salarayRange.max}$</div>
+                          <div>${filters.salarayRange.min}</div>
+                          <div>${filters.salarayRange.max}</div>
                         </div>
                       </div>
                     </Filter>
