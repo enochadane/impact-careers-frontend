@@ -47,7 +47,7 @@ export default function JobDetail({
       <div>
         <Button
           className="px-3 font-semibold text-md h-[42px] outline-none bg-primary-700 text-white hover:bg-primary-500"
-          onClick={() => router.push("/jobs/1298/apply")}
+          onClick={() => router.push(job.url)}
         >
           <Link href={job.url} className="flex gap-3 items-center px-6">
             {/* Apply */}
