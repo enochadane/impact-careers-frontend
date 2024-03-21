@@ -2,12 +2,24 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import Button from "@/components/common/Button";
+import { IGetJobsResponse } from "@/types/main/jobs/jobs";
 import CloseIcon from "@public/images/main/jobs/close.svg";
 import LinkArrowIcon from "@public/images/main/jobs/link-arrow.svg";
 
 import Tags from "./Tags";
+import Link from "next/link";
 
-export default function JobDetail({ onClose }: { onClose: () => void }) {
+function removeHTMLTags(input: string): string {
+  return input.replace(/<[^>]*>/g, "");
+}
+
+export default function JobDetail({
+  onClose,
+  job,
+}: {
+  onClose: () => void;
+  job: IGetJobsResponse;
+}) {
   const router = useRouter();
 
   return (
@@ -23,8 +35,8 @@ export default function JobDetail({ onClose }: { onClose: () => void }) {
             />
           </div>
           <div>
-            <div className="font-medium text-xl">DevOps Engineer</div>
-            <div>Archo</div>
+            <div className="font-medium text-xl">{job.title}</div>
+            <div>{job.companyName}</div>
           </div>
         </div>
         <div onClick={onClose} className="cursor-pointer">
@@ -37,32 +49,21 @@ export default function JobDetail({ onClose }: { onClose: () => void }) {
           className="px-3 font-semibold text-md h-[42px] outline-none bg-primary-700 text-white hover:bg-primary-500"
           onClick={() => router.push("/jobs/1298/apply")}
         >
-          <div className="flex gap-3 items-center px-10">
-            Apply
-            {/* <div>Apply on the Source Website</div>
-            <LinkArrowIcon /> */}
-          </div>
+          <Link href={job.url} className="flex gap-3 items-center px-6">
+            {/* Apply */}
+            <div>Apply on the Source Website</div>
+            <LinkArrowIcon />
+          </Link>
         </Button>
       </div>
-      <Tags />
+      <Tags job={job} />
 
       <div>
         <div className="font-medium text-lg">Job Description</div>
-        <div className="text-justify">
-          Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu
-          turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec
-          fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus
-          elit sed risus. Maecenas eget condimentum velit, sit amet feugiat
-          lectus. Class aptent taciti sociosqu ad litora torquent per conubia
-          nostra, per inceptos himenaeos.Praesent auctor purus luctus enim
-          egestas, ac scelerisque ante pulvinar. Donec ut rhoncus ex.
-          Suspendisse ac rhoncus nisl, eu tempor urna. Curabitur vel bibendum
-          lorem. Morbi convallis convallis diam sit amet lacinia. Aliquam in
-          elementum tellus.
-        </div>
+        <div className="text-justify">{removeHTMLTags(job.description)}</div>
       </div>
 
-      <div>
+      {/* <div>
         <div className="font-medium text-lg">Requirements</div>
         <div className="text-justify">
           <ul className="list-disc list-inside	">
@@ -75,9 +76,9 @@ export default function JobDetail({ onClose }: { onClose: () => void }) {
             )}
           </ul>
         </div>
-      </div>
+      </div> */}
 
-      <div>
+      {/* <div>
         <div className="font-medium text-lg">What Sets You Apart:</div>
         <div className="text-justify">
           <ul className="list-disc list-inside	">
@@ -114,7 +115,7 @@ export default function JobDetail({ onClose }: { onClose: () => void }) {
           identity or expression, veteran or military status, or any other basis
           prohibited by law.
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

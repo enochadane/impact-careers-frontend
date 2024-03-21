@@ -1,19 +1,36 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import JobDetail from "@/components/main/jobs/JobDetail";
 import JobItem from "@/components/main/jobs/JobItem";
 import Search from "@/components/main/jobs/Search";
 import NavPage from "@/components/main/NavPage";
+import { useAppDispatch } from "@/store/hooks";
+import { useGetJobsQuery } from "@/store/main/jobs/jobs-api";
+import { setDetailJob } from "@/store/main/jobs/jobs-slice";
 import { cn } from "@/utils/cn";
+import { IGetJobsResponse } from "@/types/main/jobs/jobs";
 
 export default function Jobs() {
+  const dispatch = useAppDispatch();
+
   const tab = "feed" as string;
 
-  const [showDetail, setShowDetail] = useState(false);
-  const [selected, setSelected] = useState(-1);
+  const [selected, setSelected] = useState<IGetJobsResponse | null>();
+
+  const {
+    data: jobsData,
+    isSuccess: isJobsDataSuccess,
+    isLoading: isJobsDataLoading,
+  } = useGetJobsQuery();
+
+  useEffect(() => {
+    if (isJobsDataSuccess && jobsData) {
+      console.log(jobsData);
+    }
+  }, [jobsData, isJobsDataSuccess]);
 
   return (
     <div className="space-y-5">
@@ -35,16 +52,19 @@ export default function Jobs() {
       <div className="font-medium text-lg">Feed</div>
       <div className="flex gap-5">
         <div className="flex-1 space-y-10">
-          {Array.from({ length: 10 }, (_, index) => index + 1).map((_, key) => (
+          {(jobsData ? jobsData.slice(0, 10) : []).map((job, key) => (
             <div
               onClick={() => {
-                setShowDetail(true);
-                setSelected(key);
+                setSelected(job);
               }}
               key={key}
               className="hover:cursor-pointer"
             >
-              <JobItem key={key} selected={key == selected} />
+              <JobItem
+                key={key}
+                selected={selected && job.id == selected.id ? true : false}
+                job={job}
+              />
             </div>
           ))}
         </div>
@@ -52,15 +72,17 @@ export default function Jobs() {
         <div
           className={cn(
             "flex-none transition-all duration-700 ease-in-out translate-x-[100rem] invisible h-0 w-0 overflow-hidden",
-            showDetail && "translate-x-0 visible block h-auto w-1/2"
+            selected && "translate-x-0 visible block h-auto w-1/2"
           )}
         >
-          <JobDetail
-            onClose={() => {
-              setShowDetail(false);
-              setSelected(-1);
-            }}
-          />
+          {selected && (
+            <JobDetail
+              onClose={() => {
+                setSelected(null);
+              }}
+              job={selected}
+            />
+          )}
         </div>
       </div>
     </div>

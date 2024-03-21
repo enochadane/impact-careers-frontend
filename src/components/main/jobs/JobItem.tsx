@@ -1,12 +1,20 @@
 import Image from "next/image";
 
-import BookmarkIcon from "@public/images/main/jobs/bookmark.svg";
-import Tags from "./Tags";
-import OptionsIcon from "@public/images/main/jobs/options.svg";
+import { IGetJobsResponse } from "@/types/main/jobs/jobs";
 import { cn } from "@/utils/cn";
-import Chip from "./Chip";
+import BookmarkIcon from "@public/images/main/jobs/bookmark.svg";
+import OptionsIcon from "@public/images/main/jobs/options.svg";
 
-export default function JobItem({ selected }: { selected: boolean }) {
+import Chip from "./Chip";
+import Tags from "./Tags";
+
+export default function JobItem({
+  selected,
+  job,
+}: {
+  selected: boolean;
+  job: IGetJobsResponse;
+}) {
   return (
     <div
       className={cn(
@@ -25,13 +33,13 @@ export default function JobItem({ selected }: { selected: boolean }) {
             />
           </div>
           <div>
-            <div>DevOps Engineer</div>
-            <div>Archo</div>
+            <div>{job.title}</div>
+            <div>{job.companyName}</div>
           </div>
         </div>
 
         <div className="flex gap-5 items-center">
-          <div>2 hours ago</div>
+          <div>{job.time}</div>
           <div>
             <BookmarkIcon />
           </div>
@@ -40,7 +48,7 @@ export default function JobItem({ selected }: { selected: boolean }) {
           </div>
         </div>
       </div>
-      <Tags />
+      <Tags job={job} />
     </div>
   );
 }
