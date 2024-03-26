@@ -45,15 +45,16 @@ export default function JobDetail({
       </div>
 
       <div>
-        <Button
-          className="px-3 font-semibold text-md h-[42px] outline-none bg-primary-700 text-white hover:bg-primary-500"
-          onClick={() => router.push(job.url)}
-        >
-          <Link href={job.url} className="flex gap-3 items-center px-6">
+        <Button className="px-3 font-semibold text-md h-[42px] outline-none bg-primary-700 text-white hover:bg-primary-500">
+          <a
+            href={job.url}
+            className="flex gap-3 items-center px-6"
+            target="_blank"
+          >
             {/* Apply */}
             <div>Apply on the Source Website</div>
             <LinkArrowIcon />
-          </Link>
+          </a>
         </Button>
       </div>
       <Tags job={job} />
