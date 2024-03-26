@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import ReactPaginate from "react-paginate";
 import { SyncLoader } from "react-spinners";
 
 import JobDetail from "@/components/main/jobs/JobDetail";
@@ -11,12 +12,15 @@ import NavPage from "@/components/main/NavPage";
 import { useAppDispatch } from "@/store/hooks";
 import { useGetJobsQuery } from "@/store/main/jobs/jobs-api";
 import { setDetailJob } from "@/store/main/jobs/jobs-slice";
+import { setCurrentPage } from "@/store/main/main-slice";
 import { IJobResponse } from "@/types/main/jobs/jobs";
 import { cn } from "@/utils/cn";
-import ReactPaginate from "react-paginate";
 
 export default function Jobs() {
   const dispatch = useAppDispatch();
+
+  dispatch(setCurrentPage("jobs"));
+
   const [pageNumber, setPageNumber] = useState(1);
   const [totalPageCount, setTotalPageCount] = useState(1);
 

@@ -17,8 +17,14 @@ import SincereSvgIcon from "@public/images/main/about/sincere.svg";
 import SupportiveSvgIcon from "@public/images/main/about/supportive.svg";
 import TransparentSvgIcon from "@public/images/main/about/transparent.svg";
 import Link from "next/link";
+import { useAppDispatch } from "@/store/hooks";
+import { setCurrentPage } from "@/store/main/main-slice";
 
 export default function About() {
+  const dispatch = useAppDispatch();
+
+  dispatch(setCurrentPage("about"));
+
   return (
     <div className="space-y-32 mb-52">
       <div className="flex justify-between gap-36 mt-5 w-full">

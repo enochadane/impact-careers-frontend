@@ -6,6 +6,7 @@ import { userApiSlice } from "./auth/user-api";
 import applyJobSlice from "./main/jobs/apply/apply-slice";
 import filtersSlice from "./main/jobs/filters/filters-slice";
 import { jobsApiSlice } from "./main/jobs/jobs-api";
+import mainSlice from "./main/main-slice";
 import { certificationsApiSlice } from "./onboarding/certifications/certifications-api";
 import certificationsSlice from "./onboarding/certifications/certifications-slice";
 import { educationApiSlice } from "./onboarding/education/education-api";
@@ -43,6 +44,7 @@ export const store = configureStore({
     [educationApiSlice.reducerPath]: educationApiSlice.reducer,
     [idealJobApiSlice.reducerPath]: idealJobApiSlice.reducer,
     [jobsApiSlice.reducerPath]: jobsApiSlice.reducer,
+    [mainSlice.reducerPath]: mainSlice.reducer,
   },
   middleware: (getDefaultMiddleware) => {
     return getDefaultMiddleware().concat(

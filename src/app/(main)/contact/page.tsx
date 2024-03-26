@@ -1,9 +1,17 @@
+"use client";
+
 import FindAnswerSvgIcon from "@public/images/main/contact/find-answer.svg";
 import FindJobSvgIcon from "@public/images/main/contact/find-job.svg";
 import HireTalentSvgIcon from "@public/images/main/contact/hire-talent.svg";
 import FAQ from "@/components/main/Faq";
+import { useAppDispatch } from "@/store/hooks";
+import { setCurrentPage } from "@/store/main/main-slice";
 
 export default function Contact() {
+  const dispatch = useAppDispatch();
+
+  dispatch(setCurrentPage("contact"));
+
   return (
     <div className="space-y-5 mt-5 mb-40">
       <div className="font-medium text-3xl">Contact</div>
