@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import Button from "@/components/common/Button";
-import { IGetJobsResponse } from "@/types/main/jobs/jobs";
+import { IJobResponse } from "@/types/main/jobs/jobs";
 import CloseIcon from "@public/images/main/jobs/close.svg";
 import LinkArrowIcon from "@public/images/main/jobs/link-arrow.svg";
 
@@ -18,7 +18,7 @@ export default function JobDetail({
   job,
 }: {
   onClose: () => void;
-  job: IGetJobsResponse;
+  job: IJobResponse;
 }) {
   const router = useRouter();
 

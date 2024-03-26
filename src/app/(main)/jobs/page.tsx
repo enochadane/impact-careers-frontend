@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { SyncLoader } from "react-spinners";
 
 import JobDetail from "@/components/main/jobs/JobDetail";
 import JobItem from "@/components/main/jobs/JobItem";
@@ -10,15 +11,15 @@ import NavPage from "@/components/main/NavPage";
 import { useAppDispatch } from "@/store/hooks";
 import { useGetJobsQuery } from "@/store/main/jobs/jobs-api";
 import { setDetailJob } from "@/store/main/jobs/jobs-slice";
+import { IJobResponse } from "@/types/main/jobs/jobs";
 import { cn } from "@/utils/cn";
-import { IGetJobsResponse } from "@/types/main/jobs/jobs";
 
 export default function Jobs() {
   const dispatch = useAppDispatch();
 
   const tab = "feed" as string;
 
-  const [selected, setSelected] = useState<IGetJobsResponse | null>();
+  const [selected, setSelected] = useState<IJobResponse | null>();
 
   const {
     data: jobsData,
@@ -29,6 +30,7 @@ export default function Jobs() {
   useEffect(() => {
     if (isJobsDataSuccess && jobsData) {
       console.log(jobsData);
+      console.log(typeof jobsData);
     }
   }, [jobsData, isJobsDataSuccess]);
 
@@ -52,21 +54,27 @@ export default function Jobs() {
       <div className="font-medium text-lg">Feed</div>
       <div className="flex gap-5">
         <div className="flex-1 space-y-10">
-          {(jobsData ? jobsData.slice(0, 10) : []).map((job, key) => (
-            <div
-              onClick={() => {
-                setSelected(job);
-              }}
-              key={key}
-              className="hover:cursor-pointer"
-            >
-              <JobItem
+          {jobsData ? (
+            jobsData.jobs.slice(1, 11).map((job, key) => (
+              <div
+                onClick={() => {
+                  setSelected(job);
+                }}
                 key={key}
-                selected={selected && job.id == selected.id ? true : false}
-                job={job}
-              />
+                className="hover:cursor-pointer"
+              >
+                <JobItem
+                  key={key}
+                  selected={selected && job.id == selected.id ? true : false}
+                  job={job}
+                />
+              </div>
+            ))
+          ) : (
+            <div className="min-h-[500px] min-w-full flex items-center justify-center">
+              <SyncLoader color="#4ac55e" />
             </div>
-          ))}
+          )}
         </div>
 
         <div

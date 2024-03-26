@@ -1,4 +1,4 @@
-import { IGetJobsResponse, IJobsState } from "@/types/main/jobs/jobs";
+import { IJobResponse, IJobsState } from "@/types/main/jobs/jobs";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState: IJobsState = {
@@ -9,7 +9,7 @@ const jobsSlice = createSlice({
   name: "main/jobs",
   initialState,
   reducers: {
-    setDetailJob(state, action: PayloadAction<IGetJobsResponse | null>) {
+    setDetailJob(state, action: PayloadAction<IJobResponse | null>) {
       state.detailJob = action.payload;
     },
   },

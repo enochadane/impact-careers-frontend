@@ -1,6 +1,7 @@
+import { formatDistanceToNow } from "date-fns";
 import Image from "next/image";
 
-import { IGetJobsResponse } from "@/types/main/jobs/jobs";
+import { IJobResponse } from "@/types/main/jobs/jobs";
 import { cn } from "@/utils/cn";
 import BookmarkIcon from "@public/images/main/jobs/bookmark.svg";
 import OptionsIcon from "@public/images/main/jobs/options.svg";
@@ -13,8 +14,12 @@ export default function JobItem({
   job,
 }: {
   selected: boolean;
-  job: IGetJobsResponse;
+  job: IJobResponse;
 }) {
+  const timeAgo = (date: Date) => {
+    return formatDistanceToNow(new Date(date), { addSuffix: true });
+  };
+
   return (
     <div
       className={cn(
@@ -39,7 +44,7 @@ export default function JobItem({
         </div>
 
         <div className="flex gap-5 items-center">
-          <div>{job.time}</div>
+          <div>{timeAgo(job.time)}</div>
           <div>
             <BookmarkIcon />
           </div>

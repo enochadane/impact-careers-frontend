@@ -1,9 +1,9 @@
-export interface IGetJobsResponse {
+export interface IJobResponse {
   id: string;
   title: string;
   description: string;
   companyName: string;
-  time: string;
+  time: Date;
   salary: string;
   location: string;
   url: string;
@@ -11,6 +11,11 @@ export interface IGetJobsResponse {
   updatedAt: Date;
 }
 
+export interface IGetJobsResponse {
+  totalCount: number;
+  jobs: IJobResponse[];
+}
+
 export interface IJobsState {
-  detailJob: IGetJobsResponse | null;
+  detailJob: IJobResponse | null;
 }
