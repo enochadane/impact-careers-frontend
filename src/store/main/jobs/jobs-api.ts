@@ -10,9 +10,9 @@ export const jobsApiSlice = createApi({
   tagTypes: ["jobs"],
   endpoints(builder) {
     return {
-      getJobs: builder.query<IGetJobsResponse, void>({
-        query: () => ({
-          url: baseUrl,
+      getJobs: builder.query<IGetJobsResponse, number>({
+        query: (page) => ({
+          url: `${baseUrl}?page=${page}`,
           method: "GET",
         }),
         providesTags: ["jobs"],
