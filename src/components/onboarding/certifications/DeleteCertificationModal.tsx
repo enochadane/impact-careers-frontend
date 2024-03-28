@@ -91,7 +91,7 @@ export default function DeleteCertificationModal({
             onClick={() => deleteCertification(certification.id)}
           >
             {isDeleteCertificationLoading ? (
-              <PulseLoader size={12} />
+              <PulseLoader size={12} color="white"/>
             ) : (
               <span>Delete</span>
             )}

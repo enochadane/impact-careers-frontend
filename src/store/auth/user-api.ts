@@ -11,7 +11,7 @@ export const userApiSlice = createApi({
       getUserInfo: builder.query({
         query: () => {
           return {
-            url: "user/",
+            url: "users/me",
             method: "GET",
           };
         },

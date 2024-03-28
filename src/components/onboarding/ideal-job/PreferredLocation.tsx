@@ -48,7 +48,7 @@ export default function PreferredLocation({
     setRegionOptions(
       State.getStatesOfCountry(getCountryCode(idealJob.preferredCountry))
     );
-    if (idealJob.jobTitle) onRegionChange("");
+    // if (idealJob.jobTitle) onRegionChange("");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idealJob.preferredCountry, countryOptions]);
 
@@ -59,7 +59,7 @@ export default function PreferredLocation({
         getStateCode(idealJob.preferredRegion)
       )
     );
-    if (idealJob.jobTitle) onCityChange("");
+    // if (idealJob.jobTitle) onCityChange("");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idealJob.preferredCountry, idealJob.preferredRegion, regionOptions]);
 
