@@ -94,7 +94,7 @@ export default function Login() {
       if (
         generalInfoData.survey.completionStatus == CompletionStatus.COMPLETED
       ) {
-        router.push("/");
+        router.push("/jobs");
       } else {
         router.push("/onboarding");
       }

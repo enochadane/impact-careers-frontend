@@ -21,7 +21,7 @@ export const saveToken = (
 ) => {
   if (rememberMe) {
     var expirationDate = new Date();
-    expirationDate.setMonth(expirationDate.getMonth() + 12); // Expires after one year
+    expirationDate.setFullYear(expirationDate.getFullYear() + 5); // Expires after 5 years
     if (accessToken) {
       setCookie("accessToken", accessToken, {
         expires: expirationDate,
