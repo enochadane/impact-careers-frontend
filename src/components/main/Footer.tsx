@@ -9,9 +9,9 @@ import Logo from "../common/Logo";
 
 export default function Footer() {
   return (
-    <div className="bg-[#27272A] text-gray-400 min-h-[100px] w-screen flex-none p-16 flex flex-col justify-between">
-      <div className="flex justify-between">
-        <div className="flex flex-col max-w-[350px] text-justify space-y-5">
+    <div className="bg-[#27272A] text-gray-400 min-h-[100px] w-screen flex-none p-5 md:p-8 lg:p-16 flex flex-col justify-between">
+      <div className="flex flex-col gap-12 lg:gap-0 lg:flex-row lg:justify-between">
+        <div className="flex flex-col max-w-[500px] lg:max-w-[350px] text-justify space-y-5">
           <div className="text-white font-normal">
             <Logo />
           </div>
@@ -19,7 +19,7 @@ export default function Footer() {
             Our extensive and ever growing database of professionals saves your
             HR the stress of heading hunting for specific skill sets in Florida
           </div>
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-8 md:gap-20 lg:gap-8">
             <Link href="/">
               <FacebookIcon />
             </Link>
@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex gap-16">
+        <div className="flex flex-col md:flex-row  gap-5 md:gap-44 lg:gap-16">
           <div>
             <div className="text-white font-medium text-lg mb-4">Jobs</div>
             <div className="space-y-4">
@@ -70,11 +70,12 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="flex justify-between border-t-[1px] border-gray-400 pt-6 mt-10">
-        <div>
+
+      <div className="flex flex-col md:flex-row gap-5 md:gap-0  md:justify-between border-t-[1px] border-gray-400 pt-6 mt-10 text-nowrap">
+        <div className="order-2 md:order-1">
           &copy; {new Date().getFullYear()} Impact AI. All Rights Reserved.
         </div>
-        <div className="flex gap-5">
+        <div className="flex gap-5 order-1 md:order-2">
           <div>
             <Link href="/terms">Terms and Conditions</Link>
           </div>

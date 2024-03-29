@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState } from 'react';
 
-import { cn } from "@/utils/cn";
-import FaqArrowSvgIcon from "@public/images/main/faq-arrow.svg";
-import FaqCollapseSvgIcon from "@public/images/main/faq-collapse.svg";
-import FaqExpandSvgIcon from "@public/images/main/faq-expand.svg";
+import { cn } from '@/utils/cn';
+import FaqArrowSvgIcon from '@public/images/main/faq-arrow.svg';
+import FaqExpandSvgIcon from '@public/images/main/faq-expand.svg';
 
 const QA = {
   "How can I post a job opening on your platform?": "",

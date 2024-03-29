@@ -24,7 +24,7 @@ export default function Profile() {
             )}
           >
             <div className="flex gap-4 items-center">
-              <div className="flex flex-col items-end">
+              <div className="flex-col items-end hidden md:flex">
                 <div className="text-base font-semibold">John Smith</div>
                 <div
                   className={cn(
