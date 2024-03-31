@@ -16,6 +16,13 @@ export interface IGetJobsResponse {
   jobs: IJobResponse[];
 }
 
+export interface ISavedJobResponse {
+  job: IJobResponse;
+}
+export interface IGetSavedJobsResponse {
+  savedJobs: ISavedJobResponse[];
+}
+
 export interface IJobsState {
   detailJob: IJobResponse | null;
 }

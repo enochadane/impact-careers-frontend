@@ -15,10 +15,12 @@ export default function JobItem({
   selected,
   job,
   onClick,
+  onBookmark,
 }: {
   selected: boolean;
   job: IJobResponse;
   onClick: () => void;
+  onBookmark: () => void;
 }) {
   return (
     <div
@@ -45,7 +47,10 @@ export default function JobItem({
 
         <div className="flex gap-5 items-center flex-none">
           <div className="hidden md:block">{timeAgo(job.time)}</div>
-          <div className="hidden md:block">
+          <div
+            className="hidden md:block hover:cursor-pointer"
+            onClick={onBookmark}
+          >
             <BookmarkSvgIcon />
           </div>
           <div>

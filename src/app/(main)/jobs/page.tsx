@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import ReactPaginate from "react-paginate";
 import { SyncLoader } from "react-spinners";
 
@@ -9,38 +11,79 @@ import JobItem from "@/components/main/jobs/JobItem";
 import Search from "@/components/main/jobs/Search";
 import NavPage from "@/components/main/NavPage";
 import { useAppDispatch } from "@/store/hooks";
-import { useGetJobsQuery } from "@/store/main/jobs/jobs-api";
+import {
+  useGetJobsQuery,
+  useGetSavedJobsQuery,
+  usePostSaveJobMutation,
+} from "@/store/main/jobs/jobs-api";
 import { setCurrentPage } from "@/store/main/main-slice";
 import { IJobResponse } from "@/types/main/jobs/jobs";
 import { cn } from "@/utils/cn";
 import NextLabelSvgIcon from "@public/images/main/jobs/nextLabel.svg";
+import NoSavedJobsSvgIcon from "@public/images/main/jobs/no-saved-jobs.svg";
 import PreviousLabelSvgIcon from "@public/images/main/jobs/previousLabel.svg";
 
 export default function Jobs() {
+  return (
+    <Suspense>
+      <JobsSuspended />
+    </Suspense>
+  );
+}
+
+function JobsSuspended() {
   const dispatch = useAppDispatch();
 
   dispatch(setCurrentPage("jobs"));
 
   const [pageNumber, setPageNumber] = useState(1);
   const [totalPageCount, setTotalPageCount] = useState(3);
-
-  const tab = "feed" as string;
-
   const [selected, setSelected] = useState<IJobResponse | null>();
+
+  const tab = useSearchParams().get("tab") || "feed";
 
   const { data: jobsData, isSuccess: isJobsDataSuccess } =
     useGetJobsQuery(pageNumber);
 
+  const [saveJob, { isSuccess: isSaveJobSuccess, isError: isSaveJobError }] =
+    usePostSaveJobMutation();
+
+  const {
+    data: savedJobsData,
+    isSuccess: isSavedJobsDataSuccess,
+    isLoading: isSavedJobsDataLoading,
+  } = useGetSavedJobsQuery();
+
   useEffect(() => {
-    if (isJobsDataSuccess && jobsData) {
+    if (isJobsDataSuccess && jobsData && tab == "feed") {
       setTotalPageCount(jobsData.totalCount / 10);
     }
-  }, [jobsData, isJobsDataSuccess]);
+  }, [jobsData, isJobsDataSuccess, tab]);
+
+  useEffect(() => {
+    if (isSaveJobSuccess) {
+      toast.success("Added to Saved vacancies!");
+    } else if (isSaveJobError) {
+      toast.error("An error happened while saving vacancy!");
+    }
+  }, [isSaveJobSuccess, isSaveJobError]);
+
+  useEffect(() => {
+    if (isSavedJobsDataSuccess && savedJobsData && tab == "saved") {
+      setTotalPageCount(savedJobsData.savedJobs.length / 10);
+    }
+  }, [savedJobsData, isSavedJobsDataSuccess, tab]);
+
+  const jobsToDisplay =
+    tab == "feed"
+      ? jobsData?.jobs
+      : savedJobsData?.savedJobs.map((job) => job.job);
 
   return (
     <div className="space-y-5 px-5 md:px-10">
       <div className="text-2xl font-semibold">Jobs</div>
       <Search />
+
       <div className="flex gap-4 border-b-2 border-grap-500 text-nowrap overflow-x-auto hideScrollbar">
         <NavPage text="Feed" url="?tab=feed" active={!tab || tab == "feed"} />
         <NavPage
@@ -54,7 +97,10 @@ export default function Jobs() {
           active={tab == "saved"}
         />
       </div>
-      <div className="font-medium text-lg">Feed</div>
+
+      <div className="font-medium text-lg">
+        {tab == "feed" ? "Feed" : "Saved vacancies"}
+      </div>
       <div className="flex gap-0 lg:gap-5">
         <div
           className={cn(
@@ -62,8 +108,8 @@ export default function Jobs() {
             selected && "w-0 h-0 lg:h-fit lg:w-1/2"
           )}
         >
-          {jobsData ? (
-            jobsData.jobs.map((job, key) => (
+          {jobsToDisplay && jobsToDisplay.length > 0 ? (
+            jobsToDisplay.map((job, key) => (
               <JobItem
                 key={key}
                 selected={selected && job.id == selected.id ? true : false}
@@ -73,12 +119,22 @@ export default function Jobs() {
                     prevState && prevState.id == job.id ? null : job
                   );
                 }}
+                onBookmark={() => saveJob(job.id)}
               />
             ))
           ) : (
-            <div className="min-h-[500px] min-w-full flex items-center justify-center">
-              <SyncLoader color="#4ac55e" />
-            </div>
+            <>
+              {tab != "saved" || isSavedJobsDataLoading ? (
+                <div className="min-h-[500px] min-w-full flex items-center justify-center">
+                  <SyncLoader color="#4ac55e" />
+                </div>
+              ) : (
+                <div className="text-gray-500 space-y-10 flex flex-col items-center justify-center min-h-[500px]">
+                  <NoSavedJobsSvgIcon />
+                  No saved vacancies
+                </div>
+              )}
+            </>
           )}
 
           <div className="w-fit mt-20 mx-auto">
