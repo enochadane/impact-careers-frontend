@@ -81,7 +81,7 @@ export default function Filters() {
             leaveFrom="opacity-100 translate-y-0"
             leaveTo="opacity-0 translate-y-1"
           >
-            <Popover.Panel className="absolute mt-3 left-1/2 z-10  max-w-sm -translate-x-1/2 transform px-4 sm:px-0 lg:max-w-3xl bg-white min-w-[350px]">
+            <Popover.Panel className="absolute mt-3 -right-8 md:left-1/2 z-10 md:-translate-x-1/2 px-4 bg-white max-w-fit md:min-w-[350px]">
               <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black/5 px-4 py-8">
                 <div className="space-y-5">
                   <div className="flex justify-between items-center">
@@ -95,7 +95,7 @@ export default function Filters() {
                       )}
                       onClick={() => dispatch(updateFiltersState(emptyFilters))}
                     >
-                      <div>Clear all</div> <ClearAllIcon />
+                      Clear all <ClearAllIcon />
                     </button>
                   </div>
 

@@ -5,6 +5,7 @@ import { useState } from "react";
 import Button from "@/components/common/Button";
 import { cn } from "@/utils/cn";
 import ClearSearchIcon from "@public/images/main/jobs/clear-search.svg";
+
 import Filter from "./filters/Filters";
 
 export default function Search() {
@@ -33,7 +34,7 @@ export default function Search() {
         </div>
         <div
           className={cn(
-            "absolute inset-y-0 end-3 flex items-center ps-3 pointer-events-none hover:cursor-pointer",
+            "absolute inset-y-0 end-3 flex items-center ps-3",
             searchTerm.length == 0 && "hidden"
           )}
           onClick={() => setSearchTerm("")}
@@ -58,7 +59,7 @@ export default function Search() {
         <Filter />
       </div>
 
-      <div className="flex-none">
+      <div className="flex-none hidden md:block">
         <Button
           className={cn(
             "w-full font-semibold text-md h-[48px] min-w-[170px] outline-none ",

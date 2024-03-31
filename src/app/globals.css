@@ -17,12 +17,11 @@
 
 [class~="hideScrollbar"]::-webkit-scrollbar {
   width: 0px;
-
+  height: 0px;
 }
 
 .job-filter ::-webkit-scrollbar {
   width: 5px;
-
 }
 
 .job-filter ::-webkit-scrollbar-thumb {

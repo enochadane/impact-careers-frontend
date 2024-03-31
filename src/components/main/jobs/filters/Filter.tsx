@@ -12,7 +12,7 @@ export default function Filter({
   selected?: number;
   children: React.ReactNode;
 }) {
-  const [showContent, setShowContent] = useState(false);
+  const [showContent, setShowContent] = useState(true);
 
   return (
     <div className="space-y-4 job-filter">
