@@ -41,7 +41,7 @@ export default function Navigation() {
 
         <div className="gap-4 hidden lg:flex">
           <NavPage text="Jobs" url="/jobs" active={page == "jobs"} />
-          <NavPage text="CV Creator" url="/cv" active={page == "cv"} />
+          <NavPage text="CV Creator" url="/cv-creator" active={page == "cv"} />
           <NavPage text="About" url="/about" active={page == "about"} />
           <NavPage text="Contact" url="/contact" active={page == "contact"} />
         </div>
