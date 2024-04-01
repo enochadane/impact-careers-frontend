@@ -6,6 +6,7 @@ import { userApiSlice } from "./auth/user-api";
 import cvCertificationsSlice from "./main/cv-creator/certifications/certifications-slice";
 import cvCreatorSlice from "./main/cv-creator/cv-creator-slice";
 import cvEducationSlice from "./main/cv-creator/education/education-slice";
+import cvSkillsSlice from "./main/cv-creator/skills/skills-slice";
 import cvWorkHistorySlice from "./main/cv-creator/work-history/work-history-slice";
 import applyJobSlice from "./main/jobs/apply/apply-slice";
 import filtersSlice from "./main/jobs/filters/filters-slice";
@@ -42,6 +43,7 @@ export const store = configureStore({
     cvWorkHistory: cvWorkHistorySlice.reducer,
     cvEducation: cvEducationSlice.reducer,
     cvCertifications: cvCertificationsSlice.reducer,
+    cvSkills: cvSkillsSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,
     [userApiSlice.reducerPath]: userApiSlice.reducer,
     [onboardingApiSlice.reducerPath]: onboardingApiSlice.reducer,
