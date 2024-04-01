@@ -3,6 +3,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { authApiSlice } from "./auth/auth-api";
 import authSlice from "./auth/auth-slice";
 import { userApiSlice } from "./auth/user-api";
+import cvCertificationsSlice from "./main/cv-creator/certifications/certifications-slice";
 import cvCreatorSlice from "./main/cv-creator/cv-creator-slice";
 import cvEducationSlice from "./main/cv-creator/education/education-slice";
 import cvWorkHistorySlice from "./main/cv-creator/work-history/work-history-slice";
@@ -40,6 +41,7 @@ export const store = configureStore({
     cvCreator: cvCreatorSlice.reducer,
     cvWorkHistory: cvWorkHistorySlice.reducer,
     cvEducation: cvEducationSlice.reducer,
+    cvCertifications: cvCertificationsSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,
     [userApiSlice.reducerPath]: userApiSlice.reducer,
     [onboardingApiSlice.reducerPath]: onboardingApiSlice.reducer,

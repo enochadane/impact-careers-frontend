@@ -4,13 +4,9 @@ import { useEffect, useState } from "react";
 import { PropagateLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
-import AddItemIcon from "@/components/onboarding/AddItemIcon";
-import CertificationCard from "@/components/onboarding/certifications/CertificationCard";
-import CertificationModal from "@/components/onboarding/certifications/CertificationModal";
-import DeleteCertificationModal from "@/components/onboarding/certifications/DeleteCertificationModal";
 import COLORS from "@/constants/colors";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { useGetAllCertificationsQuery } from "@/store/onboarding/certifications/certifications-api";
+// import { useGetAllCertificationsQuery } from "@/store/onboarding/certifications/certifications-api";
 import {
   setCertifications,
   setEditingCertificationIndex,
@@ -18,8 +14,11 @@ import {
   setModalCertification,
   setShowCertificationModal,
   setShowDeleteCertificationModal,
-} from "@/store/onboarding/certifications/certifications-slice";
-import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
+} from "@/store/main/cv-creator/certifications/certifications-slice";
+import {
+  stepBack,
+  stepForward,
+} from "@/store/main/cv-creator/cv-creator-slice";
 import ICertification, {
   emptyCertification,
 } from "@/types/onboarding/certification";
@@ -27,43 +26,47 @@ import { dateToMonthYearFormat } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
 import Background from "@public/images/onboarding/certifications-background.svg";
 
+import AddItemIcon from "../AddItemIcon";
 import NavigationButtons from "../NavigationButtons";
+import CertificationCard from "./CertificationCard";
+import CertificationModal from "./CertificationModal";
+import DeleteCertificationModal from "./DeleteCertificationModal";
 
 export default function Certifications() {
   const dispatch = useAppDispatch();
 
   const certifications = useAppSelector(
-    (state) => state.certifications.certifications
+    (state) => state.cvCertifications.certifications
   );
   const showCertificationModal = useAppSelector(
-    (state) => state.certifications.showCertificationModal
+    (state) => state.cvCertifications.showCertificationModal
   );
   const showDeleteModal = useAppSelector(
-    (state) => state.certifications.showDeleteModal
+    (state) => state.cvCertifications.showDeleteModal
   );
   const [disableNextButton, setDisableNextButton] = useState<boolean>(true);
 
-  const {
-    data: certificationsData,
-    isSuccess: isCertificationsDataSuccess,
-    isLoading: isCertificationsDataLoading,
-  } = useGetAllCertificationsQuery();
+  // const {
+  //   data: certificationsData,
+  //   isSuccess: isCertificationsDataSuccess,
+  //   isLoading: isCertificationsDataLoading,
+  // } = useGetAllCertificationsQuery();
 
-  useEffect(() => {
-    if (isCertificationsDataSuccess) {
-      const certifications = certificationsData.certifications.map(
-        (certification) => {
-          return {
-            ...certification,
-            issueDate: dateToMonthYearFormat(certification.issueDate),
-            expirationDate: dateToMonthYearFormat(certification.expirationDate),
-          };
-        }
-      );
-      dispatch(setCertifications(certifications));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [certificationsData, isCertificationsDataSuccess]);
+  // useEffect(() => {
+  //   if (isCertificationsDataSuccess) {
+  //     const certifications = certificationsData.certifications.map(
+  //       (certification) => {
+  //         return {
+  //           ...certification,
+  //           issueDate: dateToMonthYearFormat(certification.issueDate),
+  //           expirationDate: dateToMonthYearFormat(certification.expirationDate),
+  //         };
+  //       }
+  //     );
+  //     dispatch(setCertifications(certifications));
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [certificationsData, isCertificationsDataSuccess]);
 
   useEffect(() => {
     setDisableNextButton(certifications.length == 0);
@@ -101,7 +104,7 @@ export default function Certifications() {
         />
         <div className="w-full flex justify-between">
           <div className="text-xl font-medium">
-            Add Certifications and Awards
+            Certifications and Awards
           </div>
           <div>
             <AddItemIcon onClick={() => handleAddCertification()} />
@@ -109,7 +112,7 @@ export default function Certifications() {
         </div>
 
         {/* Certifications */}
-        {isCertificationsDataLoading ? (
+        {false ? (
           <div className="mt-5 h-full flex items-center justify-center text-xl">
             <PropagateLoader size={15} color={COLORS.primary[500]} />
           </div>

@@ -9,17 +9,17 @@ import Modal, { ModalProps } from "@/components/common/Modal";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import {
-  usePostCertificationMutation,
-  useUpdateCertificationMutation,
-} from "@/store/onboarding/certifications/certifications-api";
+// import {
+//   usePostCertificationMutation,
+//   useUpdateCertificationMutation,
+// } from "@/store/onboarding/certifications/certifications-api";
 import {
   addCertification,
   editCertification,
   setModalCertification,
   setShowCertificationModal,
   setShowDeleteCertificationModal,
-} from "@/store/onboarding/certifications/certifications-slice";
+} from "@/store/main/cv-creator/certifications/certifications-slice";
 import ICertification, {
   ICertificationDateFormatted,
   IPostCertificationResponse,
@@ -32,10 +32,10 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
 
   const currentCertification = useAppSelector(
-    (state) => state.certifications.modalCertification
+    (state) => state.cvCertifications.modalCertification
   );
   const isEditing = useAppSelector(
-    (state) => state.certifications.isModalEditing
+    (state) => state.cvCertifications.isModalEditing
   );
 
   const isCertificationCompleted = () => {
@@ -67,56 +67,56 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
     };
   };
 
-  const [
-    postCertification,
-    {
-      data: postCertificationData,
-      isSuccess: isPostCertificationSuccess,
-      isError: isPostCertificationError,
-      isLoading: isPostCertificationLoading,
-    },
-  ] = usePostCertificationMutation();
+  // const [
+  //   postCertification,
+  //   {
+  //     data: postCertificationData,
+  //     isSuccess: isPostCertificationSuccess,
+  //     isError: isPostCertificationError,
+  //     isLoading: isPostCertificationLoading,
+  //   },
+  // ] = usePostCertificationMutation();
 
-  const [
-    updateCertification,
-    {
-      isSuccess: isUpdateCertificationSuccess,
-      isError: isUpdateCertificationError,
-      isLoading: isUpdateCertificationLoading,
-    },
-  ] = useUpdateCertificationMutation();
+  // const [
+  //   updateCertification,
+  //   {
+  //     isSuccess: isUpdateCertificationSuccess,
+  //     isError: isUpdateCertificationError,
+  //     isLoading: isUpdateCertificationLoading,
+  //   },
+  // ] = useUpdateCertificationMutation();
 
-  useEffect(() => {
-    if (isPostCertificationSuccess) {
-      if (postCertificationData) {
-        const data = (postCertificationData as IPostCertificationResponse)
-          .certification;
-        dispatch(addCertification({ ...currentCertification, id: data.id }));
-      }
-      toast.success("Added successfully!");
-      dispatch(setShowCertificationModal(false));
-    }
-    if (isPostCertificationError) {
-      toast.error("Error adding certification");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    isPostCertificationError,
-    isPostCertificationSuccess,
-    postCertificationData,
-  ]);
+  // useEffect(() => {
+  //   if (isPostCertificationSuccess) {
+  //     if (postCertificationData) {
+  //       const data = (postCertificationData as IPostCertificationResponse)
+  //         .certification;
+  //       dispatch(addCertification({ ...currentCertification, id: data.id }));
+  //     }
+  //     toast.success("Added successfully!");
+  //     dispatch(setShowCertificationModal(false));
+  //   }
+  //   if (isPostCertificationError) {
+  //     toast.error("Error adding certification");
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [
+  //   isPostCertificationError,
+  //   isPostCertificationSuccess,
+  //   postCertificationData,
+  // ]);
 
-  useEffect(() => {
-    if (isUpdateCertificationSuccess) {
-      dispatch(editCertification({ ...currentCertification }));
-      toast.success("Edited successfully!");
-      dispatch(setShowCertificationModal(false));
-    }
-    if (isUpdateCertificationError) {
-      toast.error("Error editing certification");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isUpdateCertificationSuccess, isUpdateCertificationError]);
+  // useEffect(() => {
+  //   if (isUpdateCertificationSuccess) {
+  //     dispatch(editCertification({ ...currentCertification }));
+  //     toast.success("Edited successfully!");
+  //     dispatch(setShowCertificationModal(false));
+  //   }
+  //   if (isUpdateCertificationError) {
+  //     toast.error("Error editing certification");
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [isUpdateCertificationSuccess, isUpdateCertificationError]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -333,17 +333,20 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
               disabled={!isCertificationCompleted()}
               onClick={(event) => {
                 if (isEditing) {
-                  updateCertification(
-                    certificationDateFormatter(currentCertification)
-                  );
+                  // updateCertification(
+                  //   certificationDateFormatter(currentCertification)
+                  // );
+                  dispatch(editCertification({ ...currentCertification }));
                 } else {
-                  postCertification(
-                    certificationDateFormatter(currentCertification)
-                  );
+                  // postCertification(
+                  //   certificationDateFormatter(currentCertification)
+                  // );
+                  dispatch(addCertification({ ...currentCertification }));
                 }
+                dispatch(setShowCertificationModal(false));
               }}
             >
-              {isPostCertificationLoading || isUpdateCertificationLoading ? (
+              {false ? (
                 <PulseLoader color="white" size={13} />
               ) : (
                 <>Save {isEditing && "Edits"}</>

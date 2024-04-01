@@ -7,11 +7,11 @@ import { PulseLoader } from "react-spinners";
 import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { useDeleteCertificationMutation } from "@/store/onboarding/certifications/certifications-api";
+// import { useDeleteCertificationMutation } from "@/store/onboarding/certifications/certifications-api";
 import {
   deleteCertification as deleteCertificationState,
   setShowDeleteCertificationModal,
-} from "@/store/onboarding/certifications/certifications-slice";
+} from "@/store/main/cv-creator/certifications/certifications-slice";
 
 export default function DeleteCertificationModal({
   open,
@@ -20,30 +20,30 @@ export default function DeleteCertificationModal({
   const dispatch = useAppDispatch();
 
   const certification = useAppSelector(
-    (state) => state.certifications.modalCertification
+    (state) => state.cvCertifications.modalCertification
   );
 
-  const [
-    deleteCertification,
-    {
-      isSuccess: isDeleteCertificationSuccess,
-      isError: isDeleteCertificationError,
-      isLoading: isDeleteCertificationLoading,
-    },
-  ] = useDeleteCertificationMutation();
+  // const [
+  //   deleteCertification,
+  //   {
+  //     isSuccess: isDeleteCertificationSuccess,
+  //     isError: isDeleteCertificationError,
+  //     isLoading: isDeleteCertificationLoading,
+  //   },
+  // ] = useDeleteCertificationMutation();
 
-  useEffect(() => {
-    if (isDeleteCertificationSuccess) {
-      dispatch(deleteCertificationState());
-      dispatch(setShowDeleteCertificationModal(false));
-      toast.success("Certification deleted");
-    }
-    if (isDeleteCertificationError) {
-      dispatch(setShowDeleteCertificationModal(false));
-      toast.error("Couldn't delete");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDeleteCertificationSuccess, isDeleteCertificationError]);
+  // useEffect(() => {
+  //   if (isDeleteCertificationSuccess) {
+  //     dispatch(deleteCertificationState());
+  //     dispatch(setShowDeleteCertificationModal(false));
+  //     toast.success("Certification deleted");
+  //   }
+  //   if (isDeleteCertificationError) {
+  //     dispatch(setShowDeleteCertificationModal(false));
+  //     toast.error("Couldn't delete");
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [isDeleteCertificationSuccess, isDeleteCertificationError]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -88,10 +88,13 @@ export default function DeleteCertificationModal({
           </Button>
           <Button
             className={`flex-1 mt-3 min-w-max font-semibold text-md py-3 px-14 bg-primary-700 text-white hover:bg-primary-500`}
-            onClick={() => deleteCertification(certification.id)}
+            onClick={() => {
+              dispatch(deleteCertificationState());
+              dispatch(setShowDeleteCertificationModal(false));
+            }}
           >
-            {isDeleteCertificationLoading ? (
-              <PulseLoader size={12} color="white"/>
+            {false ? (
+              <PulseLoader size={12} color="white" />
             ) : (
               <span>Delete</span>
             )}

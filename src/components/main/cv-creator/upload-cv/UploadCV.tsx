@@ -13,8 +13,9 @@ import NextButtonSvgIcon from "@public/images/main/cv-creator/next-button.svg";
 import Education from "./education/Education";
 import GeneralInfo from "./general-info/GeneralInfo";
 import WorkHistory from "./work-history/WorkHistory";
+import Certifications from "./certifications/Certifications";
 
-const Steps = [GeneralInfo, WorkHistory, Education];
+const Steps = [GeneralInfo, WorkHistory, Education, Certifications];
 
 export default function UploadCV() {
   const currentStep = 0;
@@ -39,7 +40,7 @@ export default function UploadCV() {
               <ProgressIndicator currentStep={currentStep} />
             </div>
             <div className="">
-              <Education />
+              <Certifications />
             </div>
           </div>
         </div>
