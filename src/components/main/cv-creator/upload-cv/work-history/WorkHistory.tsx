@@ -4,12 +4,11 @@ import { useEffect, useState } from "react";
 import { PropagateLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
-import AddItemIcon from "@/components/onboarding/AddItemIcon";
-import ExperienceModal from "@/components/onboarding/work-history/ExperienceModal";
+
+import AddItemIcon from "../AddItemIcon";
+import ExperienceModal from "./ExperienceModal";
 import COLORS from "@/constants/colors";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
-import { useGetAllExperiencesQuery } from "@/store/onboarding/work-history/work-history-api";
 import {
   setEditingExperienceIndex,
   setExperiences,
@@ -17,7 +16,9 @@ import {
   setModalExperience,
   setShowDeleteExperienceModal,
   setShowExperienceModal,
-} from "@/store/onboarding/work-history/work-history-slice";
+} from "@/store/main/cv-creator/work-history/work-history-slice";
+import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
+// import { useGetAllExperiencesQuery } from "@/store/onboarding/work-history/work-history-api";
 import IWorkExperience, {
   emptyWorkExperience,
 } from "@/types/onboarding/work-history";
@@ -32,35 +33,35 @@ import ExperienceCard from "./ExperienceCard";
 export default function WorkHistory() {
   const dispatch = useAppDispatch();
 
-  const experiences = useAppSelector((state) => state.workHistory.experiences);
+  const experiences = useAppSelector((state) => state.cvWorkHistory.experiences);
   const showExperienceModal = useAppSelector(
-    (state) => state.workHistory.showExperienceModal
+    (state) => state.cvWorkHistory.showExperienceModal
   );
   const showDeleteModal = useAppSelector(
-    (state) => state.workHistory.showDeleteModal
+    (state) => state.cvWorkHistory.showDeleteModal
   );
 
   const [disableNextButton, setDisableNextButton] = useState<boolean>(true);
 
-  const {
-    data: experiencesData,
-    isSuccess: isExperiencesDataSuccess,
-    isLoading: isExperiencesDataLoading,
-  } = useGetAllExperiencesQuery();
+  // const {
+  //   data: experiencesData,
+  //   isSuccess: isExperiencesDataSuccess,
+  //   isLoading: isExperiencesDataLoading,
+  // } = useGetAllExperiencesQuery();
 
-  useEffect(() => {
-    if (isExperiencesDataSuccess) {
-      const experiences = experiencesData.workHistories.map((experience) => {
-        return {
-          ...experience,
-          startDate: dateToMonthYearFormat(experience.startDate),
-          endDate: dateToMonthYearFormat(experience.endDate),
-        };
-      });
-      dispatch(setExperiences(experiences));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [experiencesData, isExperiencesDataSuccess]);
+  // useEffect(() => {
+  //   if (isExperiencesDataSuccess) {
+  //     const experiences = experiencesData.workHistories.map((experience) => {
+  //       return {
+  //         ...experience,
+  //         startDate: dateToMonthYearFormat(experience.startDate),
+  //         endDate: dateToMonthYearFormat(experience.endDate),
+  //       };
+  //     });
+  //     dispatch(setExperiences(experiences));
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [experiencesData, isExperiencesDataSuccess]);
 
   useEffect(() => {
     setDisableNextButton(experiences.length == 0);
@@ -101,7 +102,7 @@ export default function WorkHistory() {
         </div>
 
         {/* Experiences */}
-        {isExperiencesDataLoading ? (
+        {false ? (
           <div className="mt-5 h-full flex items-center justify-center text-xl">
             <PropagateLoader size={15} color={COLORS.primary[500]} />
           </div>

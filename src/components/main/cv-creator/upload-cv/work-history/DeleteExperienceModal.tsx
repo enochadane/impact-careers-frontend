@@ -7,11 +7,11 @@ import { PulseLoader } from "react-spinners";
 import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { useDeleteExperienceMutation } from "@/store/onboarding/work-history/work-history-api";
+// import { useDeleteExperienceMutation } from "@/store/onboarding/work-history/work-history-api";
 import {
   deleteExperience as deleteExperienceState,
   setShowDeleteExperienceModal,
-} from "@/store/onboarding/work-history/work-history-slice";
+} from "@/store/main/cv-creator/work-history/work-history-slice";
 import Background from "@public/images/onboarding/delete-experience-modal.svg";
 
 export default function DeleteExperienceModal({ open, setOpen }: ModalProps) {
@@ -20,27 +20,27 @@ export default function DeleteExperienceModal({ open, setOpen }: ModalProps) {
     (state) => state.workHistory.modalExperience
   );
 
-  const [
-    deleteExperience,
-    {
-      isSuccess: isDeleteExperienceSuccess,
-      isError: isDeleteExperienceError,
-      isLoading: isDeleteExperienceLoading,
-    },
-  ] = useDeleteExperienceMutation();
+  // const [
+  //   deleteExperience,
+  //   {
+  //     isSuccess: isDeleteExperienceSuccess,
+  //     isError: isDeleteExperienceError,
+  //     isLoading: isDeleteExperienceLoading,
+  //   },
+  // ] = useDeleteExperienceMutation();
 
-  useEffect(() => {
-    if (isDeleteExperienceSuccess) {
-      dispatch(deleteExperienceState());
-      dispatch(setShowDeleteExperienceModal(false));
-      toast.success("Experience deleted");
-    }
-    if (isDeleteExperienceError) {
-      dispatch(setShowDeleteExperienceModal(false));
-      toast.error("Couldn't delete");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDeleteExperienceSuccess, isDeleteExperienceError]);
+  // useEffect(() => {
+  //   if (isDeleteExperienceSuccess) {
+  //     dispatch(deleteExperienceState());
+  //     dispatch(setShowDeleteExperienceModal(false));
+  //     toast.success("Experience deleted");
+  //   }
+  //   if (isDeleteExperienceError) {
+  //     dispatch(setShowDeleteExperienceModal(false));
+  //     toast.error("Couldn't delete");
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [isDeleteExperienceSuccess, isDeleteExperienceError]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -63,9 +63,12 @@ export default function DeleteExperienceModal({ open, setOpen }: ModalProps) {
           </Button>
           <Button
             className={`mt-3 font-semibold text-md py-3 px-14 bg-primary-700 text-white hover:bg-primary-500 h-[50px]`}
-            onClick={() => deleteExperience(experience.id)}
+            onClick={() => {
+              dispatch(deleteExperienceState());
+              dispatch(setShowDeleteExperienceModal(false));
+            }}
           >
-            {isDeleteExperienceLoading ? (
+            {false ? (
               <PulseLoader color="white" size={13} />
             ) : (
               <span>Delete</span>

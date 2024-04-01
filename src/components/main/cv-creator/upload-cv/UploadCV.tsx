@@ -12,6 +12,7 @@ import { setCurrentStep } from "@/store/onboarding/onboarding-slice";
 import NextButtonSvgIcon from "@public/images/main/cv-creator/next-button.svg";
 
 import GeneralInfo from "./general-info/GeneralInfo";
+import WorkHistory from "./work-history/WorkHistory";
 
 const Steps = [GeneralInfo];
 
@@ -38,7 +39,7 @@ export default function UploadCV() {
               <ProgressIndicator currentStep={currentStep} />
             </div>
             <div className="">
-              <GeneralInfo />
+              <WorkHistory />
             </div>
           </div>
         </div>

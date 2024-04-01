@@ -10,17 +10,17 @@ import Modal, { ModalProps } from "@/components/common/Modal";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import {
-  usePostExperienceMutation,
-  useUpdateExperienceMutation,
-} from "@/store/onboarding/work-history/work-history-api";
+// import {
+//   usePostExperienceMutation,
+//   useUpdateExperienceMutation,
+// } from "@/store/onboarding/work-history/work-history-api";
 import {
   addExperience,
   editExperience,
   setModalExperience,
   setShowDeleteExperienceModal,
   setShowExperienceModal,
-} from "@/store/onboarding/work-history/work-history-slice";
+} from "@/store/main/cv-creator/work-history/work-history-slice";
 import IWorkExperience, {
   IWorkExperienceDateFormated,
 } from "@/types/onboarding/work-history";
@@ -54,9 +54,9 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
 
   const currentExperience = useAppSelector(
-    (state) => state.workHistory.modalExperience
+    (state) => state.cvWorkHistory.modalExperience
   );
-  const isEditing = useAppSelector((state) => state.workHistory.isModalEditing);
+  const isEditing = useAppSelector((state) => state.cvWorkHistory.isModalEditing);
 
   const isExperienceCompleted = () => {
     return (
@@ -86,51 +86,51 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
     };
   };
 
-  const [
-    postExperience,
-    {
-      data: postExperienceData,
-      isSuccess: isPostExperienceSuccess,
-      isError: isPostExperienceError,
-      isLoading: isPostExperienceLoading,
-    },
-  ] = usePostExperienceMutation();
+  // const [
+  //   postExperience,
+  //   {
+  //     data: postExperienceData,
+  //     isSuccess: isPostExperienceSuccess,
+  //     isError: isPostExperienceError,
+  //     isLoading: isPostExperienceLoading,
+  //   },
+  // ] = usePostExperienceMutation();
 
-  const [
-    updateExperience,
-    {
-      isSuccess: isUpdateExperienceSuccess,
-      isError: isUpdateExperienceError,
-      isLoading: isUpdateExperienceLoading,
-    },
-  ] = useUpdateExperienceMutation();
+  // const [
+  //   updateExperience,
+  //   {
+  //     isSuccess: isUpdateExperienceSuccess,
+  //     isError: isUpdateExperienceError,
+  //     isLoading: isUpdateExperienceLoading,
+  //   },
+  // ] = useUpdateExperienceMutation();
 
-  useEffect(() => {
-    if (isPostExperienceSuccess) {
-      if (postExperienceData) {
-        const data = postExperienceData.workHistory;
-        dispatch(addExperience({ ...currentExperience, id: data.id }));
-      }
-      toast.success("Added successfully!");
-      dispatch(setShowExperienceModal(false));
-    }
-    if (isPostExperienceError) {
-      toast.error("Error adding work experience");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPostExperienceError, isPostExperienceSuccess, postExperienceData]);
+  // useEffect(() => {
+  //   if (isPostExperienceSuccess) {
+  //     if (postExperienceData) {
+  //       const data = postExperienceData.workHistory;
+  //       dispatch(addExperience({ ...currentExperience, id: data.id }));
+  //     }
+  //     toast.success("Added successfully!");
+  //     dispatch(setShowExperienceModal(false));
+  //   }
+  //   if (isPostExperienceError) {
+  //     toast.error("Error adding work experience");
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [isPostExperienceError, isPostExperienceSuccess, postExperienceData]);
 
-  useEffect(() => {
-    if (isUpdateExperienceSuccess) {
-      dispatch(editExperience({ ...currentExperience }));
-      toast.success("Edited successfully!");
-      dispatch(setShowExperienceModal(false));
-    }
-    if (isUpdateExperienceError) {
-      toast.error("Error editing work experience");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isUpdateExperienceSuccess, isUpdateExperienceError]);
+  // useEffect(() => {
+  //   if (isUpdateExperienceSuccess) {
+  //     dispatch(editExperience({ ...currentExperience }));
+  //     toast.success("Edited successfully!");
+  //     dispatch(setShowExperienceModal(false));
+  //   }
+  //   if (isUpdateExperienceError) {
+  //     toast.error("Error editing work experience");
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [isUpdateExperienceSuccess, isUpdateExperienceError]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -392,13 +392,21 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
               disabled={!isExperienceCompleted()}
               onClick={(event) => {
                 if (isEditing) {
-                  updateExperience(experienceDateFormatter(currentExperience));
+                  // updateExperience(experienceDateFormatter(currentExperience));
+                  dispatch(editExperience({ ...currentExperience }))
                 } else {
-                  postExperience(experienceDateFormatter(currentExperience));
+                  dispatch(
+                    addExperience({
+                      ...currentExperience,
+                      id: currentExperience.id,
+                    })
+                  );
+                  // postExperience(experienceDateFormatter(currentExperience));
                 }
+                dispatch(setShowExperienceModal(false));
               }}
             >
-              {isPostExperienceLoading || isUpdateExperienceLoading ? (
+              {false ? (
                 <PulseLoader color="white" size={13} />
               ) : (
                 <>Save {isEditing && "Edits"}</>
