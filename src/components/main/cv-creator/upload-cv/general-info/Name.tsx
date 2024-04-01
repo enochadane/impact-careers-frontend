@@ -1,0 +1,33 @@
+import { useState } from "react";
+
+import Input from "@/components/common/Input";
+
+export default function Name() {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+
+  return (
+    <div className="space-y-3">
+      <div className="font-medium text-lg">Name</div>
+      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-2 md:gap-5">
+        <div className="flex-1">
+          <div className="mb-2">First name</div>
+          <Input
+            placeholder="Enter your first name"
+            value={firstName}
+            onChange={(event) => setFirstName(event.target.value)}
+          />
+        </div>
+
+        <div className="flex-1">
+          <div className="mb-2">Last name</div>
+          <Input
+            placeholder="Enter your last name"
+            value={lastName}
+            onChange={(event) => setLastName(event.target.value)}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

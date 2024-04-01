@@ -10,8 +10,12 @@ import NextLabelSvgIcon from "@public/images/main/jobs/nextLabel.svg";
 import PreviousLabelSvgIcon from "@public/images/main/jobs/previousLabel.svg";
 import { useState } from "react";
 
+import UploadCV from "@/components/main/cv-creator/upload-cv/UploadCV";
+
 export default function CVCreator() {
   const [displayUploadCV, setDisplayUploadCV] = useState(false);
+
+  return <UploadCV />;
 
   return (
     <div className="space-y-5 px-5 md:px-10 mt-5">

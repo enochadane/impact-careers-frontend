@@ -1,0 +1,48 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { PropagateLoader } from "react-spinners";
+
+import ProgressIndicator from "@/components/onboarding/ProgressIndicator";
+
+import COLORS from "@/constants/colors";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useGetAllQuery as useGetAllOnboardingInfoQuery } from "@/store/onboarding/onboarding-api";
+import { setCurrentStep } from "@/store/onboarding/onboarding-slice";
+import NextButtonSvgIcon from "@public/images/main/cv-creator/next-button.svg";
+
+import GeneralInfo from "./general-info/GeneralInfo";
+
+const Steps = [GeneralInfo];
+
+export default function UploadCV() {
+  const currentStep = 0;
+
+  return (
+    <div className={`flex justify-center`}>
+      {false ? (
+        <div className="h-full flex items-center">
+          <PropagateLoader size={15} color={COLORS.primary[500]} />
+        </div>
+      ) : (
+        <div className="w-[90%] pt-8 pb-2 flex flex-col h-full ">
+          <div className="flex-none">
+            <div>
+              <NextButtonSvgIcon />
+            </div>
+            <div className="text-2xl font-medium">Upload CV </div>
+          </div>
+
+          <div className="flex flex-col justify-between items-stretch ">
+            <div className="flex-none md:flex md:justify-center mt-6 hidden">
+              <ProgressIndicator currentStep={currentStep} />
+            </div>
+            <div className="">
+              <GeneralInfo />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
