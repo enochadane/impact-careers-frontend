@@ -10,17 +10,17 @@ import Modal, { ModalProps } from "@/components/common/Modal";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import {
-  usePostEducationMutation,
-  useUpdateEducationMutation,
-} from "@/store/onboarding/education/education-api";
+// import {
+//   usePostEducationMutation,
+//   useUpdateEducationMutation,
+// } from "@/store/onboarding/education/education-api";
 import {
   addEducation,
   editEducation,
   setModalEducation,
   setShowDeleteEducationModal,
   setShowEducationModal,
-} from "@/store/onboarding/education/education-slice";
+} from "@/store/main/cv-creator/education/education-slice";
 import IEducation, {
   IEducationDateFormatted,
 } from "@/types/onboarding/education";
@@ -55,9 +55,9 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
   const dispatch = useAppDispatch();
 
   const currentEducation = useAppSelector(
-    (state) => state.education.modalEducation
+    (state) => state.cvEducation.modalEducation
   );
-  const isEditing = useAppSelector((state) => state.education.isModalEditing);
+  const isEditing = useAppSelector((state) => state.cvEducation.isModalEditing);
 
   const isEducationCompleted = () => {
     return (
@@ -85,51 +85,51 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
     };
   };
 
-  const [
-    postEducation,
-    {
-      data: postEducationData,
-      isSuccess: isPostEducationSuccess,
-      isError: isPostEducationError,
-      isLoading: isPostEducationLoading,
-    },
-  ] = usePostEducationMutation();
+  // const [
+  //   postEducation,
+  //   {
+  //     data: postEducationData,
+  //     isSuccess: isPostEducationSuccess,
+  //     isError: isPostEducationError,
+  //     isLoading: isPostEducationLoading,
+  //   },
+  // ] = usePostEducationMutation();
 
-  const [
-    updateEducation,
-    {
-      isSuccess: isUpdateEducationSuccess,
-      isError: isUpdateEducationError,
-      isLoading: isUpdateEducationLoading,
-    },
-  ] = useUpdateEducationMutation();
+  // const [
+  //   updateEducation,
+  //   {
+  //     isSuccess: isUpdateEducationSuccess,
+  //     isError: isUpdateEducationError,
+  //     isLoading: isUpdateEducationLoading,
+  //   },
+  // ] = useUpdateEducationMutation();
 
-  useEffect(() => {
-    if (isPostEducationSuccess) {
-      if (postEducationData) {
-        const data = postEducationData.education;
-        dispatch(addEducation({ ...currentEducation, id: data.id }));
-      }
-      toast.success("Added successfully!");
-      dispatch(setShowEducationModal(false));
-    }
-    if (isPostEducationError) {
-      toast.error("Error adding  Education");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPostEducationError, isPostEducationSuccess, postEducationData]);
+  // useEffect(() => {
+  //   if (isPostEducationSuccess) {
+  //     if (postEducationData) {
+  //       const data = postEducationData.education;
+  //       dispatch(addEducation({ ...currentEducation, id: data.id }));
+  //     }
+  //     toast.success("Added successfully!");
+  //     dispatch(setShowEducationModal(false));
+  //   }
+  //   if (isPostEducationError) {
+  //     toast.error("Error adding  Education");
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [isPostEducationError, isPostEducationSuccess, postEducationData]);
 
-  useEffect(() => {
-    if (isUpdateEducationSuccess) {
-      dispatch(editEducation({ ...currentEducation }));
-      toast.success("Edited successfully!");
-      dispatch(setShowEducationModal(false));
-    }
-    if (isUpdateEducationError) {
-      toast.error("Error editing education");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isUpdateEducationSuccess, isUpdateEducationError]);
+  // useEffect(() => {
+  //   if (isUpdateEducationSuccess) {
+  //     dispatch(editEducation({ ...currentEducation }));
+  //     toast.success("Edited successfully!");
+  //     dispatch(setShowEducationModal(false));
+  //   }
+  //   if (isUpdateEducationError) {
+  //     toast.error("Error editing education");
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [isUpdateEducationSuccess, isUpdateEducationError]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -350,13 +350,16 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
               disabled={!isEducationCompleted()}
               onClick={(event) => {
                 if (isEditing) {
-                  updateEducation(educationDateFormatter(currentEducation));
+                  // updateEducation(educationDateFormatter(currentEducation));
+                  dispatch(editEducation({ ...currentEducation }));
                 } else {
-                  postEducation(educationDateFormatter(currentEducation));
+                  // postEducation(educationDateFormatter(currentEducation));
+                  dispatch(addEducation({ ...currentEducation,  }));
                 }
+                dispatch(setShowEducationModal(false));
               }}
             >
-              {isPostEducationLoading || isUpdateEducationLoading ? (
+              {false ? (
                 <PulseLoader color="white" size={13} />
               ) : (
                 <>Save {isEditing && "Edits"}</>

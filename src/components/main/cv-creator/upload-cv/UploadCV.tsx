@@ -4,17 +4,17 @@ import { useEffect, useState } from "react";
 import { PropagateLoader } from "react-spinners";
 
 import ProgressIndicator from "@/components/onboarding/ProgressIndicator";
-
 import COLORS from "@/constants/colors";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { useGetAllQuery as useGetAllOnboardingInfoQuery } from "@/store/onboarding/onboarding-api";
 import { setCurrentStep } from "@/store/onboarding/onboarding-slice";
 import NextButtonSvgIcon from "@public/images/main/cv-creator/next-button.svg";
 
+import Education from "./education/Education";
 import GeneralInfo from "./general-info/GeneralInfo";
 import WorkHistory from "./work-history/WorkHistory";
 
-const Steps = [GeneralInfo];
+const Steps = [GeneralInfo, WorkHistory, Education];
 
 export default function UploadCV() {
   const currentStep = 0;
@@ -39,7 +39,7 @@ export default function UploadCV() {
               <ProgressIndicator currentStep={currentStep} />
             </div>
             <div className="">
-              <WorkHistory />
+              <Education />
             </div>
           </div>
         </div>

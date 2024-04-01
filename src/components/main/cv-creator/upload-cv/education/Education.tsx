@@ -3,11 +3,13 @@ import { useEffect, useState } from "react";
 import { PropagateLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
-import AddItemIcon from "@/components/onboarding/AddItemIcon";
-import EducationModal from "@/components/onboarding/education/EducationModal";
 import COLORS from "@/constants/colors";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { useGetAllEducationsQuery } from "@/store/onboarding/education/education-api";
+import {
+  stepBack,
+  stepForward,
+} from "@/store/main/cv-creator/cv-creator-slice";
+// import { useGetAllEducationsQuery } from "@/store/onboarding/education/education-api";
 import {
   setEditingEducationIndex,
   setEducations,
@@ -15,53 +17,54 @@ import {
   setModalEducation,
   setShowDeleteEducationModal,
   setShowEducationModal,
-} from "@/store/onboarding/education/education-slice";
-import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
+} from "@/store/main/cv-creator/education/education-slice";
 import IEducation, { emptyEducation } from "@/types/onboarding/education";
 import { dateToMonthYearFormat } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
 import Background from "@public/images/onboarding/education-background.svg";
 
+import AddItemIcon from "../AddItemIcon";
 import NavigationButtons from "../NavigationButtons";
 import DeleteEducationModal from "./DeleteEducationModal";
 import EducationCard from "./EducationCard";
+import EducationModal from "./EducationModal";
 
 export default function Education() {
   const dispatch = useAppDispatch();
 
-  const educations = useAppSelector((state) => state.education.educations);
+  const educations = useAppSelector((state) => state.cvEducation.educations);
   const showEducationModal = useAppSelector(
-    (state) => state.education.showEducationModal
+    (state) => state.cvEducation.showEducationModal
   );
   const showDeleteModal = useAppSelector(
-    (state) => state.education.showDeleteModal
+    (state) => state.cvEducation.showDeleteModal
   );
 
   const [disableNextButton, setDisableNextButton] = useState<boolean>(true);
 
-  const {
-    data: educationsData,
-    isSuccess: isEducationsDataSuccess,
-    isLoading: isEducationsDataLoading,
-  } = useGetAllEducationsQuery();
+  // const {
+  //   data: educationsData,
+  //   isSuccess: isEducationsDataSuccess,
+  //   isLoading: isEducationsDataLoading,
+  // } = useGetAllEducationsQuery();
 
-  useEffect(() => {
-    if (isEducationsDataSuccess) {
-      const educations = educationsData.educations.map((education) => {
-        return {
-          id: education.id,
-          school: education.school,
-          degree: education.degree,
-          fieldOfStudy: education.fieldOfStudy,
-          description: education.description,
-          startDate: dateToMonthYearFormat(education.startDate),
-          endDate: dateToMonthYearFormat(education.endDate),
-        };
-      });
-      dispatch(setEducations(educations));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [educationsData, isEducationsDataSuccess]);
+  // useEffect(() => {
+  //   if (isEducationsDataSuccess) {
+  //     const educations = educationsData.educations.map((education) => {
+  //       return {
+  //         id: education.id,
+  //         school: education.school,
+  //         degree: education.degree,
+  //         fieldOfStudy: education.fieldOfStudy,
+  //         description: education.description,
+  //         startDate: dateToMonthYearFormat(education.startDate),
+  //         endDate: dateToMonthYearFormat(education.endDate),
+  //       };
+  //     });
+  //     dispatch(setEducations(educations));
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [educationsData, isEducationsDataSuccess]);
 
   useEffect(() => {
     setDisableNextButton(educations.length == 0);
@@ -94,14 +97,14 @@ export default function Education() {
           setOpen={(value: boolean) => dispatch(setShowEducationModal(value))}
         />
         <div className="flex-none w-full flex justify-between pb-2">
-          <div className="text-xl font-medium">Add Education Info</div>
+          <div className="text-xl font-medium">Education Info</div>
           <div>
             <AddItemIcon onClick={() => handleAddEducation()} />
           </div>
         </div>
 
         {/* Educations */}
-        {isEducationsDataLoading ? (
+        {false ? (
           <div className="mt-5 h-full flex items-center justify-center text-xl">
             <PropagateLoader size={15} color={COLORS.primary[500]} />
           </div>
