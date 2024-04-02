@@ -23,7 +23,7 @@ export default function Home() {
     data: userInfoData,
     isLoading: isUserInfoLoading,
     isSuccess: userInfoLoadedSuccessfully,
-  } = useGetUserInfoQuery({});
+  } = useGetUserInfoQuery();
 
   useEffect(() => {
     setaccessToken(getCookie("accessToken"));
