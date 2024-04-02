@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 
+import { useGetUserInfoQuery } from "@/store/auth/user-api";
 import { cn } from "@/utils/cn";
 import { Popover, Transition } from "@headlessui/react";
 import DropdownIcon from "@public/images/main/profile/dropdown.svg";
@@ -13,6 +14,8 @@ import ProfileInfoIcon from "@public/images/main/profile/profile-info.svg";
 import SettingsIcon from "@public/images/main/profile/settings.svg";
 
 export default function Profile() {
+  const { data: userData } = useGetUserInfoQuery();
+
   return (
     <Popover className="relative">
       {({ open }) => (
@@ -25,7 +28,9 @@ export default function Profile() {
           >
             <div className="flex gap-4 items-center">
               <div className="flex-col items-end hidden md:flex">
-                <div className="text-base font-semibold">John Smith</div>
+                <div className="text-base font-semibold">
+                  {userData && userData.user.firstName}
+                </div>
                 <div
                   className={cn(
                     "text-sm font-normal text-gray-500",

@@ -39,12 +39,12 @@ export default function UploadCV({ onFinish }: { onFinish: () => void }) {
         </div>
       ) : (
         <div className="w-[90%] pt-8 pb-2 flex flex-col h-full">
-          {/* <div className="flex-none"> */}
+          <div className="-ml-8 flex-none flex gap-3 cursor-pointer" onClick={onFinish}>
             <div>
               <NextButtonSvgIcon />
             </div>
             <div className="text-2xl font-medium">Upload CV </div>
-          {/* </div> */}
+          </div>
 
           <div className="flex flex-col justify-between items-stretch">
             <div className="flex-none md:flex md:justify-center mt-6 hidden">
