@@ -30,7 +30,7 @@ export default function ProgressIndicator({
       />
       <LineTo
         from="general-info"
-        to="skills"
+        to="work-history"
         delay={0}
         borderWidth={2}
         borderColor={currentStep < 1 ? "#ced2d9" : "#54c764"}
@@ -45,12 +45,12 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Skills"
-        id="skills"
+        text="Work History"
+        id="work-history"
       />
       <LineTo
-        from="skills"
-        to="work-history"
+        from="work-history"
+        to="education"
         delay={0}
         borderWidth={2}
         borderColor={currentStep < 2 ? "#ced2d9" : "#54c764"}
@@ -65,12 +65,12 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Work History"
-        id="work-history"
+        text="Education"
+        id="education"
       />
       <LineTo
-        from="work-history"
-        to="certifications"
+        from="education"
+        to="skills"
         delay={0}
         borderWidth={2}
         borderColor={currentStep < 3 ? "#ced2d9" : "#54c764"}
@@ -85,12 +85,12 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Certifications"
-        id="certifications"
+        text="Skills"
+        id="skills"
       />
       <LineTo
-        from="certifications"
-        to="education"
+        from="skills"
+        to="certifications"
         delay={0}
         borderWidth={2}
         borderColor={currentStep < 4 ? "#ced2d9" : "#54c764"}
@@ -105,12 +105,12 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Education"
-        id="education"
+        text="Certifications"
+        id="certifications"
       />
       <LineTo
-        from="education"
-        to="ideal-job"
+        from="certifications"
+        to="check-cv"
         delay={0}
         borderWidth={2}
         borderColor={currentStep < 5 ? "#ced2d9" : "#54c764"}
@@ -125,9 +125,9 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Ideal Job"
+        text="Check CV"
         end={true}
-        id="ideal-job"
+        id="check-cv"
       />
     </div>
   );

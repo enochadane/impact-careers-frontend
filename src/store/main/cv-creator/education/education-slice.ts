@@ -2,7 +2,23 @@ import IEducation, { emptyEducation } from "@/types/onboarding/education";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState = {
-  educations: [] as IEducation[],
+  educations: [
+    {
+      id: "1",
+      school: "Addis Ababa University",
+      degree: "Bachelors",
+      fieldOfStudy: "Software Engineering",
+      startDate: {
+        month: "05",
+        year: "1991",
+      },
+      endDate: {
+        month: "02",
+        year: "1995",
+      },
+      description: "I graduated from AAU with SWE BSc",
+    },
+  ] as IEducation[],
   editingEducationIndex: 0,
   modalEducation: emptyEducation,
   showDeleteModal: false,

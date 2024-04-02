@@ -17,7 +17,11 @@ import {
   setShowDeleteExperienceModal,
   setShowExperienceModal,
 } from "@/store/main/cv-creator/work-history/work-history-slice";
-import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
+// import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
+import {
+  stepForward,
+  stepBack,
+} from "@/store/main/cv-creator/cv-creator-slice";
 // import { useGetAllExperiencesQuery } from "@/store/onboarding/work-history/work-history-api";
 import IWorkExperience, {
   emptyWorkExperience,
@@ -33,7 +37,9 @@ import ExperienceCard from "./ExperienceCard";
 export default function WorkHistory() {
   const dispatch = useAppDispatch();
 
-  const experiences = useAppSelector((state) => state.cvWorkHistory.experiences);
+  const experiences = useAppSelector(
+    (state) => state.cvWorkHistory.experiences
+  );
   const showExperienceModal = useAppSelector(
     (state) => state.cvWorkHistory.showExperienceModal
   );
@@ -95,7 +101,7 @@ export default function WorkHistory() {
           setOpen={(value: boolean) => dispatch(setShowExperienceModal(value))}
         />
         <div className="flex-none w-full flex justify-between pb-2">
-          <div className="text-xl font-medium">Add Work History</div>
+          <div className="text-xl font-medium">Work History</div>
           <div>
             <AddItemIcon onClick={() => handleAddExperience()} />
           </div>

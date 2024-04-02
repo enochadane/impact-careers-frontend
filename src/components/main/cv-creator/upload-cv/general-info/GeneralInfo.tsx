@@ -2,13 +2,17 @@ import { SyncLoader } from "react-spinners";
 
 import COLORS from "@/constants/colors";
 
+import { stepForward } from "@/store/main/cv-creator/cv-creator-slice";
 import NavigationButtons from "../NavigationButtons";
 import About from "./About";
 import ContactInfo from "./ContactInfo";
 import Location from "./Location";
 import Name from "./Name";
+import { useAppDispatch } from "@/store/hooks";
 
 export default function GeneralInfo() {
+  const dispatch = useAppDispatch();
+
   return (
     <div>
       <div className="flex flex-col space-y-6">
@@ -30,7 +34,7 @@ export default function GeneralInfo() {
         isInProgress={false}
         hideBackButton={true}
         disableNextButton={false}
-        onNextClick={() => {}}
+        onNextClick={() => dispatch(stepForward())}
       />
     </div>
   );

@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState = {
-  skills: [] as string[],
+  skills: ["Team Management", "Leadership", "Web Development"] as string[],
 };
 
 const cvSkillsSlice = createSlice({

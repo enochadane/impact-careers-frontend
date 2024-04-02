@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState = {
-  currentStep: -1,
+  currentStep: 0,
 };
 
 const cvCreatorSlice = createSlice({

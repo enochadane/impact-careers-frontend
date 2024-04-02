@@ -17,11 +17,11 @@ import { Popover, Transition } from "@headlessui/react";
 
 export default function ContactInfo() {
   const [country, setCountry] = useState("US");
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [email, setEmail] = useState("");
-  const [linkedinUrl, setLinkedinUrl] = useState("");
-
-  console.log(allCountries[0]);
+  const [phoneNumber, setPhoneNumber] = useState("+1 123 456 789");
+  const [email, setEmail] = useState("dryeab@gmail.com");
+  const [linkedinUrl, setLinkedinUrl] = useState(
+    "https://linkedin.com/in/myurl"
+  );
 
   return (
     <div className="space-y-3">

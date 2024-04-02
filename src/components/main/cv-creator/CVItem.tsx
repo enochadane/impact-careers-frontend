@@ -7,14 +7,16 @@ import OptionsSvgIcon from "@public/images/main/jobs/options.svg";
 import { cn } from "@/utils/cn";
 
 export default function CVItem({
+  onClick,
   inprogress = false,
 }: {
   inprogress?: boolean;
+  onClick: () => void;
 }) {
   return (
     <div className="space-y-5 py-2 pl-2 pr-5 shadow-sm border-[1px] rounded-md border-white transition duration-300 ease-linear hover:border-primary-500">
       <div className="flex justify-between">
-        <div className="flex gap-5 cursor-pointer flex-1">
+        <div className="flex gap-5 cursor-pointer flex-1" onClick={onClick}>
           {inprogress ? <InprogressCVSvgIcon /> : <CompletedCVSvgIcon />}
           <div>
             <div className="font-medium ">DevOps Engineer</div>

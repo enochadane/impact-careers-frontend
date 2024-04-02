@@ -11,9 +11,9 @@ import { useEffect, useState } from "react";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 
 export default function Location() {
-  const [country, setCountry] = useState("");
-  const [region, setRegion] = useState("");
-  const [city, setCity] = useState("");
+  const [country, setCountry] = useState("Ethiopia");
+  const [region, setRegion] = useState("Addis Ababa");
+  const [city, setCity] = useState("Addis Ababa");
 
   const [countryOptions, setCountryOptions] = useState<ICountry[]>([]);
   const [regionOptions, setRegionOptions] = useState<IState[]>([]);

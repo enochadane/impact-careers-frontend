@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 export default function About() {
-  const [about, setAbout] = useState("");
+  const [about, setAbout] = useState("Hard worker");
 
   return (
     <div className="space-y-3">

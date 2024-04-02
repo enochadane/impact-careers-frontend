@@ -4,7 +4,25 @@ import IWorkExperience, {
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState = {
-  experiences: [] as IWorkExperience[],
+  experiences: [
+    {
+      id: "1",
+      jobTitle: "Software Engineer",
+      companyName: "Microsoft",
+      industry: "Software Engineering",
+      employmentType: "Full-time",
+      locationType: "In person",
+      startDate: {
+        month: "2",
+        year: "2021",
+      },
+      endDate: {
+        month: "3",
+        year: "2022",
+      },
+      description: "I love this company",
+    },
+  ] as IWorkExperience[],
   editingExperienceIndex: 0,
   modalExperience: emptyWorkExperience,
   showDeleteModal: false,

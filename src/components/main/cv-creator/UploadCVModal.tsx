@@ -11,7 +11,15 @@ import NextButtonSvgIcon from "@public/images/main/cv-creator/next-button.svg";
 import DeleteCVSvgIcon from "@public/images/main/jobs/apply/delete-cv.svg";
 import UploadCVSvgIcon from "@public/images/main/jobs/apply/upload-cv.svg";
 
-export default function UploadCVModal({ open, setOpen }: ModalProps) {
+interface UploadCVModalProps extends ModalProps {
+  onCheckCV: () => void;
+}
+
+export default function UploadCVModal({
+  open,
+  setOpen,
+  onCheckCV,
+}: UploadCVModalProps) {
   const [uploadedCV, setUploadedCV] = useState<File | null>();
 
   const [uploaded, setUploaded] = useState(false);
@@ -111,7 +119,7 @@ export default function UploadCVModal({ open, setOpen }: ModalProps) {
                   ? "bg-primary-700 text-white hover:bg-primary-500"
                   : "bg-gray-100 text-gray-400 outline-none cursor-not-allowed"
               )}
-              onClick={() => setUploaded(true)}
+              onClick={onCheckCV}
             >
               <div className="flex items-center gap-5">
                 Check CV

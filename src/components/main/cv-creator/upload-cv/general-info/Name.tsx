@@ -3,8 +3,8 @@ import { useState } from "react";
 import Input from "@/components/common/Input";
 
 export default function Name() {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
+  const [firstName, setFirstName] = useState("Yeabsira");
+  const [lastName, setLastName] = useState("Driba");
 
   return (
     <div className="space-y-3">

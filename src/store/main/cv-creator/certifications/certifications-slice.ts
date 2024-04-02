@@ -4,7 +4,23 @@ import ICertification, {
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState = {
-  certifications: [] as ICertification[],
+  certifications: [
+    {
+      id: "1",
+      title: "ML Specialization",
+      issuingOrganization: "Coursera",
+      issueDate: {
+        month: "10",
+        year: "2021",
+      },
+      expirationDate: {
+        month: "09",
+        year: "2030",
+      },
+      credentialId: "398dje83",
+      credentialUrl: "https://coursera.com/ml",
+    },
+  ] as ICertification[],
   editingCertificationIndex: 0,
   modalCertification: emptyCertification,
   showDeleteModal: false,
@@ -17,7 +33,7 @@ const cvCertificationsSlice = createSlice({
   initialState,
   reducers: {
     setCertifications(state, action: PayloadAction<ICertification[]>) {
-      state.certifications= action.payload;
+      state.certifications = action.payload;
     },
     addCertification(state, action: PayloadAction<ICertification>) {
       state.certifications.push(action.payload);

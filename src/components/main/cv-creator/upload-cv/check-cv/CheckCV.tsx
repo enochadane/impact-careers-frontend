@@ -5,14 +5,20 @@ import { useState } from "react";
 
 import Button from "@/components/common/Button";
 import { useAppDispatch } from "@/store/hooks";
-import { setCurrentStep } from "@/store/main/jobs/apply/apply-slice";
+import {
+  stepForward,
+  stepBack,
+  setCurrentStep,
+} from "@/store/main/cv-creator/cv-creator-slice";
 import AddFromLibrarySvgIcon from "@public/images/main/jobs/apply/add-from-library.svg";
 import HideCVDetailSvgIcon from "@public/images/main/jobs/apply/hide-cv-detail.svg";
 
 import NavigationButtons from "../NavigationButtons";
 import EditItemIcon from "../EditItemIcon";
 
-export default function CheckCV() {
+export default function CheckCV({ onFinish }: { onFinish: () => void }) {
+  const dispatch = useAppDispatch();
+
   return (
     <div>
       <div className="space-y-6">
@@ -20,9 +26,12 @@ export default function CheckCV() {
 
         <div className="border-[1px] p-5 rounded-md space-y-5">
           <div className="space-y-2">
-            <div className="font-medium">John Smith</div>
+            <div className="flex justify-between font-medium text-lg">
+              Yeabsira Driba{" "}
+              <EditItemIcon onClick={() => dispatch(setCurrentStep(0))} />
+            </div>
             <div className="text-gray-500">+1 1234 567 567</div>
-            <div className="text-gray-500">johnsmith@gmail.com</div>
+            <div className="text-gray-500">dryeab@gmail.com</div>
             <div className="text-gray-500">
               USA, California, Sacramento 12234
             </div>
@@ -67,7 +76,8 @@ export default function CheckCV() {
 
         <div className="border-[1px] p-5 rounded-md space-y-3">
           <div className="flex justify-between font-medium text-lg">
-            Work History <EditItemIcon onClick={() => {}} />
+            Work History{" "}
+            <EditItemIcon onClick={() => dispatch(setCurrentStep(1))} />
           </div>
           <div>
             <ExperienceCard />
@@ -78,7 +88,8 @@ export default function CheckCV() {
 
         <div className="border-[1px] p-5 rounded-md space-y-3">
           <div className="flex justify-between font-medium text-lg">
-            Education <EditItemIcon onClick={() => {}} />
+            Education{" "}
+            <EditItemIcon onClick={() => dispatch(setCurrentStep(2))} />
           </div>
           <div>
             <EducationCard />
@@ -89,7 +100,7 @@ export default function CheckCV() {
 
         <div className="border-[1px] p-5 rounded-md space-y-3">
           <div className="flex justify-between font-medium text-lg">
-            Skills <EditItemIcon onClick={() => {}} />
+            Skills <EditItemIcon onClick={() => dispatch(setCurrentStep(3))} />
           </div>
           <div className="space-y-3">
             <SkillCard />
@@ -100,7 +111,8 @@ export default function CheckCV() {
 
         <div className="border-[1px] p-5 rounded-md space-y-3">
           <div className="flex justify-between font-medium text-lg">
-            Cerifications and Awards <EditItemIcon onClick={() => {}} />
+            Cerifications and Awards{" "}
+            <EditItemIcon onClick={() => dispatch(setCurrentStep(4))} />
           </div>
           <div>
             <CertificationsCard />
@@ -114,8 +126,9 @@ export default function CheckCV() {
             isInProgress={false}
             hideBackButton={false}
             disableNextButton={false}
-            onBackClick={() => {}}
+            onBackClick={() => dispatch(stepBack())}
             onNextClick={() => {
+              onFinish();
               // const data = {
               //   skillIds: skills.map(
               //     (name) =>

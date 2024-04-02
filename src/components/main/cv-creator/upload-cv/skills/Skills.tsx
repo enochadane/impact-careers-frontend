@@ -146,6 +146,7 @@ export default function Skills() {
           disableNextButton={disableNextButton}
           onBackClick={() => dispatch(stepBack())}
           onNextClick={() => {
+            dispatch(stepForward())
             // const data = {
             //   skillIds: skills.map(
             //     (name) =>
@@ -162,7 +163,7 @@ export default function Skills() {
 
 function SkillCard({ text }: { text: string }) {
   return (
-    <div className="border-[1px] py-3 px-4 rounded-md flex justify-between items-center">
+    <div className="border-[1px] py-3 px-4 rounded-md flex justify-between items-center gap-3">
       <div>{text}</div>
       <EditItemIcon onClick={() => {}} />
     </div>

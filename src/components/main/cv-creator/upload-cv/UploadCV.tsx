@@ -26,8 +26,10 @@ const Steps = [
   CheckCV,
 ];
 
-export default function UploadCV() {
-  const currentStep = 0;
+export default function UploadCV({ onFinish }: { onFinish: () => void }) {
+  const currentStep = useAppSelector((state) => state.cvCreator.currentStep);
+
+  const Step = Steps[currentStep];
 
   return (
     <div className={`flex justify-center`}>
@@ -36,20 +38,20 @@ export default function UploadCV() {
           <PropagateLoader size={15} color={COLORS.primary[500]} />
         </div>
       ) : (
-        <div className="w-[90%] pt-8 pb-2 flex flex-col h-full ">
-          <div className="flex-none">
+        <div className="w-[90%] pt-8 pb-2 flex flex-col h-full">
+          {/* <div className="flex-none"> */}
             <div>
               <NextButtonSvgIcon />
             </div>
             <div className="text-2xl font-medium">Upload CV </div>
-          </div>
+          {/* </div> */}
 
-          <div className="flex flex-col justify-between items-stretch ">
+          <div className="flex flex-col justify-between items-stretch">
             <div className="flex-none md:flex md:justify-center mt-6 hidden">
               <ProgressIndicator currentStep={currentStep} />
             </div>
-            <div className="">
-              <CheckCV />
+            <div className="mt-8">
+              <Step onFinish={onFinish} />
             </div>
           </div>
         </div>
