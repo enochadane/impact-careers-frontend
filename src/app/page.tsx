@@ -1,48 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { SyncLoader } from "react-spinners";
 
-import { useGetUserInfoQuery } from "@/store/auth/user-api";
-import { getCookie } from "@/utils/cookie";
-
-interface User {
-  user: {
-    id: string;
-    firstName: string;
-  };
-}
+import { getAccessToken } from "@/utils/cookie";
 
 export default function Home() {
   const router = useRouter();
 
-  const [accessToken, setaccessToken] = useState<string>();
-  const [accessTokenLoaded, setaccessTokenLoaded] = useState<boolean>(false);
-
-  const {
-    data: userInfoData,
-    isLoading: isUserInfoLoading,
-    isSuccess: userInfoLoadedSuccessfully,
-  } = useGetUserInfoQuery();
-
   useEffect(() => {
-    setaccessToken(getCookie("accessToken"));
-    setaccessTokenLoaded(true);
-  }, []);
-
-  useEffect(() => {
-    if (accessTokenLoaded) {
-      if (!accessToken) router.push("/login");
+    const token = getAccessToken();
+    if (token) {
+      router.push("/jobs");
+    } else {
+      router.push("/login");
     }
-  }, [accessToken, accessTokenLoaded, router]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router]);
 
   return (
-    <h1 className="flex justify-center min-h-full p-40 text-3xl">
-      {isUserInfoLoading
-        ? "Loading..."
-        : userInfoLoadedSuccessfully
-        ? `Hello ${(userInfoData as User).user.firstName}, Welcome!`
-        : "Something happened"}
-    </h1>
+    <div className="h-screen w-screen flex items-center justify-center">
+      <SyncLoader color="#4ac55e" />
+    </div>
   );
 }

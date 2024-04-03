@@ -46,3 +46,7 @@ export const removeToken = () => {
   removeCookie("accessToken");
   removeCookie("refreshToken");
 };
+
+export const getAccessToken = () => {
+  return getCookie("accessToken");
+};
