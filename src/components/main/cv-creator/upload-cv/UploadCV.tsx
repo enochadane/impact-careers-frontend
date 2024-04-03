@@ -1,13 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { PropagateLoader } from "react-spinners";
 
 import ProgressIndicator from "@/components/onboarding/ProgressIndicator";
 import COLORS from "@/constants/colors";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { useGetAllQuery as useGetAllOnboardingInfoQuery } from "@/store/onboarding/onboarding-api";
-import { setCurrentStep } from "@/store/onboarding/onboarding-slice";
+import { useAppSelector } from "@/store/hooks";
 import NextButtonSvgIcon from "@public/images/main/cv-creator/next-button.svg";
 
 import Certifications from "./certifications/Certifications";
@@ -32,15 +29,18 @@ export default function UploadCV({ onFinish }: { onFinish: () => void }) {
   const Step = Steps[currentStep];
 
   return (
-    <div className={`flex justify-center`}>
+    <div>
       {false ? (
         <div className="h-full flex items-center">
           <PropagateLoader size={15} color={COLORS.primary[500]} />
         </div>
       ) : (
-        <div className="w-[90%] pt-8 pb-2 flex flex-col h-full">
-          <div className="-ml-8 flex-none flex gap-3 cursor-pointer" onClick={onFinish}>
-            <div>
+        <div className="w-full">
+          <div className="flex items-center gap-3">
+            <div
+              className="-ml-3 cursor-pointer text-gray-600 hover:text-primary-500 hover:bg-gray-100"
+              onClick={onFinish}
+            >
               <NextButtonSvgIcon />
             </div>
             <div className="text-2xl font-medium">Upload CV </div>

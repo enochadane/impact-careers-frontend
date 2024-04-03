@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { SyncLoader } from "react-spinners";
@@ -20,8 +22,24 @@ export default function Home() {
   }, [router]);
 
   return (
-    <div className="h-screen w-screen flex items-center justify-center">
-      <SyncLoader color="#4ac55e" />
+    <div className="h-screen w-screen flex items-center justify-center text-3xl font-medium">
+      <div className="flex flex-col gap-10 items-center">
+        <Link
+          href="/"
+          className="flex gap-4 items-center justify-start w-fit h-[48px]"
+        >
+          <Image
+            src="/images/logo.svg"
+            alt="Impact AI logo"
+            width={50}
+            height={50}
+          ></Image>
+          <div className="text-3xl font-medium text-nowrap hidden md:block">
+            Impact AI
+          </div>
+        </Link>
+        <SyncLoader color="#4ac55e" />
+      </div>
     </div>
   );
 }

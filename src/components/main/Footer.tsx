@@ -40,13 +40,13 @@ export default function Footer() {
             <div className="text-white font-medium text-lg mb-4">Jobs</div>
             <div className="space-y-4">
               <div>
-                <Link href="">Feed</Link>
+                <Link href="/jobs?tab=feed">Feed</Link>
               </div>
               <div>
-                <Link href="">Recommended Jobs</Link>
+                <Link href="/jobs?tab=recommended">Recommended Jobs</Link>
               </div>
               <div>
-                <Link href="">Saved Jobs</Link>
+                <Link href="/jobs?tab=saved">Saved Jobs</Link>
               </div>
             </div>
           </div>
@@ -55,7 +55,7 @@ export default function Footer() {
             <div className="text-white font-medium text-lg mb-4">About</div>
             <div className="space-y-4">
               <div>
-                <Link href="">About us</Link>
+                <Link href="/about">About us</Link>
               </div>
             </div>
           </div>
@@ -64,7 +64,7 @@ export default function Footer() {
             <div className="text-white font-medium text-lg mb-4">Contact</div>
             <div className="space-y-4">
               <div>
-                <Link href="">Contact us</Link>
+                <Link href="/contact">Contact us</Link>
               </div>
             </div>
           </div>

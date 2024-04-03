@@ -2,20 +2,21 @@
 
 import { Fragment, useState } from "react";
 
+import Button from "@/components/common/Button";
 import { cn } from "@/utils/cn";
 import { Popover, Transition } from "@headlessui/react";
-import FilterSvgIcon from "@public/images/main/cv-creator/filter.svg";
-import DropdownSvgIcon from "@public/images/main/profile/dropdown.svg";
 import ClearSearchSvgIcon from "@public/images/main/cv-creator/clear.svg";
+import FilterSvgIcon from "@public/images/main/cv-creator/filter.svg";
 import SearchSvgIcon from "@public/images/main/cv-creator/search.svg";
+import DropdownSvgIcon from "@public/images/main/profile/dropdown.svg";
 
 export default function Search() {
   const [focused, setFocused] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
   return (
-    <div className="flex gap-5 w-full items-center">
-      <div className="flex-1 relative">
+    <div className="flex flex-row gap-5 w-full items-center">
+      <div className="flex-1 relative w-full">
         <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
           <svg
             className="w-5 h-5 text-gray-600"
@@ -47,13 +48,30 @@ export default function Search() {
         />
       </div>
 
-      <Filter />
-
-      <ClearSearchSvgIcon />
-
-      <div className="py-2 px-2 rounded-lg bg-gray-100">
-        <SearchSvgIcon />
+      <div className="">
+        <Filter />
       </div>
+
+      <Button
+        className={cn(
+          "hidden md:block outline-none",
+          searchTerm.length > 0 ? "text-primary-700" : "text-gray-500"
+        )}
+        onClick={() => setSearchTerm("")}
+      >
+        <ClearSearchSvgIcon />
+      </Button>
+
+      <Button
+        className={cn(
+          "py-2 px-2 rounded-lg outline-none hidden md:block",
+          searchTerm.length > 0
+            ? "text-white bg-primary-700"
+            : "bg-gray-100 text-gray-500"
+        )}
+      >
+        <SearchSvgIcon />
+      </Button>
     </div>
   );
 }
@@ -66,15 +84,24 @@ function Filter() {
           <Popover.Button className="outline-none ring-0 border-0">
             <div
               className={cn(
-                "flex justify-between items-center rounded-md py-2 px-4 min-w-[200px] border-[1px] border-gray-300",
+                "flex justify-between items-center rounded-md py-2 px-4 gap-5 border-[1px] border-gray-300",
                 open && "border-primary-500"
               )}
             >
-              <div className="flex gap-3">
-                <FilterSvgIcon />
-                <div>Status</div>
+              <div className="flex items-center gap-3">
+                <div className="hidden md:block">
+                  <FilterSvgIcon />
+                </div>
+                <div className="">Status</div>
               </div>
-              <div className={cn("transition-all ease-in-out duration-500", open ? "rotate-180" : "rotate-0")}><DropdownSvgIcon /></div>
+              <div
+                className={cn(
+                  "transition-all ease-in-out duration-500",
+                  open ? "rotate-180" : "rotate-0"
+                )}
+              >
+                <DropdownSvgIcon />
+              </div>
             </div>
           </Popover.Button>
           <Transition
@@ -86,12 +113,12 @@ function Filter() {
             leaveFrom="opacity-100 translate-y-0"
             leaveTo="opacity-0 translate-y-1"
           >
-            <Popover.Panel className="absolute mt-3 right-1 bg-white rounded-md shadow-lg">
-              <div className="min-w-[200px] rounded-lg py-4 px-2 space-y-1">
-                <div className="hover:bg-primary-100 py-2 px-3 cursor-pointer rounded-md">
+            <Popover.Panel className="z-50 absolute mt-3 right-1 bg-white rounded-md shadow-lg">
+              <div className="rounded-lg py-4 px-2 space-y-2 text-nowrap">
+                <div className="hover:bg-primary-100 p-2 pr-10 cursor-pointer rounded-md">
                   Completed
                 </div>
-                <div className="hover:bg-primary-100 py-2 px-3 cursor-pointer rounded-md">
+                <div className="hover:bg-primary-100 p-2 pr-10 cursor-pointer rounded-md">
                   In progress
                 </div>
               </div>

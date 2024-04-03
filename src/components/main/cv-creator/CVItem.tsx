@@ -27,7 +27,7 @@ export default function CVItem({
         <div className="flex gap-5 items-center flex-none">
           <div
             className={cn(
-              "px-4 py-0.5 rounded-3xl font-semibold",
+              "px-4 py-0.5 rounded-3xl font-semibold hidden md:block",
               inprogress
                 ? "bg-yellow-100 text-yellow-600"
                 : "bg-primary-100 text-primary-700"

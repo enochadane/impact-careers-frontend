@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import Logo from "@/components/main/Logo";
-import { useAppSelector } from "@/store/hooks";
 import { cn } from "@/utils/cn";
 import HumbergerMenuCloseSvgIcon from "@public/images/main/humberger-close.svg";
 import HumbergerMenuSvgIcon from "@public/images/main/humberger.svg";
@@ -13,6 +12,25 @@ import HumbergerMenuSvgIcon from "@public/images/main/humberger.svg";
 import NavPage from "./NavPage";
 import Notification from "./Notification";
 import Profile from "./Profile";
+
+const pages = [
+  {
+    text: "Jobs",
+    url: "/jobs",
+  },
+  {
+    text: "CV Creator",
+    url: "/cv-creator",
+  },
+  {
+    text: "About",
+    url: "/about",
+  },
+  {
+    text: "Contact",
+    url: "/contact",
+  },
+];
 
 export default function Navigation() {
   const [displayHumbergerMenu, setDisplayHumbergerMenu] = useState(false);
@@ -42,22 +60,14 @@ export default function Navigation() {
         </div>
 
         <div className="gap-4 hidden lg:flex">
-          <NavPage text="Jobs" url="/jobs" active={pathName.includes("jobs")} />
-          <NavPage
-            text="CV Creator"
-            url="/cv-creator"
-            active={pathName.includes("cv-creator")}
-          />
-          <NavPage
-            text="About"
-            url="/about"
-            active={pathName.includes("about")}
-          />
-          <NavPage
-            text="Contact"
-            url="/contact"
-            active={pathName.includes("contact")}
-          />
+          {pages.map((page, index) => (
+            <NavPage
+              key={index}
+              text={page.text}
+              url={page.url}
+              active={pathName.includes(page.url)}
+            />
+          ))}
         </div>
         <div className="flex items-center gap-5 md:gap-8">
           <Notification />
@@ -73,49 +83,21 @@ export default function Navigation() {
         )}
       >
         <div className="flex flex-col gap-4 items-center justify-center h-[80%] text-xl">
-          <SidebarOptions
-            url="/jobs"
-            text="Jobs"
-            setDisplayHumbergerMenu={setDisplayHumbergerMenu}
-          />
-          <SidebarOptions
-            url="/cv"
-            text="CV Creator"
-            setDisplayHumbergerMenu={setDisplayHumbergerMenu}
-          />
-          <SidebarOptions
-            url="/about"
-            text="About"
-            setDisplayHumbergerMenu={setDisplayHumbergerMenu}
-          />
-
-          <SidebarOptions
-            url="/contact"
-            text="Contact"
-            setDisplayHumbergerMenu={setDisplayHumbergerMenu}
-          />
+          {pages.map((page, index) => (
+            <Link
+              key={index}
+              href={page.url}
+              className={cn(
+                "border-[1px] border-primary-500 rounded-md w-52 text-center py-2",
+                pathName.includes(page.url) && "bg-primary-500 text-white"
+              )}
+              onClick={() => setDisplayHumbergerMenu(false)}
+            >
+              {page.text}
+            </Link>
+          ))}
         </div>
       </div>
     </>
-  );
-}
-
-function SidebarOptions({
-  text,
-  url,
-  setDisplayHumbergerMenu,
-}: {
-  text: string;
-  url: string;
-  setDisplayHumbergerMenu: (arg0: boolean) => void;
-}) {
-  return (
-    <Link
-      href={url}
-      className="border-[1px] border-primary-500 rounded-md w-52 text-center py-2"
-      onClick={() => setDisplayHumbergerMenu(false)}
-    >
-      {text}
-    </Link>
   );
 }
