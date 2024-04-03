@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 import Button from "@/components/common/Button";
 import FAQ from "@/components/main/Faq";
@@ -16,17 +17,53 @@ import LocationsSvgIcon from "@public/images/main/about/locations.svg";
 import SincereSvgIcon from "@public/images/main/about/sincere.svg";
 import SupportiveSvgIcon from "@public/images/main/about/supportive.svg";
 import TransparentSvgIcon from "@public/images/main/about/transparent.svg";
-import Link from "next/link";
-import { useAppDispatch } from "@/store/hooks";
-import { setCurrentPage } from "@/store/main/main-slice";
+
+const services = [
+  [
+    {
+      title: "AI-Powered",
+      icon: <AIPoweredSvgIcon />,
+      description:
+        "We leverage AI technology to help you find your dream career, training to fill potential skill gaps, create custom resumes, and prepare for the interview",
+    },
+    {
+      title: "Innovative",
+      icon: <InnovativeSvgIcon />,
+      description:
+        "We’re always staying on top of the latest inductry trends by undergoing training and fine tuning operations, systems, and recruitment strategies",
+    },
+    {
+      title: "Inclusive",
+      icon: <InclusiveSvgIcon />,
+      description:
+        "We treat you as a human first, never discriminating based on your background or experience",
+    },
+  ],
+  [
+    {
+      title: "Supportive",
+      icon: <SupportiveSvgIcon />,
+      description:
+        "Whether you have an inquiry or application, or searching for a candidate or position, we . always support your decision through a phone call or email",
+    },
+    {
+      title: "Transparent",
+      icon: <TransparentSvgIcon />,
+      description:
+        "From the initial sourcing of candidates for your business or finding jobs that align with your requirements, we regularly update you on our progress",
+    },
+    {
+      title: "Sincere",
+      icon: <SincereSvgIcon />,
+      description:
+        "Everything we do revolves our empathy for our candidates, clients, and staff. Through consistent communication, we always maintain the utmost respect.",
+    },
+  ],
+];
 
 export default function About() {
-  const dispatch = useAppDispatch();
-
-  dispatch(setCurrentPage("about"));
-
   return (
-    <div className="space-y-32 mb-52">
+    <div className="space-y-32 px-5 md:px-10">
       <div className="flex justify-between gap-36 mt-5 w-full">
         <div className="space-y-7 flex-1 min-h-max">
           <div className="font-medium text-3xl">About us</div>
@@ -60,7 +97,6 @@ export default function About() {
             alt=""
             width={480}
             height={480}
-            // fill={true}
           />
         </div>
       </div>
@@ -69,41 +105,23 @@ export default function About() {
         <div className="font-medium text-3xl">Our values</div>
         <div className="mb-10">We pride ourselves on the following values:</div>
         <div className="space-y-10 mt-16 w-[95%] mx-auto">
-          <div className="flex flex-nowrap gap-20 justify-between">
-            <Services
-              Icon={<AIPoweredSvgIcon />}
-              title="AI-Powered"
-              description="We leverage AI technology to help you find your dream career, training to fill potential skill gaps, create custom resumes, and prepare for the interview"
-            />
-            <Services
-              Icon={<InnovativeSvgIcon />}
-              title="Innovative"
-              description="We’re always staying on top of the latest inductry trends by undergoing training and fine tuning operations, systems, and recruitment strategies"
-            />
-            <Services
-              Icon={<InclusiveSvgIcon />}
-              title="Inclusive"
-              description="We treat you as a human first, never discriminating based on your background or experience"
-            />
-          </div>
-          {/* Services */}
-          <div className="flex flex-nowrap gap-20 justify-between">
-            <Services
-              Icon={<SupportiveSvgIcon />}
-              title="Supportive"
-              description="Whether you have an inquiry or application, or searching for a candidate or position, we . always support your decision through a phone call or email"
-            />
-            <Services
-              Icon={<TransparentSvgIcon />}
-              title="Transparent"
-              description="From the initial sourcing of candidates for your business or finding jobs that align with your requirements, we regularly update you on our progress"
-            />
-            <Services
-              Icon={<SincereSvgIcon />}
-              title="Sincere"
-              description="Everything we do revolves our empathy for our candidates, clients, and staff. Through consistent communication, we always maintain the utmost respect."
-            />
-          </div>
+          {services.map((collection, index) => (
+            <div
+              key={index}
+              className="flex flex-col md:flex-row flex-nowrap gap-20 justify-between items-center"
+            >
+              {collection.map((service, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col gap-2 items-center max-w-[400px] text-center text-normal"
+                >
+                  {service.icon}
+                  <div className="font-medium text-lg">{service.title}</div>
+                  <div>{service.description}</div>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
 
@@ -363,24 +381,6 @@ export default function About() {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Services({
-  Icon,
-  title,
-  description,
-}: {
-  Icon: React.ReactNode;
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className="flex flex-col gap-2 items-center max-w-[400px] text-center text-normal">
-      {Icon}
-      <div className="font-medium text-lg">{title}</div>
-      <div>{description}</div>
     </div>
   );
 }

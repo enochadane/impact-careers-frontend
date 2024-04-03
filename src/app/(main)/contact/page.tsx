@@ -1,24 +1,38 @@
 "use client";
 
+import FAQ from "@/components/main/Faq";
 import FindAnswerSvgIcon from "@public/images/main/contact/find-answer.svg";
 import FindJobSvgIcon from "@public/images/main/contact/find-job.svg";
 import HireTalentSvgIcon from "@public/images/main/contact/hire-talent.svg";
-import FAQ from "@/components/main/Faq";
-import { useAppDispatch } from "@/store/hooks";
-import { setCurrentPage } from "@/store/main/main-slice";
+
+const services = [
+  {
+    title: "Find a Job",
+    icon: <FindJobSvgIcon />,
+    description:
+      "Find the best contract, temp, or permanent company with the best company through Impact Career",
+  },
+  {
+    title: "Hire a Talent",
+    icon: <HireTalentSvgIcon />,
+    description: "Let Impact Careers find the best talent for your company",
+  },
+  {
+    title: "Find an Answer",
+    icon: <FindAnswerSvgIcon />,
+    description:
+      "Do you have any questions? The FAQ will help you to deal with any concerns, issues, and problems you face",
+  },
+];
 
 export default function Contact() {
-  const dispatch = useAppDispatch();
-
-  dispatch(setCurrentPage("contact"));
-
   return (
-    <div className="space-y-5 mt-5 mb-40">
+    <div className="space-y-5 px-5 md:px-10">
       <div className="font-medium text-3xl">Contact</div>
       <div className="space-y-32">
         {/* Form */}
         <div className="min-h-[600px] min-w-3/4 bg-green-200 rounded-xl bg-gradient-to-br from-[#256d39] to-[#379855] flex justify-center text-white">
-          <div className="flex flex-col items-center w-[60%] py-12 space-y-6">
+          <div className="flex flex-col items-center w-[90%] md:w-[75%] lg:w-[60%] py-12 space-y-6">
             <div className="font-medium text-3xl">Get in Touch</div>
             <div className="text-wrap text-center text-xl">
               We do not believe staffing and recruiting are limited to finding
@@ -75,45 +89,22 @@ export default function Contact() {
         </div>
 
         {/* Services */}
-        <div className="flex flex-nowrap gap-20 justify-between max-w-[1400px] mx-auto">
-          <Services
-            Icon={<FindJobSvgIcon />}
-            title="Find a Job"
-            description="Find the best contract, temp, or permanent company with the best company through Impact Career"
-          />
-          <Services
-            Icon={<HireTalentSvgIcon />}
-            title="Hire a Talent"
-            description="Let Impact Careers find the best talent for your company"
-          />
-          <Services
-            Icon={<FindAnswerSvgIcon />}
-            title="Find an Answer"
-            description="Do you have any questions? The FAQ will help you to deal with any concerns, issues, and problems you face"
-          />
+        <div className="flex flex-col md:flex-row flex-nowrap gap-20 justify-between items-center max-w-[1400px] mx-auto">
+          {services.map((service, index) => (
+            <div
+              className="flex flex-col gap-2 items-center max-w-[400px] text-center text-normal"
+              key={index}
+            >
+              {service.icon}
+              <div className="font-medium text-lg">{service.title}</div>
+              <div>{service.description}</div>
+            </div>
+          ))}
         </div>
 
         {/* FAQ */}
         <FAQ />
       </div>
-    </div>
-  );
-}
-
-function Services({
-  Icon,
-  title,
-  description,
-}: {
-  Icon: React.ReactNode;
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className="flex flex-col gap-2 items-center max-w-[400px] text-center text-normal">
-      {Icon}
-      <div className="font-medium text-lg">{title}</div>
-      <div>{description}</div>
     </div>
   );
 }

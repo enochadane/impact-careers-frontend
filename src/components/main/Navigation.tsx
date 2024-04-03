@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import Logo from "@/components/main/Logo";
@@ -15,7 +16,8 @@ import Profile from "./Profile";
 
 export default function Navigation() {
   const [displayHumbergerMenu, setDisplayHumbergerMenu] = useState(false);
-  const page = useAppSelector((state) => state.main.currentPage);
+
+  const pathName = usePathname();
 
   return (
     <>
@@ -40,10 +42,22 @@ export default function Navigation() {
         </div>
 
         <div className="gap-4 hidden lg:flex">
-          <NavPage text="Jobs" url="/jobs" active={page == "jobs"} />
-          <NavPage text="CV Creator" url="/cv-creator" active={page == "cv"} />
-          <NavPage text="About" url="/about" active={page == "about"} />
-          <NavPage text="Contact" url="/contact" active={page == "contact"} />
+          <NavPage text="Jobs" url="/jobs" active={pathName.includes("jobs")} />
+          <NavPage
+            text="CV Creator"
+            url="/cv-creator"
+            active={pathName.includes("cv-creator")}
+          />
+          <NavPage
+            text="About"
+            url="/about"
+            active={pathName.includes("about")}
+          />
+          <NavPage
+            text="Contact"
+            url="/contact"
+            active={pathName.includes("contact")}
+          />
         </div>
         <div className="flex items-center gap-5 md:gap-8">
           <Notification />

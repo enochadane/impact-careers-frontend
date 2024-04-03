@@ -16,7 +16,6 @@ import {
   useGetSavedJobsQuery,
   usePostSaveJobMutation,
 } from "@/store/main/jobs/jobs-api";
-import { setCurrentPage } from "@/store/main/main-slice";
 import { IJobResponse } from "@/types/main/jobs/jobs";
 import { cn } from "@/utils/cn";
 import NextLabelSvgIcon from "@public/images/main/jobs/nextLabel.svg";
@@ -32,10 +31,6 @@ export default function Jobs() {
 }
 
 function JobsSuspended() {
-  const dispatch = useAppDispatch();
-
-  dispatch(setCurrentPage("jobs"));
-
   const [pageNumber, setPageNumber] = useState(1);
   const [totalPageCount, setTotalPageCount] = useState(3);
   const [selected, setSelected] = useState<IJobResponse | null>();

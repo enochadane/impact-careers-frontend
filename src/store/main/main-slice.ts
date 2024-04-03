@@ -1,18 +1,12 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-const initialState = {
-  currentPage: "jobs",
-};
+const initialState = {};
 
 const mainSlice = createSlice({
   name: "main",
   initialState,
-  reducers: {
-    setCurrentPage(state, action: PayloadAction<string>) {
-      state.currentPage = action.payload;
-    },
-  },
+  reducers: {},
 });
 
-export const { setCurrentPage } = mainSlice.actions;
+export const {} = mainSlice.actions;
 export default mainSlice;
