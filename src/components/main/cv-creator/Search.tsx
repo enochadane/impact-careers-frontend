@@ -15,7 +15,7 @@ export default function Search() {
   const [searchTerm, setSearchTerm] = useState("");
 
   return (
-    <div className="flex flex-row gap-5 w-full items-center">
+    <div className="flex flex-row gap-2 md:gap-5 w-full items-center">
       <div className="flex-1 relative w-full">
         <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
           <svg
@@ -38,7 +38,7 @@ export default function Search() {
           type="text"
           className={cn(
             focused ? "ring-primary-500" : "ring-gray-300",
-            "pl-10 pr-10 py-3 w-full outline-none ring-[1px] rounded-md"
+            "px-10 w-full outline-none ring-[1px] rounded-md h-12"
           )}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -84,11 +84,11 @@ function Filter() {
           <Popover.Button className="outline-none ring-0 border-0">
             <div
               className={cn(
-                "flex justify-between items-center rounded-md py-2 px-4 gap-5 border-[1px] border-gray-300",
+                "flex justify-between items-center rounded-md h-12 px-2 md:px-4 gap-3 md:gap-5 border-[1px] border-gray-300",
                 open && "border-primary-500"
               )}
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 <div className="hidden md:block">
                   <FilterSvgIcon />
                 </div>

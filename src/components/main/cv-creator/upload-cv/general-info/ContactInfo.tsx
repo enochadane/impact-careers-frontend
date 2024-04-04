@@ -1,19 +1,13 @@
 "use client";
 
-import {
-  City,
-  Country,
-  ICity,
-  ICountry,
-  IState,
-  State,
-} from "country-state-city";
-import { Fragment, useEffect, useState } from "react";
+import { Country, ICountry } from "country-state-city";
+import { Fragment, useState } from "react";
 
 import Input from "@/components/common/Input";
 import { cn } from "@/utils/cn";
 import { allCountries } from "@/utils/country";
 import { Popover, Transition } from "@headlessui/react";
+import DropdownSvgIcon from "@public/images/main/profile/dropdown.svg";
 
 export default function ContactInfo() {
   const [country, setCountry] = useState("US");
@@ -31,7 +25,10 @@ export default function ContactInfo() {
           <div className="flex-1 space-y-2">
             <div>Phone number</div>
             <div className="flex gap-2 items-center">
-              <ChooseCountry country={Country.getCountryByCode(country)!} />
+              <ChooseCountry
+                country={Country.getCountryByCode(country)!}
+                setCountry={setCountry}
+              />
               <Input
                 placeholder="Enter your phone number"
                 value={phoneNumber}
@@ -67,12 +64,30 @@ export default function ContactInfo() {
   );
 }
 
-function ChooseCountry({ country }: { country: ICountry }) {
+function ChooseCountry({
+  country,
+  setCountry,
+}: {
+  country: ICountry;
+  setCountry: (country: string) => void;
+}) {
   return (
     <Popover className="relative">
       {({ open }) => (
         <>
-          <Popover.Button>{country.flag}</Popover.Button>
+          <Popover.Button className="outline-none">
+            <div className="flex gap-3 items-center border-[1px] h-[48px] px-2 rounded-md text-gray-500">
+              <div>{country.flag}</div>
+              <div
+                className={cn(
+                  "transition-all ease-in-out duration-500",
+                  open ? "rotate-180" : "rotate-0"
+                )}
+              >
+                <DropdownSvgIcon />
+              </div>
+            </div>
+          </Popover.Button>
           <Transition
             as={Fragment}
             enter="transition ease-out duration-200"
@@ -82,14 +97,21 @@ function ChooseCountry({ country }: { country: ICountry }) {
             leaveFrom="opacity-100 translate-y-0"
             leaveTo="opacity-0 translate-y-1"
           >
-            <Popover.Panel className="absolute mt-3 left-1/2 -translate-x-1/2 bg-white px-6 py-4 rounded-md shadow-lg h-[200px] overflow-y-auto">
-              <div>
+            <Popover.Panel className="absolute mt-3 left-0 bg-white py-4 rounded-md shadow-lg h-[200px] overflow-y-auto">
+              <ul className="space-y-2 text-nowrap text-gray-500">
                 {allCountries.map((country, index) => (
-                  <div key={index}>
-                    {country.flag} {country.phonecode}
-                  </div>
+                  <li
+                    key={index}
+                    className="flex gap-2 border-b-[1px] pb-2 w-full cursor-pointer"
+                    onClick={() => setCountry(country.isoCode)}
+                  >
+                    <div>{country.flag}</div>{" "}
+                    <div>
+                      {"+" + country.phonecode.split("and")[0].replace("+", "")}
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </Popover.Panel>
           </Transition>
         </>
