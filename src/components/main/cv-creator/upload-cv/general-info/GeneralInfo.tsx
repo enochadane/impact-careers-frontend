@@ -1,21 +1,21 @@
 import { SyncLoader } from "react-spinners";
 
 import COLORS from "@/constants/colors";
-
+import { useAppDispatch } from "@/store/hooks";
 import { stepForward } from "@/store/main/cv-creator/cv-creator-slice";
+
 import NavigationButtons from "../NavigationButtons";
 import About from "./About";
 import ContactInfo from "./ContactInfo";
 import Location from "./Location";
 import Name from "./Name";
-import { useAppDispatch } from "@/store/hooks";
 
 export default function GeneralInfo() {
   const dispatch = useAppDispatch();
 
   return (
-    <div>
-      <div className="flex flex-col space-y-6">
+    <div className="space-y-10">
+      <div className="space-y-6">
         <div className="flex-none text-xl font-semibold">General Info</div>
         {false ? (
           <div className="h-full flex items-center justify-center text-xl">
@@ -30,6 +30,7 @@ export default function GeneralInfo() {
           </div>
         )}
       </div>
+
       <NavigationButtons
         isInProgress={false}
         hideBackButton={true}
