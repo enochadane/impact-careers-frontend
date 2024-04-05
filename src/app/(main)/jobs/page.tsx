@@ -10,11 +10,11 @@ import JobDetail from "@/components/main/jobs/JobDetail";
 import JobItem from "@/components/main/jobs/JobItem";
 import Search from "@/components/main/jobs/Search";
 import NavPage from "@/components/main/NavPage";
-import { useAppDispatch } from "@/store/hooks";
 import {
   useGetJobsQuery,
   useGetSavedJobsQuery,
   usePostSaveJobMutation,
+  useGetRecommendedJobsQuery,
 } from "@/store/main/jobs/jobs-api";
 import { IJobResponse } from "@/types/main/jobs/jobs";
 import { cn } from "@/utils/cn";
@@ -49,6 +49,12 @@ function JobsSuspended() {
     isLoading: isSavedJobsDataLoading,
   } = useGetSavedJobsQuery();
 
+  const {
+    data: recommendedJobsData,
+    isSuccess: isRecommendedJobsDataSuccess,
+    isLoading: isRecommendedJobsDataLoading,
+  } = useGetRecommendedJobsQuery();
+
   useEffect(() => {
     if (isJobsDataSuccess && jobsData && tab == "feed") {
       setTotalPageCount(jobsData.totalCount / 10);
@@ -72,7 +78,9 @@ function JobsSuspended() {
   const jobsToDisplay =
     tab == "feed"
       ? jobsData?.jobs
-      : savedJobsData?.savedJobs.map((job) => job.job);
+      : tab == "saved"
+      ? savedJobsData?.savedJobs.map((job) => job.job)
+      : recommendedJobsData?.recommendedJobs;
 
   return (
     <div className="space-y-5 px-5 md:px-10">
@@ -94,7 +102,18 @@ function JobsSuspended() {
       </div>
 
       <div className="font-medium text-lg">
-        {tab == "feed" ? "Feed" : "Saved vacancies"}
+        {tab == "feed" ? (
+          <>Feed</>
+        ) : tab == "saved" ? (
+          <>Saved vacancies</>
+        ) : (
+          <div>
+            <div>Recommended vacancies</div>
+            <div className="text-gray-500 text-base font-normal">
+              Suggested based on your profile info
+            </div>
+          </div>
+        )}
       </div>
       <div className="flex gap-0 lg:gap-5">
         <div
@@ -119,14 +138,16 @@ function JobsSuspended() {
             ))
           ) : (
             <>
-              {tab != "saved" || isSavedJobsDataLoading ? (
+              {tab == "feed" ||
+              isSavedJobsDataLoading ||
+              isRecommendedJobsDataLoading ? (
                 <div className="min-h-[500px] min-w-full flex items-center justify-center">
                   <SyncLoader color="#4ac55e" />
                 </div>
               ) : (
                 <div className="text-gray-500 space-y-10 flex flex-col items-center justify-center min-h-[500px]">
                   <NoSavedJobsSvgIcon />
-                  No saved vacancies
+                  No {tab == "saved" ? "saved" : "recommeded"} vacancies
                 </div>
               )}
             </>

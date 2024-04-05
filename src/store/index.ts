@@ -4,6 +4,7 @@ import { authApiSlice } from "./auth/auth-api";
 import authSlice from "./auth/auth-slice";
 import { userApiSlice } from "./auth/user-api";
 import cvCertificationsSlice from "./main/cv-creator/certifications/certifications-slice";
+import { cvCreatorApiSlice } from "./main/cv-creator/cv-creator-api";
 import cvCreatorSlice from "./main/cv-creator/cv-creator-slice";
 import cvEducationSlice from "./main/cv-creator/education/education-slice";
 import cvSkillsSlice from "./main/cv-creator/skills/skills-slice";
@@ -55,6 +56,7 @@ export const store = configureStore({
     [idealJobApiSlice.reducerPath]: idealJobApiSlice.reducer,
     [jobsApiSlice.reducerPath]: jobsApiSlice.reducer,
     [mainSlice.reducerPath]: mainSlice.reducer,
+    [cvCreatorApiSlice.reducerPath]: cvCreatorApiSlice.reducer,
   },
   middleware: (getDefaultMiddleware) => {
     return getDefaultMiddleware().concat(
@@ -67,7 +69,8 @@ export const store = configureStore({
       certificationsApiSlice.middleware,
       educationApiSlice.middleware,
       idealJobApiSlice.middleware,
-      jobsApiSlice.middleware
+      jobsApiSlice.middleware,
+      cvCreatorApiSlice.middleware
     );
   },
 });
