@@ -1,15 +1,35 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { PulseLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
+import { useEnhanceResumeMutation } from "@/store/main/cv-creator/cv-creator-api";
 import { cn } from "@/utils/cn";
 import CheckCVSvgIcon from "@public/images/main/cv-creator/check-cv.svg";
 import CVUploadedSuccessfullySvgIcon from "@public/images/main/cv-creator/cv-uploaded.svg";
 import DeleteCVSvgIcon from "@public/images/main/jobs/apply/delete-cv.svg";
 import UploadCVSvgIcon from "@public/images/main/jobs/apply/upload-cv.svg";
+
+// Function to convert a file to a Base64-encoded string
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        resolve(reader.result);
+      } else {
+        reject(new Error("Failed to read file as Base64"));
+      }
+    };
+    reader.onerror = () => {
+      reject(new Error("Error occurred while reading file"));
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 interface UploadCVModalProps extends ModalProps {
   onCheckCV: () => void;
@@ -22,6 +42,15 @@ export default function UploadCVModal({
 }: UploadCVModalProps) {
   const [uploadedCV, setUploadedCV] = useState<File | null>(); // file chosen from local
   const [fileUploaded, setFileUploaded] = useState(false); // file uploaded to remote
+
+  const [
+    enhanceResume,
+    { isSuccess: cvUploadedSuccessfully, isLoading: cvUploading },
+  ] = useEnhanceResumeMutation();
+
+  useEffect(() => {
+    if (cvUploadedSuccessfully) setFileUploaded(true);
+  }, [cvUploadedSuccessfully]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -54,9 +83,15 @@ export default function UploadCVModal({
                     ? "bg-primary-700 text-white hover:bg-primary-500"
                     : "bg-gray-100 text-gray-400 outline-none cursor-not-allowed"
                 )}
-                onClick={() => setFileUploaded(true)}
+                onClick={async () => {
+                  enhanceResume(await fileToBase64(uploadedCV!));
+                }}
               >
-                Upload
+                {cvUploading ? (
+                  <PulseLoader color="white" size={12}/>
+                ) : (
+                  <div className="flex items-center gap-3">Upload</div>
+                )}
               </Button>
             </div>
           </div>

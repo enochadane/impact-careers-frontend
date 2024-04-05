@@ -1,15 +1,18 @@
 import { Fragment } from "react";
 
+import { IEnhancedResume } from "@/store/main/cv-creator/cv-creator-api";
+import { cn } from "@/utils/cn";
 import { Popover, Transition } from "@headlessui/react";
 import CompletedCVSvgIcon from "@public/images/main/cv-creator/completed-cv.svg";
 import InprogressCVSvgIcon from "@public/images/main/cv-creator/inprogress-cv.svg";
 import OptionsSvgIcon from "@public/images/main/jobs/options.svg";
-import { cn } from "@/utils/cn";
 
 export default function CVItem({
   onClick,
   inprogress = false,
+  resume,
 }: {
+  resume: IEnhancedResume;
   inprogress?: boolean;
   onClick: () => void;
 }) {
@@ -19,7 +22,7 @@ export default function CVItem({
         <div className="flex gap-5 cursor-pointer flex-1" onClick={onClick}>
           {inprogress ? <InprogressCVSvgIcon /> : <CompletedCVSvgIcon />}
           <div>
-            <div className="font-medium ">DevOps Engineer</div>
+            <div className="font-medium ">Resume {resume.id}</div>
             <div className="text-gray-500 text-sm">Last edit 07/12/2023</div>
           </div>
         </div>
