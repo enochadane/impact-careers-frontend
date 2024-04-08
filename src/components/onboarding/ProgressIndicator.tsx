@@ -2,12 +2,12 @@
 
 import dynamic from "next/dynamic";
 
+import ProgressCircle from "@/components/onboarding/ProgressCircle";
+import { StepStatus } from "@/types/onboarding/step-status";
+
 const LineTo = dynamic(() => import("react-lineto"), {
   ssr: false,
 });
-
-import ProgressCircle from "./ProgressCircle";
-import { StepStatus } from "@/types/onboarding/step-status";
 
 export default function ProgressIndicator({
   currentStep,
@@ -30,7 +30,7 @@ export default function ProgressIndicator({
       />
       <LineTo
         from="general-info"
-        to="work-history"
+        to="skills"
         delay={0}
         borderWidth={2}
         borderColor={currentStep < 1 ? "#ced2d9" : "#54c764"}
@@ -45,12 +45,12 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Work History"
-        id="work-history"
+        text="Skills"
+        id="skills"
       />
       <LineTo
-        from="work-history"
-        to="education"
+        from="skills"
+        to="work-history"
         delay={0}
         borderWidth={2}
         borderColor={currentStep < 2 ? "#ced2d9" : "#54c764"}
@@ -65,12 +65,12 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Education"
-        id="education"
+        text="Work History"
+        id="work-history"
       />
       <LineTo
-        from="education"
-        to="skills"
+        from="work-history"
+        to="certifications"
         delay={0}
         borderWidth={2}
         borderColor={currentStep < 3 ? "#ced2d9" : "#54c764"}
@@ -85,12 +85,12 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Skills"
-        id="skills"
+        text="Certifications"
+        id="certifications"
       />
       <LineTo
-        from="skills"
-        to="certifications"
+        from="certifications"
+        to="education"
         delay={0}
         borderWidth={2}
         borderColor={currentStep < 4 ? "#ced2d9" : "#54c764"}
@@ -105,12 +105,12 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Certifications"
-        id="certifications"
+        text="Education"
+        id="education"
       />
       <LineTo
-        from="certifications"
-        to="check-cv"
+        from="education"
+        to="ideal-job"
         delay={0}
         borderWidth={2}
         borderColor={currentStep < 5 ? "#ced2d9" : "#54c764"}
@@ -125,9 +125,9 @@ export default function ProgressIndicator({
             ? StepStatus.completed
             : StepStatus.notStarted
         }
-        text="Check CV"
+        text="Ideal Job"
         end={true}
-        id="check-cv"
+        id="ideal-job"
       />
     </div>
   );
