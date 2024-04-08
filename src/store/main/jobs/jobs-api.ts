@@ -2,7 +2,7 @@ import { baseQueryWithReauth } from "@/store/baseQuery";
 import {
   IGetJobsResponse,
   IGetSavedJobsResponse,
-  IGetRecommededJobsResponse
+  IGetRecommededJobsResponse,
 } from "@/types/main/jobs/jobs";
 import { createApi } from "@reduxjs/toolkit/query/react";
 
@@ -30,14 +30,14 @@ export const jobsApiSlice = createApi({
       }),
       getSavedJobs: builder.query<IGetSavedJobsResponse, void>({
         query: () => ({
-          url: `users/saved-jobs`,
+          url: `${baseUrl}/saved`,
           method: "GET",
         }),
         providesTags: ["saved-jobs"],
       }),
       postSaveJob: builder.mutation<void, string>({
         query: (id) => ({
-          url: `users/saved-jobs/${id}`,
+          url: `${baseUrl}/saved/${id}`,
           method: "POST",
         }),
         invalidatesTags: ["saved-jobs"],
@@ -46,5 +46,9 @@ export const jobsApiSlice = createApi({
   },
 });
 
-export const { useGetJobsQuery, useGetSavedJobsQuery, useGetRecommendedJobsQuery, usePostSaveJobMutation } =
-  jobsApiSlice;
+export const {
+  useGetJobsQuery,
+  useGetSavedJobsQuery,
+  useGetRecommendedJobsQuery,
+  usePostSaveJobMutation,
+} = jobsApiSlice;

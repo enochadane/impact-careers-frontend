@@ -58,11 +58,7 @@ export default function Responsibility({
       <div className="my-2">
         <div className="mb-2">Other: </div>
         <div>
-          <Input
-            placeholder="Enter responsibilities"
-            value={""}
-            onChange={() => {}}
-          />
+          <Input placeholder="Enter responsibilities" onChange={() => {}} />
         </div>
       </div>
     </div>
