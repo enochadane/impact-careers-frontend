@@ -9,11 +9,11 @@ export default function Logo() {
     >
       <Image
         src="/images/logo.svg"
-        alt="Impact AI logo"
+        alt="Impact Careers logo"
         width={40}
         height={40}
       ></Image>
-      <div className="text-[18px] font-medium text-nowrap hidden md:block">Impact AI</div>
+      <div className="text-[18px] font-medium text-nowrap hidden md:block">Impact Careers</div>
     </Link>
   );
 }

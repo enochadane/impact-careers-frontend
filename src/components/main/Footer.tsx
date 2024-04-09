@@ -73,7 +73,7 @@ export default function Footer() {
 
       <div className="flex flex-col md:flex-row gap-5 md:gap-0  md:justify-between border-t-[1px] border-gray-400 pt-6 mt-10 text-nowrap">
         <div className="order-2 md:order-1">
-          &copy; {new Date().getFullYear()} Impact AI. All Rights Reserved.
+          &copy; {new Date().getFullYear()} Impact Careers. All Rights Reserved.
         </div>
         <div className="flex gap-5 order-1 md:order-2">
           <div>

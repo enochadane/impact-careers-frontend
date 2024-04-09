@@ -80,11 +80,11 @@ export default function OnboardingPage() {
             >
               <Image
                 src="/images/logo.svg"
-                alt="Impact AI logo"
+                alt="Impact Careers logo"
                 width={40}
                 height={40}
               ></Image>
-              <div className="text-[20px] font-medium">Impact AI</div>
+              <div className="text-[20px] font-medium">Impact Careers</div>
             </Link>
           </div>
 

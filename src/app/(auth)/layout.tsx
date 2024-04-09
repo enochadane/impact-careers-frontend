@@ -16,11 +16,11 @@ export default function AuthLayout({
       >
         <Image
           src="/images/logo.svg"
-          alt="Impact AI logo"
+          alt="Impact Careers logo"
           width={40}
           height={40}
         ></Image>
-        <div className="text-[20px] font-medium text-nowrap">Impact AI</div>
+        <div className="text-[20px] font-medium text-nowrap">Impact Careers</div>
       </Link>
       <div className="w-7/12 px-20 pt-8 border-none min-h-screen relative hidden lg:block">
         <Image

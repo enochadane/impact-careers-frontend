@@ -30,12 +30,12 @@ export default function Home() {
         >
           <Image
             src="/images/logo.svg"
-            alt="Impact AI logo"
+            alt="Impact Careers logo"
             width={50}
             height={50}
           ></Image>
           <div className="text-3xl font-medium text-nowrap hidden md:block">
-            Impact AI
+            Impact Careers
           </div>
         </Link>
         <SyncLoader color="#4ac55e" />

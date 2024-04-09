@@ -24,11 +24,11 @@ export default function Subscription() {
         <Link href="/" className="flex gap-4 items-center">
           <Image
             src="/images/logo.svg"
-            alt="Impact AI logo"
+            alt="Impact Careers logo"
             width={40}
             height={40}
           ></Image>
-          <div className="text-[20px] font-medium">Impact AI</div>
+          <div className="text-[20px] font-medium">Impact Careers</div>
         </Link>
       </div>
       <div className="flex-1 flex justify-center gap-6 items-center mb-20">
@@ -38,7 +38,7 @@ export default function Subscription() {
           </div>
           <Image
             src="/images/subscription/ready-to-get-paid.svg"
-            alt="Impact AI logo"
+            alt="Impact Careers logo"
             width={350}
             height={350}
           ></Image>
