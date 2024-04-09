@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { getCookie } from "@/utils/cookie";
@@ -11,11 +11,17 @@ export default function TokenProvider({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const pathName = usePathname();
 
   useEffect(() => {
     const accessToken = getCookie("accessToken");
 
-    if (!accessToken) {
+    if (
+      !accessToken &&
+      pathName != "/login" &&
+      pathName != "/signup" &&
+      pathName != "/role"
+    ) {
       router.push("/login");
     }
   });
