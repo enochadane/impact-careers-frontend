@@ -19,12 +19,13 @@ export interface IGetJobsResponse {
 export interface ISavedJobResponse {
   job: IJobResponse;
 }
+
 export interface IGetSavedJobsResponse {
   savedJobs: ISavedJobResponse[];
 }
 
 export interface IGetRecommededJobsResponse {
-  recommendedJobs: IJobResponse[];
+  recommendedJobs: ISavedJobResponse[];
 }
 
 export interface IJobsState {

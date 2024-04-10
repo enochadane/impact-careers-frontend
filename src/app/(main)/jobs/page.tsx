@@ -80,7 +80,7 @@ function JobsSuspended() {
       ? jobsData?.jobs
       : tab == "saved"
       ? savedJobsData?.savedJobs.map((job) => job.job)
-      : recommendedJobsData?.recommendedJobs;
+      : recommendedJobsData?.recommendedJobs.map((job) => job.job);
 
   return (
     <div className="space-y-5 px-5 md:px-10">

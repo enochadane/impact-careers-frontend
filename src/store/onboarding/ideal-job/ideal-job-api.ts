@@ -13,7 +13,7 @@ export const idealJobApiSlice = createApi({
       postIdealJob: builder.mutation<IIdealJobResponse, IIdealJob>({
         query: (body) => {
           return {
-            url: "",
+            url: baseUrl,
             method: "POST",
             body: body,
           };
