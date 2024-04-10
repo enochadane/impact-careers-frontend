@@ -42,7 +42,7 @@ export default function Profile() {
               </div>
               <div>
                 <Image
-                  src="/images/main/profile.png"
+                  src="/images/main/profile/profile.jpg"
                   alt="profile"
                   width={50}
                   height={50}
