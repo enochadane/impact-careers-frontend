@@ -12,9 +12,9 @@ import Search from "@/components/main/jobs/Search";
 import NavPage from "@/components/main/NavPage";
 import {
   useGetJobsQuery,
+  useGetRecommendedJobsQuery,
   useGetSavedJobsQuery,
   usePostSaveJobMutation,
-  useGetRecommendedJobsQuery,
 } from "@/store/main/jobs/jobs-api";
 import { IJobResponse } from "@/types/main/jobs/jobs";
 import { cn } from "@/utils/cn";
@@ -25,41 +25,66 @@ import PreviousLabelSvgIcon from "@public/images/main/jobs/previousLabel.svg";
 export default function Jobs() {
   return (
     <Suspense>
-      <JobsSuspended />
+      <JobsSuspensed />
     </Suspense>
   );
 }
 
-function JobsSuspended() {
+function JobsSuspensed() {
   const [pageNumber, setPageNumber] = useState(1);
-  const [totalPageCount, setTotalPageCount] = useState(3);
-  const [selected, setSelected] = useState<IJobResponse | null>();
+  const [totalPageCount, setTotalPageCount] = useState(0);
+  const [selected, setSelected] = useState<IJobResponse | null>(); // Selected Job for detail
+  const [jobsToDisplay, setJobsToDisplay] = useState([] as IJobResponse[]);
 
   const tab = useSearchParams().get("tab") || "feed";
 
-  const { data: jobsData, isSuccess: isJobsDataSuccess } =
-    useGetJobsQuery(pageNumber);
+  //////////// Jobs feed //////////
 
-  const [saveJob, { isSuccess: isSaveJobSuccess, isError: isSaveJobError }] =
-    usePostSaveJobMutation();
+  const {
+    data: jobsData,
+    isSuccess: isJobsDataSuccess,
+    isLoading: isJobsDataLoading,
+  } = useGetJobsQuery(pageNumber, { skip: tab != "feed" });
 
+  useEffect(() => {
+    if (isJobsDataSuccess && jobsData) {
+      setTotalPageCount(jobsData.totalCount / 10);
+      setJobsToDisplay(jobsData.jobs);
+    }
+  }, [jobsData, isJobsDataSuccess]);
+
+  //////////// Saved Jobs ///////////////
   const {
     data: savedJobsData,
     isSuccess: isSavedJobsDataSuccess,
     isLoading: isSavedJobsDataLoading,
-  } = useGetSavedJobsQuery();
+  } = useGetSavedJobsQuery(pageNumber, { skip: tab != "saved" });
 
+  useEffect(() => {
+    if (isSavedJobsDataSuccess && savedJobsData) {
+      setTotalPageCount(savedJobsData.totalCount / 10);
+      setJobsToDisplay(savedJobsData.savedJobs.map((job) => job.job));
+    }
+  }, [savedJobsData, isSavedJobsDataSuccess]);
+
+  /////////// Recommended jobs ///////////////////
   const {
     data: recommendedJobsData,
     isSuccess: isRecommendedJobsDataSuccess,
     isLoading: isRecommendedJobsDataLoading,
-  } = useGetRecommendedJobsQuery();
+  } = useGetRecommendedJobsQuery(pageNumber, { skip: tab != "recommended" });
 
   useEffect(() => {
-    if (isJobsDataSuccess && jobsData && tab == "feed") {
-      setTotalPageCount(jobsData.totalCount / 10);
+    if (isRecommendedJobsDataSuccess && recommendedJobsData) {
+      setTotalPageCount(recommendedJobsData.totalCount / 10);
+      setJobsToDisplay(
+        recommendedJobsData.recommendedJobs.map((job) => job.job)
+      );
     }
-  }, [jobsData, isJobsDataSuccess, tab]);
+  }, [recommendedJobsData, isRecommendedJobsDataSuccess]);
+
+  const [saveJob, { isSuccess: isSaveJobSuccess, isError: isSaveJobError }] =
+    usePostSaveJobMutation();
 
   useEffect(() => {
     if (isSaveJobSuccess) {
@@ -70,25 +95,16 @@ function JobsSuspended() {
   }, [isSaveJobSuccess, isSaveJobError]);
 
   useEffect(() => {
-    if (isSavedJobsDataSuccess && savedJobsData && tab == "saved") {
-      setTotalPageCount(savedJobsData.savedJobs.length / 10);
-    }
-  }, [savedJobsData, isSavedJobsDataSuccess, tab]);
-
-  const jobsToDisplay =
-    tab == "feed"
-      ? jobsData?.jobs
-      : tab == "saved"
-      ? savedJobsData?.savedJobs.map((job) => job.job)
-      : recommendedJobsData?.recommendedJobs.map((job) => job.job);
+    // when tab is changed close job detail and set pageNumber to 1
+    setSelected(null), setPageNumber(1);
+  }, [tab]);
 
   return (
     <div className="space-y-5 px-5 md:px-10">
       <div className="text-2xl font-semibold">Jobs</div>
       <Search />
-
       <div className="flex gap-4 border-b-2 border-grap-500 text-nowrap overflow-x-auto hideScrollbar">
-        <NavPage text="Feed" url="?tab=feed" active={!tab || tab == "feed"} />
+        <NavPage text="Feed" url="?tab=feed" active={tab == "feed"} />
         <NavPage
           text="Recommended vacancies"
           url="?tab=recommended"
@@ -138,7 +154,7 @@ function JobsSuspended() {
             ))
           ) : (
             <>
-              {tab == "feed" ||
+              {isJobsDataLoading ||
               isSavedJobsDataLoading ||
               isRecommendedJobsDataLoading ? (
                 <div className="min-h-[500px] min-w-full flex items-center justify-center">
@@ -147,7 +163,13 @@ function JobsSuspended() {
               ) : (
                 <div className="text-gray-500 space-y-10 flex flex-col items-center justify-center min-h-[500px]">
                   <NoSavedJobsSvgIcon />
-                  No {tab == "saved" ? "saved" : "recommeded"} vacancies
+                  No{" "}
+                  {tab == "feed"
+                    ? ""
+                    : tab == "saved"
+                    ? "saved"
+                    : "recommeded"}{" "}
+                  vacancies
                 </div>
               )}
             </>

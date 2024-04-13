@@ -16,21 +16,21 @@ export const jobsApiSlice = createApi({
     return {
       getJobs: builder.query<IGetJobsResponse, number>({
         query: (page) => ({
-          url: `${baseUrl}?page=${page}`,
+          url: `${baseUrl}?page=${page}&pageSize=10`,
           method: "GET",
         }),
         providesTags: ["jobs"],
       }),
-      getRecommendedJobs: builder.query<IGetRecommededJobsResponse, void>({
+      getRecommendedJobs: builder.query<IGetRecommededJobsResponse, number>({
         query: (page) => ({
-          url: `${baseUrl}/recommended`,
+          url: `${baseUrl}/recommended?page=${page}&pageSize=10`,
           method: "GET",
         }),
         providesTags: ["jobs"],
       }),
-      getSavedJobs: builder.query<IGetSavedJobsResponse, void>({
-        query: () => ({
-          url: `${baseUrl}/saved`,
+      getSavedJobs: builder.query<IGetSavedJobsResponse, number>({
+        query: (page) => ({
+          url: `${baseUrl}/saved?page=${page}&pageSize=10`,
           method: "GET",
         }),
         providesTags: ["saved-jobs"],

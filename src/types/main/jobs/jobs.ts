@@ -21,11 +21,17 @@ export interface ISavedJobResponse {
 }
 
 export interface IGetSavedJobsResponse {
+  totalCount: number;
   savedJobs: ISavedJobResponse[];
 }
 
+export interface IRecommendedJobResponse {
+  job: IJobResponse;
+}
+
 export interface IGetRecommededJobsResponse {
-  recommendedJobs: ISavedJobResponse[];
+  totalCount: number;
+  recommendedJobs: IRecommendedJobResponse[];
 }
 
 export interface IJobsState {
