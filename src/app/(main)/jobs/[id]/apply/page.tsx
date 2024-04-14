@@ -9,21 +9,23 @@ import CoverLetter from "@/components/main/jobs/apply/CoverLetter";
 import JobDetail from "@/components/main/jobs/apply/JobDetail";
 import ProgressIndicator from "@/components/main/jobs/apply/ProgressIndicator";
 import Tags from "@/components/main/jobs/Tags";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppSelector } from "@/store/hooks";
 import { cn } from "@/utils/cn";
-import GoBackSvgIcon from "@public/images/main/jobs/apply/go-back.svg";
+import GoBackSvgIcon from "@public/images/main/cv-creator/next-button.svg";
 
 export default function ApplyJob() {
   const router = useRouter();
   const currentStep = useAppSelector((state) => state.applyjob.currentStep);
 
   return (
-    <div className="space-y-8 mt-6">
-      <div
-        className="font-semibold text-2xl flex gap-3 cursor-pointer"
-        onClick={() => router.push("/jobs")}
-      >
-        <GoBackSvgIcon />
+    <div className="space-y-8 mt-3 px-5 md:px-10">
+      <div className="font-semibold text-2xl flex gap-3">
+        <div
+          className="-ml-3 cursor-pointer text-gray-600 hover:text-primary-500 hover:bg-gray-100"
+          onClick={() => router.push("/jobs")}
+        >
+          <GoBackSvgIcon />
+        </div>
         <div>Apply</div>
       </div>
       <div className="flex gap-8">

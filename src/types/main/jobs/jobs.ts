@@ -33,7 +33,3 @@ export interface IGetRecommededJobsResponse {
   totalCount: number;
   recommendedJobs: IRecommendedJobResponse[];
 }
-
-export interface IJobsState {
-  detailJob: IJobResponse | null;
-}
