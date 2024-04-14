@@ -1,24 +1,15 @@
 "use client";
 
-import ICertification from "@/types/onboarding/certification";
 import EditItemIcon from "@/components/onboarding/EditItemIcon";
-
-interface CertificationCardProps extends React.ComponentProps<"div"> {
-  /**
-   * Certification
-   */
-  certification: ICertification;
-
-  /**
-   * On Edit
-   */
-  onEdit: () => void;
-}
+import ICertification from "@/types/onboarding/certification";
 
 export default function CertificationCard({
   certification,
   onEdit,
-}: CertificationCardProps) {
+}: {
+  certification: ICertification;
+  onEdit: () => void;
+}) {
   return (
     <div className="w-full p-6 my-6 border-2 rounded-md bg-[#FAFAFA]">
       <div className="w-full flex justify-between mb-4">

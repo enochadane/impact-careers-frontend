@@ -9,21 +9,12 @@ import CertificationCard from "@/components/onboarding/certifications/Certificat
 import CertificationModal from "@/components/onboarding/certifications/CertificationModal";
 import DeleteCertificationModal from "@/components/onboarding/certifications/DeleteCertificationModal";
 import COLORS from "@/constants/colors";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppDispatch } from "@/store/hooks";
 import { useGetAllCertificationsQuery } from "@/store/onboarding/certifications/certifications-api";
-import {
-  setCertifications,
-  setEditingCertificationIndex,
-  setIsCertificationModalEditing,
-  setModalCertification,
-  setShowCertificationModal,
-  setShowDeleteCertificationModal,
-} from "@/store/onboarding/certifications/certifications-slice";
 import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
 import ICertification, {
   emptyCertification,
 } from "@/types/onboarding/certification";
-import { dateToMonthYearFormat } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
 import Background from "@public/images/onboarding/certifications-background.svg";
 
@@ -32,15 +23,13 @@ import NavigationButtons from "../NavigationButtons";
 export default function Certifications() {
   const dispatch = useAppDispatch();
 
-  const certifications = useAppSelector(
-    (state) => state.certifications.certifications
-  );
-  const showCertificationModal = useAppSelector(
-    (state) => state.certifications.showCertificationModal
-  );
-  const showDeleteModal = useAppSelector(
-    (state) => state.certifications.showDeleteModal
-  );
+  const [certifications, setCertifications] = useState([] as ICertification[]);
+  const [showCertificationModal, setShowCertificationModal] = useState(false);
+  const [isCertificationModalEditing, setIsCertificationModalEditing] =
+    useState(false);
+  const [modalCertification, setModalCertification] =
+    useState<ICertification>(emptyCertification);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [disableNextButton, setDisableNextButton] = useState<boolean>(true);
 
   const {
@@ -50,17 +39,8 @@ export default function Certifications() {
   } = useGetAllCertificationsQuery();
 
   useEffect(() => {
-    if (isCertificationsDataSuccess) {
-      const certifications = certificationsData.certifications.map(
-        (certification) => {
-          return {
-            ...certification,
-            issueDate: dateToMonthYearFormat(certification.issueDate),
-            expirationDate: dateToMonthYearFormat(certification.expirationDate),
-          };
-        }
-      );
-      dispatch(setCertifications(certifications));
+    if (isCertificationsDataSuccess && certificationsData) {
+      setCertifications(certificationsData);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [certificationsData, isCertificationsDataSuccess]);
@@ -71,33 +51,34 @@ export default function Certifications() {
   }, [certifications]);
 
   const handleAddCertification = () => {
-    dispatch(setShowCertificationModal(true));
-    dispatch(setModalCertification({ ...emptyCertification }));
-    dispatch(setIsCertificationModalEditing(false));
+    setShowCertificationModal(true);
+    setModalCertification({ ...emptyCertification });
+    setIsCertificationModalEditing(false);
   };
 
-  const handleEditCertification =
-    (certification: ICertification, index: number) => () => {
-      dispatch(setEditingCertificationIndex(index));
-      dispatch(setModalCertification({ ...certification }));
-      dispatch(setIsCertificationModalEditing(true));
-      dispatch(setShowCertificationModal(true));
-    };
+  const handleEditCertification = (certification: ICertification) => () => {
+    setModalCertification({ ...certification });
+    setIsCertificationModalEditing(true);
+    setShowCertificationModal(true);
+  };
 
   return (
     <div className="h-full overflow-hidden flex flex-col">
       <div className="flex-1 flex flex-col overflow-hidden">
         <DeleteCertificationModal
           open={showDeleteModal}
-          setOpen={(value: boolean) =>
-            dispatch(setShowDeleteCertificationModal(value))
-          }
+          setOpen={setShowDeleteModal}
+          certification={modalCertification}
         />
         <CertificationModal
           open={showCertificationModal}
-          setOpen={(value: boolean) =>
-            dispatch(setShowCertificationModal(value))
-          }
+          setOpen={setShowCertificationModal}
+          certification={modalCertification}
+          isEditing={isCertificationModalEditing}
+          onDelete={() => {
+            setShowCertificationModal(false);
+            setShowDeleteModal(true);
+          }}
         />
         <div className="w-full flex justify-between">
           <div className="text-xl font-medium">
@@ -122,7 +103,7 @@ export default function Certifications() {
                     <CertificationCard
                       certification={certification}
                       key={index}
-                      onEdit={handleEditCertification(certification, index)}
+                      onEdit={handleEditCertification(certification)}
                     />
                   )
                 )}

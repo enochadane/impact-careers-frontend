@@ -7,7 +7,7 @@ import COLORS from "@/constants/colors";
 import { useAppSelector } from "@/store/hooks";
 import NextButtonSvgIcon from "@public/images/main/cv-creator/next-button.svg";
 
-import Certifications from "./certifications/Certifications";
+// import Certifications from "./certifications/Certifications";
 import CheckCV from "./check-cv/CheckCV";
 import Education from "./education/Education";
 import GeneralInfo from "./general-info/GeneralInfo";
@@ -19,7 +19,8 @@ const Steps = [
   WorkHistory,
   Education,
   Skills,
-  Certifications,
+  // Certifications,
+  () => <></>,
   CheckCV,
 ];
 

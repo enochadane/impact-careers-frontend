@@ -3,7 +3,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { authApiSlice } from "./auth/auth-api";
 import authSlice from "./auth/auth-slice";
 import { userApiSlice } from "./auth/user-api";
-import cvCertificationsSlice from "./main/cv-creator/certifications/certifications-slice";
+// import cvCertificationsSlice from "./main/cv-creator/certifications/certifications-slice";
 import { cvCreatorApiSlice } from "./main/cv-creator/cv-creator-api";
 import cvCreatorSlice from "./main/cv-creator/cv-creator-slice";
 import cvEducationSlice from "./main/cv-creator/education/education-slice";
@@ -14,7 +14,6 @@ import filtersSlice from "./main/jobs/filters/filters-slice";
 import { jobsApiSlice } from "./main/jobs/jobs-api";
 import mainSlice from "./main/main-slice";
 import { certificationsApiSlice } from "./onboarding/certifications/certifications-api";
-import certificationsSlice from "./onboarding/certifications/certifications-slice";
 import { educationApiSlice } from "./onboarding/education/education-api";
 import educationSlice from "./onboarding/education/education-slice";
 import { generalInfoApiSlice } from "./onboarding/general-info/general-info-api";
@@ -35,7 +34,6 @@ export const store = configureStore({
     generalInfo: generalInfoSlice.reducer,
     workHistory: workHistorySlice.reducer,
     skills: skillsSlice.reducer,
-    certifications: certificationsSlice.reducer,
     education: educationSlice.reducer,
     idealJob: idealJobSlice.reducer,
     jobsfilters: filtersSlice.reducer,
@@ -43,7 +41,7 @@ export const store = configureStore({
     cvCreator: cvCreatorSlice.reducer,
     cvWorkHistory: cvWorkHistorySlice.reducer,
     cvEducation: cvEducationSlice.reducer,
-    cvCertifications: cvCertificationsSlice.reducer,
+    // cvCertifications: cvCertificationsSlice.reducer,
     cvSkills: cvSkillsSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,
     [userApiSlice.reducerPath]: userApiSlice.reducer,

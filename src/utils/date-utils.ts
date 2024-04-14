@@ -1,6 +1,7 @@
 import { formatDistanceToNow } from "date-fns";
 
 import monthsOfYear from "@/constants/months-of-year";
+import { IMonthYear } from "@/types/onboarding";
 
 /**
  * Converts a given date to a month-year format.
@@ -13,6 +14,46 @@ export const dateToMonthYearFormat = (date: Date) => {
     month: monthsOfYear[date.getMonth()],
     year: date.getFullYear().toString(),
   };
+};
+
+/**
+ * Checks if the first MonthYear is less than or equal to the second MonthYear.
+ * @param first The first MonthYear object to compare.
+ * @param second The second MonthYear object to compare.
+ * @returns True if the first MonthYear is less than or equal to the second, otherwise false.
+ */
+export const isMonthYearLessThanOrEqualTo = (
+  first: IMonthYear,
+  second: IMonthYear
+): boolean => {
+  if (
+    first.year < second.year ||
+    (first.year === second.year &&
+      convertMonthNameToNumber(first.month) <=
+        convertMonthNameToNumber(second.month))
+  ) {
+    return true;
+  } else {
+    return false;
+  }
+};
+
+/**
+ * Converts a month name to its corresponding numeric representation.
+ * @param {string} monthName - The name of the month to convert.
+ * @returns {number} The numeric representation of the month (0-indexed).
+ */
+export const convertMonthNameToNumber = (monthName: string): number => {
+  return monthsOfYear.indexOf(monthName);
+};
+
+/**
+ * Converts a numeric representation of a month to its corresponding name.
+ * @param {number} monthNumber - The numeric representation of the month (0-indexed).
+ * @returns {string} The name of the month.
+ */
+export const convertMonthNumberToName = (monthNumber: number): string => {
+  return monthsOfYear[monthNumber];
 };
 
 /**

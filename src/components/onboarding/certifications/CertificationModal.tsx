@@ -1,42 +1,52 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { PulseLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
 import Input from "@/components/common/Input";
 import Modal, { ModalProps } from "@/components/common/Modal";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
-  usePostCertificationMutation,
-  useUpdateCertificationMutation,
+  useAddCertificationMutation,
+  useEditCertificationMutation,
 } from "@/store/onboarding/certifications/certifications-api";
-import {
-  addCertification,
-  editCertification,
-  setModalCertification,
-  setShowCertificationModal,
-  setShowDeleteCertificationModal,
-} from "@/store/onboarding/certifications/certifications-slice";
-import ICertification, {
-  ICertificationDateFormatted,
-  IPostCertificationResponse,
-} from "@/types/onboarding/certification";
-import { stringToDate } from "@/utils/date-utils";
+import { IMonthYear } from "@/types/onboarding";
+import ICertification from "@/types/onboarding/certification";
+import { isMonthYearLessThanOrEqualTo } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
+import { isValidUrl } from "@/utils/url-validator";
 
-import { PulseLoader } from "react-spinners";
-export default function CertificationModal({ open, setOpen }: ModalProps) {
-  const dispatch = useAppDispatch();
+interface ICertificationModalProps extends ModalProps {
+  certification: ICertification;
+  isEditing: boolean;
+  onDelete: () => void;
+}
 
-  const currentCertification = useAppSelector(
-    (state) => state.certifications.modalCertification
-  );
-  const isEditing = useAppSelector(
-    (state) => state.certifications.isModalEditing
-  );
+export default function CertificationModal({
+  open,
+  setOpen,
+  certification,
+  isEditing,
+  onDelete,
+}: ICertificationModalProps) {
+  const [currentCertification, setCurrentCertification] =
+    useState(certification);
+
+  const issueDatePassingExpirationDate = () => {
+    return (
+      currentCertification.issueDate.month.length > 0 &&
+      currentCertification.issueDate.year.length > 0 &&
+      currentCertification.expirationDate.month.length > 0 &&
+      currentCertification.expirationDate.year.length > 0 &&
+      !isMonthYearLessThanOrEqualTo(
+        currentCertification.issueDate,
+        currentCertification.expirationDate
+      )
+    );
+  };
 
   const isCertificationCompleted = () => {
     return (
@@ -47,253 +57,157 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
       currentCertification.expirationDate.month &&
       currentCertification.expirationDate.year &&
       currentCertification.credentialId &&
-      currentCertification.credentialUrl
+      currentCertification.credentialUrl &&
+      isValidUrl(currentCertification.credentialUrl) &&
+      !issueDatePassingExpirationDate()
     );
   };
 
-  const certificationDateFormatter = (
-    certification: ICertification
-  ): ICertificationDateFormatted => {
-    return {
-      ...certification,
-      issueDate: stringToDate(
-        certification.issueDate.month,
-        certification.issueDate.year
-      ),
-      expirationDate: stringToDate(
-        certification.expirationDate.month,
-        certification.expirationDate.year
-      ),
-    };
-  };
+  const [
+    addCertification,
+    {
+      data: addCertificationData,
+      isSuccess: isAddCertificationSuccess,
+      isError: isAddCertificationError,
+      isLoading: isAddCertificationLoading,
+    },
+  ] = useAddCertificationMutation();
 
   const [
-    postCertification,
+    editCertification,
     {
-      data: postCertificationData,
-      isSuccess: isPostCertificationSuccess,
-      isError: isPostCertificationError,
-      isLoading: isPostCertificationLoading,
+      isSuccess: isEditCertificationSuccess,
+      isError: isEditCertificationError,
+      isLoading: isEditCertificationLoading,
     },
-  ] = usePostCertificationMutation();
-
-  const [
-    updateCertification,
-    {
-      isSuccess: isUpdateCertificationSuccess,
-      isError: isUpdateCertificationError,
-      isLoading: isUpdateCertificationLoading,
-    },
-  ] = useUpdateCertificationMutation();
+  ] = useEditCertificationMutation();
 
   useEffect(() => {
-    if (isPostCertificationSuccess) {
-      if (postCertificationData) {
-        const data = (postCertificationData as IPostCertificationResponse)
-          .certification;
-        dispatch(addCertification({ ...currentCertification, id: data.id }));
-      }
+    if (isAddCertificationSuccess && addCertificationData) {
       toast.success("Added successfully!");
-      dispatch(setShowCertificationModal(false));
-    }
-    if (isPostCertificationError) {
+      setOpen(false);
+    } else if (isAddCertificationError) {
       toast.error("Error adding certification");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    isPostCertificationError,
-    isPostCertificationSuccess,
-    postCertificationData,
+    isAddCertificationSuccess,
+    isAddCertificationLoading,
+    addCertificationData,
   ]);
 
   useEffect(() => {
-    if (isUpdateCertificationSuccess) {
-      dispatch(editCertification({ ...currentCertification }));
+    if (isEditCertificationSuccess) {
       toast.success("Edited successfully!");
-      dispatch(setShowCertificationModal(false));
-    }
-    if (isUpdateCertificationError) {
+      setOpen(false);
+    } else if (isEditCertificationError) {
       toast.error("Error editing certification");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isUpdateCertificationSuccess, isUpdateCertificationError]);
+  }, [isEditCertificationSuccess, isEditCertificationError]);
+
+  useEffect(() => {
+    setCurrentCertification(certification);
+  }, [certification]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
-      <div className="pt-2 overflow-hidden flex flex-col h-[550px] md:h-[630px] lg:h-[700px]">
-        {/* Header */}
+      <div className="py-2 overflow-hidden flex flex-col h-[550px] md:h-[630px] lg:h-[680px]">
         <div className="px-8 py-4 font-medium text-2xl mb-4 border-b-[1px] border-gray-200 flex items-center">
           {isEditing ? "Edit" : "Add"} Certificate or Award
         </div>
 
-        {/* Main Content */}
-        <div className="px-8 max-h-[550px] overflow-y-auto font-normal">
-          {/* Title */}
-          <div className="my-4">
-            <div className="mb-2">Title</div>
-            <div>
-              <Input
-                placeholder="Enter certificate/award title"
-                value={currentCertification.title}
-                onChange={(event) =>
-                  dispatch(
-                    setModalCertification({
-                      ...currentCertification,
-                      title: event.target.value,
-                    })
-                  )
+        <div className="px-8 max-h-[550px] overflow-y-auto font-normal space-y-4">
+          <TextField
+            title="Title"
+            placeholder="Enter certificate/award title"
+            inputValue={currentCertification.title}
+            onChange={(newTitle) =>
+              setCurrentCertification((prevState) => ({
+                ...prevState,
+                title: newTitle,
+              }))
+            }
+          />
+
+          <TextField
+            title="Issuing organization"
+            placeholder="Enter organization name"
+            inputValue={currentCertification.issuingOrganization}
+            onChange={(newIssuingOrganization) =>
+              setCurrentCertification((prevState) => ({
+                ...prevState,
+                issuingOrganization: newIssuingOrganization,
+              }))
+            }
+          />
+
+          <div className="space-y-1">
+            <div className="flex flex-col md:flex-row justify-between gap-6">
+              <ChooseDate
+                title={"Issue date"}
+                date={currentCertification.issueDate}
+                onChange={(newIssueDate) =>
+                  setCurrentCertification((prevState) => ({
+                    ...prevState,
+                    issueDate: newIssueDate,
+                  }))
                 }
               />
-            </div>
-          </div>
-
-          {/* Issuing organization */}
-          <div className="my-4">
-            <div className="mb-2">Issuing organization</div>
-            <div>
-              <Input
-                placeholder="Enter organization name"
-                value={currentCertification.issuingOrganization}
-                onChange={(event) =>
-                  dispatch(
-                    setModalCertification({
-                      ...currentCertification,
-                      issuingOrganization: event.target.value,
-                    })
-                  )
+              <ChooseDate
+                title={"Expiration date"}
+                date={currentCertification.expirationDate}
+                onChange={(newExpirationDate) =>
+                  setCurrentCertification((prevState) => ({
+                    ...prevState,
+                    expirationDate: newExpirationDate,
+                  }))
                 }
+                yearOptions={generateYearList(
+                  parseInt(currentCertification.issueDate.year),
+                  2035
+                )
+                  .reverse()
+                  .map((year) => year.toString())}
               />
             </div>
-          </div>
-
-          {/* Issue and Expiration Date */}
-          <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
-            <div className="flex-1">
-              <div className="mb-2">Issue date</div>
-              <div className="flex gap-2">
-                <SearchWithDropdown
-                  options={monthsOfYear}
-                  selectedValue={currentCertification.issueDate.month}
-                  placeholder="Select month"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalCertification({
-                        ...currentCertification,
-                        issueDate: {
-                          ...currentCertification.issueDate,
-                          month: value,
-                        },
-                      })
-                    )
-                  }
-                />
-                <SearchWithDropdown
-                  options={generateYearList(1995).map((year) =>
-                    year.toString()
-                  )}
-                  selectedValue={currentCertification.issueDate.year}
-                  placeholder="Select year"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalCertification({
-                        ...currentCertification,
-                        issueDate: {
-                          ...currentCertification.issueDate,
-                          year: value,
-                        },
-                      })
-                    )
-                  }
-                />
+            {issueDatePassingExpirationDate() && (
+              <div className="text-red-500 text-sm italic">
+                Issue date must be before the Expiration Date
               </div>
-            </div>
-            <div className="flex-1">
-              <div className="mb-2">Expiration date</div>
-              <div className="flex gap-2">
-                <SearchWithDropdown
-                  options={
-                    currentCertification.issueDate.year &&
-                    currentCertification.issueDate.month
-                      ? monthsOfYear
-                      : []
-                  }
-                  selectedValue={currentCertification.expirationDate.month}
-                  placeholder="Select month"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalCertification({
-                        ...currentCertification,
-                        expirationDate: {
-                          ...currentCertification.expirationDate,
-                          month: value,
-                        },
-                      })
-                    )
-                  }
-                />
-                <SearchWithDropdown
-                  options={
-                    currentCertification.issueDate.year &&
-                    currentCertification.issueDate.month
-                      ? generateYearList(
-                          parseInt(currentCertification.issueDate.year)
-                        ).map((year) => year.toString())
-                      : []
-                  }
-                  selectedValue={currentCertification.expirationDate.year}
-                  placeholder="Select year"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalCertification({
-                        ...currentCertification,
-                        expirationDate: {
-                          ...currentCertification.expirationDate,
-                          year: value,
-                        },
-                      })
-                    )
-                  }
-                />
-              </div>
-            </div>
+            )}
           </div>
 
-          {/* Credential ID */}
-          <div className="my-4">
-            <div className="mb-2">Credential ID</div>
-            <div>
-              <Input
-                placeholder="Enter credential ID"
-                value={currentCertification.credentialId}
-                onChange={(event) =>
-                  dispatch(
-                    setModalCertification({
-                      ...currentCertification,
-                      credentialId: event.target.value,
-                    })
-                  )
-                }
-              />
-            </div>
-          </div>
+          <TextField
+            title="Credential ID"
+            placeholder="Enter credential ID"
+            inputValue={currentCertification.credentialId}
+            onChange={(newCredentialId) =>
+              setCurrentCertification((prevState) => ({
+                ...prevState,
+                credentialId: newCredentialId,
+              }))
+            }
+          />
 
-          {/* Credential URL */}
-          <div className="my-4">
-            <div className="mb-2">Credential URL</div>
-            <div>
-              <Input
-                placeholder="Enter credential URL"
-                value={currentCertification.credentialUrl}
-                onChange={(event) =>
-                  dispatch(
-                    setModalCertification({
-                      ...currentCertification,
-                      credentialUrl: event.target.value,
-                    })
-                  )
-                }
-              />
-            </div>
+          <div className="space-y-1">
+            <TextField
+              title="Credential URL"
+              placeholder="Enter credential URL"
+              inputValue={currentCertification.credentialUrl}
+              onChange={(newCredentialUrl) =>
+                setCurrentCertification((prevState) => ({
+                  ...prevState,
+                  credentialUrl: newCredentialUrl,
+                }))
+              }
+            />
+            {currentCertification.credentialUrl.length > 0 &&
+              !isValidUrl(currentCertification.credentialUrl) && (
+                <div className="text-red-500 text-sm italic">
+                  Invalid url format
+                </div>
+              )}
           </div>
         </div>
 
@@ -303,10 +217,7 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
             {isEditing && (
               <Button
                 className={`mt-3 ml-4 font-semibold text-md hidden md:block outline-none ${" text-primary-900 "}`}
-                onClick={() => {
-                  dispatch(setShowDeleteCertificationModal(true));
-                  dispatch(setShowCertificationModal(false));
-                }}
+                onClick={onDelete}
               >
                 Delete Certificate
               </Button>
@@ -333,17 +244,13 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
               disabled={!isCertificationCompleted()}
               onClick={(event) => {
                 if (isEditing) {
-                  updateCertification(
-                    certificationDateFormatter(currentCertification)
-                  );
+                  editCertification(currentCertification);
                 } else {
-                  postCertification(
-                    certificationDateFormatter(currentCertification)
-                  );
+                  addCertification(currentCertification);
                 }
               }}
             >
-              {isPostCertificationLoading || isUpdateCertificationLoading ? (
+              {isAddCertificationLoading || isEditCertificationLoading ? (
                 <PulseLoader color="white" size={13} />
               ) : (
                 <>Save {isEditing && "Edits"}</>
@@ -353,5 +260,64 @@ export default function CertificationModal({ open, setOpen }: ModalProps) {
         </div>
       </div>
     </Modal>
+  );
+}
+
+function ChooseDate({
+  title,
+  date,
+  onChange,
+  monthOptions = monthsOfYear,
+  yearOptions = generateYearList(1995).map((year) => year.toString()),
+}: {
+  title: string;
+  date: IMonthYear;
+  onChange: (newDate: IMonthYear) => void;
+  monthOptions?: string[];
+  yearOptions?: string[];
+}) {
+  return (
+    <div className="flex-1">
+      <div className="mb-2">{title}</div>
+      <div className="flex gap-2">
+        <SearchWithDropdown
+          options={monthOptions}
+          selectedValue={date.month}
+          placeholder="Select month"
+          onChoose={(month) => onChange({ ...date, month })}
+        />
+        <SearchWithDropdown
+          options={yearOptions}
+          selectedValue={date.year}
+          placeholder="Select year"
+          onChoose={(year) => onChange({ ...date, year })}
+        />
+      </div>
+    </div>
+  );
+}
+
+function TextField({
+  title,
+  placeholder,
+  inputValue,
+  onChange,
+}: {
+  title: string;
+  placeholder: string;
+  inputValue: string;
+  onChange: (newText: string) => void;
+}) {
+  return (
+    <div className="space-y-2">
+      <div>{title}</div>
+      <div>
+        <Input
+          placeholder={placeholder}
+          value={inputValue}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      </div>
+    </div>
   );
 }

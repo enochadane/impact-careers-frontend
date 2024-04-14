@@ -13,3 +13,8 @@ export interface IGetAllOnboardingResponse {
     completionStatus: CompletionStatus;
   };
 }
+
+export interface IMonthYear {
+  month: string;
+  year: string;
+}
