@@ -12,7 +12,7 @@ export default interface IIdealJob {
   additionalComments: string;
 }
 
-export const emptyIdealJob = {
+export const emptyIdealJob: IIdealJob = {
   jobTitle: "",
   preferredIndustry: "",
   employmentType: "",

@@ -9,8 +9,7 @@ import {
   useGetIdealJobQuery,
   usePostIdealJobMutation,
   useUpdateIdealJobMutation,
-} from "@/store/onboarding/ideal-job/ideal-job-api";
-import { setIdealJob } from "@/store/onboarding/ideal-job/ideal-job-slice";
+} from "@/store/onboarding/ideal-job-api";
 import { stepBack } from "@/store/onboarding/onboarding-slice";
 import { useGetSkillsOptionsQuery } from "@/store/onboarding/skills-api";
 import { ISkillsOption } from "@/types/onboarding/skills";
@@ -25,12 +24,13 @@ import LocationType from "./LocationType";
 import PreferredLocation from "./PreferredLocation";
 import Responsibility from "./Responsibility";
 import Skills from "./Skills";
+import { emptyIdealJob } from "@/types/onboarding/ideal-job";
 
 export default function IdealJob() {
   const router = useRouter();
   const dispatch = useAppDispatch();
 
-  const idealJob = useAppSelector((state) => state.idealJob);
+  const [idealJob, setIdealJob] = useState(emptyIdealJob);
   const [isFirstTime, setIsFirstTime] = useState<boolean>(false);
   const [disableNextButton, setDisableNextButton] = useState(false);
 
@@ -79,11 +79,8 @@ export default function IdealJob() {
   useEffect(() => {
     if (isIdealJobSuccess && idealJobData) {
       let data = idealJobData.idealJob;
-
       data = { ...data, skills: data.skills.map((skill) => skill.name) };
-
-      console.log("data is", data);
-      dispatch(setIdealJob(data));
+      setIdealJob(data);
     }
     if (isIdealJobError && "status" in idealJobError) {
       if (idealJobError.status == 404) {
@@ -138,48 +135,46 @@ export default function IdealJob() {
             <JobTitle
               idealJob={idealJob}
               onChange={(value) =>
-                dispatch(setIdealJob({ ...idealJob, jobTitle: value }))
+                setIdealJob({ ...idealJob, jobTitle: value })
               }
             />
             <Industry
               idealJob={idealJob}
               onChange={(value) =>
-                dispatch(setIdealJob({ ...idealJob, preferredIndustry: value }))
+                setIdealJob({ ...idealJob, preferredIndustry: value })
               }
             />
             <EmploymentType
               idealJob={idealJob}
               onChange={(value) =>
-                dispatch(setIdealJob({ ...idealJob, employmentType: value }))
+                setIdealJob({ ...idealJob, employmentType: value })
               }
             />
             <LocationType
               idealJob={idealJob}
               onChange={(value) =>
-                dispatch(setIdealJob({ ...idealJob, locationType: value }))
+                setIdealJob({ ...idealJob, locationType: value })
               }
             />
             <Compensation
               idealJob={idealJob}
               onChange={(value) =>
-                dispatch(
-                  setIdealJob({
-                    ...idealJob,
-                    preferredCompensation: value,
-                  })
-                )
+                setIdealJob({
+                  ...idealJob,
+                  preferredCompensation: value,
+                })
               }
             />
             <PreferredLocation
               idealJob={idealJob}
               onCountryChange={(value) =>
-                dispatch(setIdealJob({ ...idealJob, preferredCountry: value }))
+                setIdealJob({ ...idealJob, preferredCountry: value })
               }
               onRegionChange={(value) =>
-                dispatch(setIdealJob({ ...idealJob, preferredRegion: value }))
+                setIdealJob({ ...idealJob, preferredRegion: value })
               }
               onCityChange={(value) =>
-                dispatch(setIdealJob({ ...idealJob, preferredCity: value }))
+                setIdealJob({ ...idealJob, preferredCity: value })
               }
             />
             <Skills
@@ -189,32 +184,26 @@ export default function IdealJob() {
                 if (!idealJob.skills.includes(value)) {
                   const newSkills = [...idealJob.skills];
                   newSkills.push(value);
-                  dispatch(setIdealJob({ ...idealJob, skills: newSkills }));
+                  setIdealJob({ ...idealJob, skills: newSkills });
                 }
               }}
-              onRemove={(value) => {
-                dispatch(
-                  setIdealJob({
-                    ...idealJob,
-                    skills: idealJob.skills.filter((skill) => skill != value),
-                  })
-                );
-              }}
+              onRemove={(value) =>
+                setIdealJob({
+                  ...idealJob,
+                  skills: idealJob.skills.filter((skill) => skill != value),
+                })
+              }
             />
             <Responsibility
               responsibilities={idealJob.desiredResponsibilities}
-              onChange={(value: string[]) => {
-                dispatch(
-                  setIdealJob({ ...idealJob, desiredResponsibilities: value })
-                );
-              }}
+              onChange={(value: string[]) =>
+                setIdealJob({ ...idealJob, desiredResponsibilities: value })
+              }
             />
             <Comment
               idealJob={idealJob}
               onChange={(value) =>
-                dispatch(
-                  setIdealJob({ ...idealJob, additionalComments: value })
-                )
+                setIdealJob({ ...idealJob, additionalComments: value })
               }
             />
           </div>

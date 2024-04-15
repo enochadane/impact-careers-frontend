@@ -16,8 +16,7 @@ import mainSlice from "./main/main-slice";
 import { certificationsApiSlice } from "./onboarding/certifications-api";
 import { educationApiSlice } from "./onboarding/education-api";
 import { generalInfoApiSlice } from "./onboarding/general-info-api";
-import { idealJobApiSlice } from "./onboarding/ideal-job/ideal-job-api";
-import idealJobSlice from "./onboarding/ideal-job/ideal-job-slice";
+import { idealJobApiSlice } from "./onboarding/ideal-job-api";
 import onboardingApiSlice from "./onboarding/onboarding-api";
 import onboardingSlice from "./onboarding/onboarding-slice";
 import { skillsApiSlice } from "./onboarding/skills-api";
@@ -27,7 +26,6 @@ export const store = configureStore({
   reducer: {
     auth: authSlice.reducer,
     onboarding: onboardingSlice.reducer,
-    idealJob: idealJobSlice.reducer,
     jobsfilters: filtersSlice.reducer,
     applyjob: applyJobSlice.reducer,
     cvCreator: cvCreatorSlice.reducer,
