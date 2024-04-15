@@ -3,20 +3,14 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import { PropagateLoader } from "react-spinners";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppDispatch } from "@/store/hooks";
 import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
 import {
   useGetSkillsOptionsQuery,
   useGetSkillsQuery,
   useUpdateSkillsMutation,
-} from "@/store/onboarding/skills/skills-api";
-import {
-  addSkill,
-  removeSkill,
-  setSkills,
-} from "@/store/onboarding/skills/skills-slice";
+} from "@/store/onboarding/skills-api";
 import { ISkillsOption } from "@/types/onboarding/skills";
 
 import Chips from "../Chips";
@@ -35,54 +29,50 @@ const suggestedSkills = [
 export default function Skills() {
   const dispatch = useAppDispatch();
 
-  const skills = useAppSelector((state) => state.skills.skills);
+  const [skills, setSkills] = useState([] as string[]);
   const [disableNextButton, setDisableNextButton] = useState<boolean>(true);
   const [skillsOptions, setSkillsOptions] = useState<ISkillsOption[]>([]);
 
-  const {
-    data: skillsOptionsData,
-    isSuccess: skillsOptionsDataLoadedSuccessfully,
-  } = useGetSkillsOptionsQuery();
+  const { data: skillsOptionsData, isSuccess: isSkillsOptionsDataSuccess } =
+    useGetSkillsOptionsQuery();
 
   const {
     data: skillsData,
-    isSuccess: skillsDataLoadedSuccessfully,
+    isSuccess: isSkillsDataSucess,
     isLoading: isSkillsDataLoading,
   } = useGetSkillsQuery();
 
   const [
     updateSkills,
     {
-      isSuccess: isSkillsUpdateSuccess,
-      isError: isSkillsUpdateFail,
-      isLoading: isUpdating,
+      isSuccess: isUpdateSkillsSucess,
+      isError: isUpdateSkillsError,
+      isLoading: isUpdateSkillsLoading,
     },
   ] = useUpdateSkillsMutation();
 
   useEffect(() => {
-    if (isSkillsUpdateSuccess) {
+    if (isUpdateSkillsSucess) {
       toast.success("Saved successfully!");
       dispatch(stepForward());
-    }
-    if (isSkillsUpdateFail) {
+    } else if (isUpdateSkillsError) {
       toast.error("Error saving your data!");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSkillsUpdateFail, isSkillsUpdateSuccess]);
+  }, [isUpdateSkillsError, isUpdateSkillsSucess]);
 
   useEffect(() => {
-    if (skillsDataLoadedSuccessfully) {
-      const data = skillsData.skills.map((skill) => skill.name);
-      dispatch(setSkills(data));
+    if (isSkillsDataSucess && skillsData) {
+      setSkills(skillsData.skills.map((skill) => skill.name));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [skillsData, skillsDataLoadedSuccessfully]);
+  }, [skillsData, isSkillsDataSucess]);
 
   useEffect(() => {
-    if (skillsOptionsDataLoadedSuccessfully) {
+    if (isSkillsOptionsDataSuccess) {
       setSkillsOptions(skillsOptionsData.skills);
     }
-  }, [skillsOptionsData, skillsOptionsDataLoadedSuccessfully]);
+  }, [skillsOptionsData, isSkillsOptionsDataSuccess]);
 
   useEffect(() => {
     setDisableNextButton(skills.length == 0);
@@ -99,7 +89,8 @@ export default function Skills() {
               placeholder="Enter Skill"
               selectedValue=""
               onChoose={(newSkill) => {
-                if (!skills.includes(newSkill)) dispatch(addSkill(newSkill));
+                if (!skills.includes(newSkill))
+                  setSkills([...skills, newSkill]);
               }}
               options={skillsOptions.map((skill) => skill.name)}
               showIcon={false}
@@ -130,7 +121,11 @@ export default function Skills() {
                     <Chips
                       key={index}
                       showDeleteIcon={skills.length > 0}
-                      deleteChip={() => dispatch(removeSkill(skill))}
+                      deleteChip={() =>
+                        setSkills((skills) =>
+                          skills.filter((el) => el != skill)
+                        )
+                      }
                     >
                       {skill}
                     </Chips>
@@ -143,7 +138,7 @@ export default function Skills() {
       </div>
       <div className="flex-none">
         <NavigationButtons
-          isInProgress={isUpdating}
+          isInProgress={isUpdateSkillsLoading}
           hideBackButton={false}
           disableNextButton={disableNextButton}
           onBackClick={() => dispatch(stepBack())}

@@ -12,7 +12,7 @@ import {
 } from "@/store/onboarding/ideal-job/ideal-job-api";
 import { setIdealJob } from "@/store/onboarding/ideal-job/ideal-job-slice";
 import { stepBack } from "@/store/onboarding/onboarding-slice";
-import { useGetSkillsOptionsQuery } from "@/store/onboarding/skills/skills-api";
+import { useGetSkillsOptionsQuery } from "@/store/onboarding/skills-api";
 import { ISkillsOption } from "@/types/onboarding/skills";
 
 import NavigationButtons from "../NavigationButtons";
