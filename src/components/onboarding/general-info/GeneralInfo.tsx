@@ -1,21 +1,16 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import COLORS from "@/constants/colors";
 import { PropagateLoader } from "react-spinners";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+
+import COLORS from "@/constants/colors";
+import { useAppDispatch } from "@/store/hooks";
 import {
+  useCreateGeneralInfoMutation,
+  useEditGeneralInfoMutation,
   useGetGeneralInfoQuery,
-  useSetGeneralInfoMutation,
-  useUpdateGeneralInfoMutation,
-} from "@/store/onboarding/general-info/general-info-api";
-import {
-  setAbout,
-  setCity,
-  setCountry,
-  setLegallyAuthorized,
-  setRegion,
-} from "@/store/onboarding/general-info/general-info-slice";
+} from "@/store/onboarding/general-info-api";
 import { stepForward } from "@/store/onboarding/onboarding-slice";
+import { emptyGeneralInfo } from "@/types/onboarding/general-info";
 
 import NavigationButtons from "../NavigationButtons";
 import About from "./About";
@@ -25,131 +20,127 @@ import Location from "./Location";
 export default function GeneralInfo() {
   const dispatch = useAppDispatch();
 
-  const country = useAppSelector((state) => state.generalInfo.location.country);
-  const region = useAppSelector((state) => state.generalInfo.location.region);
-  const city = useAppSelector((state) => state.generalInfo.location.city);
-  const isLegallyAuthorized = useAppSelector(
-    (state) => state.generalInfo.legallyAuthorized
-  );
-  const about = useAppSelector((state) => state.generalInfo.about);
+  const [generalInfo, setGeneralInfo] = useState(emptyGeneralInfo);
   const [isFirstTime, setIsFirstTime] = useState<boolean>(false);
   const [disableNextButton, setDisableNextButton] = useState(false);
 
   const {
     data: generalInfoData,
-    isLoading: isGeneralInfoLoading,
-    isSuccess: generalInfoFetchedSuccesfully,
-    isError: generalInfoFetchedUnsuccesfully,
-    error: generalInfoLoadingError,
+    isLoading: isGeneralInfoDataLoading,
+    isSuccess: isGeneralInfoDataSuccess,
+    isError: isGeneralInfoDataError,
+    error: generalInfoDataError,
   } = useGetGeneralInfoQuery();
 
   const [
-    setGeneralInfo,
+    createGeneralInfo,
     {
-      isLoading: isSettingInProgress,
-      isSuccess: isSettingSuccess,
-      isError: isSettingError,
+      isLoading: isCreateGeneralInfoLoading,
+      isSuccess: isCreateGeneralInfoSuccess,
+      isError: isCreateGeneralInfoError,
     },
-  ] = useSetGeneralInfoMutation();
+  ] = useCreateGeneralInfoMutation();
 
   const [
-    updateGeneralInfo,
+    editGeneralInfo,
     {
-      isLoading: isUpdatingInProgress,
-      isSuccess: isUpdatingSuccess,
-      isError: isUpdatingError,
+      isLoading: isEditGeneralInfoLoading,
+      isSuccess: isEditGeneralInfoSuccess,
+      isError: isEditGeneralInfoError,
     },
-  ] = useUpdateGeneralInfoMutation();
+  ] = useEditGeneralInfoMutation();
 
   useEffect(() => {
-    if (generalInfoFetchedSuccesfully && generalInfoData) {
-      const data = generalInfoData.generalInfo;
-      dispatch(setCountry(data.currentCountry));
-      dispatch(setRegion(data.currentRegion));
-      dispatch(setCity(data.currentCity));
-      dispatch(setLegallyAuthorized(data.legallyAuthorized));
-      dispatch(setAbout(data.bio));
+    if (isGeneralInfoDataSuccess && generalInfoData) {
+      setGeneralInfo(generalInfoData);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [generalInfoData, isGeneralInfoDataSuccess]);
 
-    if (
-      generalInfoFetchedUnsuccesfully &&
-      "status" in generalInfoLoadingError
-    ) {
-      if (generalInfoLoadingError.status == 404) {
+  useEffect(() => {
+    if (isGeneralInfoDataError && "status" in generalInfoDataError) {
+      if (generalInfoDataError.status == 404) {
         setIsFirstTime(true);
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    generalInfoData,
-    generalInfoFetchedSuccesfully,
-    generalInfoFetchedUnsuccesfully,
-    generalInfoLoadingError,
-  ]);
+  }, [isGeneralInfoDataError, generalInfoDataError]);
 
   useEffect(() => {
-    if (isSettingSuccess || isUpdatingSuccess) {
+    if (isCreateGeneralInfoSuccess || isEditGeneralInfoSuccess) {
       toast.success("Saved successfully!");
       dispatch(stepForward());
-    }
-    if (isSettingError || isUpdatingError) {
+    } else if (isCreateGeneralInfoError || isEditGeneralInfoError) {
       toast.error("Error saving your data!");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSettingSuccess, isSettingError, isUpdatingSuccess, isUpdatingError]);
+  }, [
+    isCreateGeneralInfoSuccess,
+    isEditGeneralInfoSuccess,
+    isCreateGeneralInfoError,
+    isEditGeneralInfoError,
+  ]);
 
   useEffect(() => {
     setDisableNextButton(
       !(
-        country.length > 0 &&
-        region.length > 0 &&
-        city.length > 0 &&
-        typeof isLegallyAuthorized === "boolean" &&
-        about.length > 0
+        generalInfo.location.country.length > 0 &&
+        generalInfo.location.region.length > 0 &&
+        generalInfo.location.city.length > 0 &&
+        typeof generalInfo.legallyAuthorized === "boolean" &&
+        generalInfo.about.length > 0
       )
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [country, region, city, isLegallyAuthorized, about]);
+  }, [generalInfo]);
 
   return (
     <div className="w-full h-full overflow-hidden flex flex-col generalinfo">
       <div className="flex-1 flex flex-col overflow-hidden">
         <div className="flex-none text-xl font-semibold mb-6">General Info</div>
-        {isGeneralInfoLoading ? (
+        {isGeneralInfoDataLoading ? (
           <div className="h-full flex items-center justify-center text-xl">
             <PropagateLoader size={15} color={COLORS.primary[500]} />
           </div>
         ) : (
           <div className="flex-1 overflow-y-auto overflow-x-hidden">
-            <Location country={country} region={region} city={city} />
+            <Location
+              country={generalInfo.location.country}
+              region={generalInfo.location.region}
+              city={generalInfo.location.city}
+              onChange={(location) =>
+                setGeneralInfo((prevState) => ({ ...prevState, location }))
+              }
+            />
             <LegallyAuthorized
-              isLegallyAuthorized={isLegallyAuthorized}
+              isLegallyAuthorized={generalInfo.legallyAuthorized}
               setIsLegallyAuthorized={(value) =>
-                dispatch(setLegallyAuthorized(value))
+                setGeneralInfo((prevState) => ({
+                  ...prevState,
+                  legallyAuthorized: value,
+                }))
               }
             />
             <About
-              about={about}
-              onChange={(newAbout) => dispatch(setAbout(newAbout))}
+              about={generalInfo.about}
+              onChange={(newAbout) =>
+                setGeneralInfo((prevState) => ({
+                  ...prevState,
+                  about: newAbout,
+                }))
+              }
             />
           </div>
         )}
       </div>
       <div className="flex-none">
         <NavigationButtons
-          isInProgress={isSettingInProgress || isUpdatingInProgress}
+          isInProgress={isCreateGeneralInfoLoading || isEditGeneralInfoLoading}
           hideBackButton={true}
           disableNextButton={disableNextButton}
-          onNextClick={() => {
-            const data = {
-              legallyAuthorized: isLegallyAuthorized!,
-              bio: about,
-              currentCountry: country,
-              currentRegion: region,
-              currentCity: city,
-            };
-            (isFirstTime ? setGeneralInfo : updateGeneralInfo)(data);
-          }}
+          onNextClick={() =>
+            (isFirstTime ? createGeneralInfo : editGeneralInfo)(generalInfo)
+          }
         />
       </div>
     </div>

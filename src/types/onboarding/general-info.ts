@@ -8,7 +8,17 @@ export default interface IGeneralInfo {
   about: string;
 }
 
-export interface IGeneralInfoResponse {
+export const emptyGeneralInfo: IGeneralInfo = {
+  location: {
+    country: "",
+    region: "",
+    city: "",
+  },
+  legallyAuthorized: undefined,
+  about: "",
+};
+
+export interface IGetGeneralInfoResponse {
   generalInfo: {
     legallyAuthorized: boolean;
     bio: string;

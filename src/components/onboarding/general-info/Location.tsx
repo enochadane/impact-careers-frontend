@@ -9,11 +9,6 @@ import {
 import { useEffect, useState } from "react";
 
 import { useAppDispatch } from "@/store/hooks";
-import {
-  setCity,
-  setCountry,
-  setRegion,
-} from "@/store/onboarding/general-info/general-info-slice";
 
 import SearchWithDropdown from "../../common/SearchWithDropdown";
 
@@ -21,10 +16,12 @@ export default function Location({
   country,
   region,
   city,
+  onChange,
 }: {
   country: string;
   region: string;
   city: string;
+  onChange: (x: any) => void;
 }) {
   const dispatch = useAppDispatch();
 
@@ -71,13 +68,13 @@ export default function Location({
           <SearchWithDropdown
             placeholder="Select country"
             selectedValue={country}
-            onChoose={(newCountry: string) => {
-              dispatch(setCountry(newCountry));
-              if (newCountry != country) {
-                dispatch(setRegion(""));
-                dispatch(setCity(""));
-              }
-            }}
+            onChoose={(newCountry: string) =>
+              onChange({
+                region: newCountry != country ? "" : region,
+                city: newCountry != country ? "" : city,
+                country: newCountry,
+              })
+            }
             options={countryOptions.map((country) => country.name)}
           />
         </div>
@@ -87,12 +84,13 @@ export default function Location({
           <SearchWithDropdown
             placeholder="Select region"
             selectedValue={region}
-            onChoose={(newRegion: string) => {
-              dispatch(setRegion(newRegion));
-              if (newRegion != region) {
-                dispatch(setCity(""));
-              }
-            }}
+            onChoose={(newRegion: string) =>
+              onChange({
+                country: country,
+                city: newRegion != region ? "" : city,
+                region: newRegion,
+              })
+            }
             options={regionOptions.map((region) => region.name)}
           />
         </div>
@@ -102,7 +100,13 @@ export default function Location({
           <SearchWithDropdown
             placeholder="Select city"
             selectedValue={city}
-            onChoose={(newCity: string) => dispatch(setCity(newCity))}
+            onChoose={(newCity: string) =>
+              onChange({
+                country: country,
+                city: newCity,
+                region: region,
+              })
+            }
             options={cityOptions.map((city) => city.name)}
           />
         </div>
