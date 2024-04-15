@@ -6,19 +6,10 @@ import Button from "@/components/common/Button";
 import AddItemIcon from "@/components/onboarding/AddItemIcon";
 import EducationModal from "@/components/onboarding/education/EducationModal";
 import COLORS from "@/constants/colors";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { useGetAllEducationsQuery } from "@/store/onboarding/education/education-api";
-import {
-  setEditingEducationIndex,
-  setEducations,
-  setIsEducationModalEditing,
-  setModalEducation,
-  setShowDeleteEducationModal,
-  setShowEducationModal,
-} from "@/store/onboarding/education/education-slice";
+import { useAppDispatch } from "@/store/hooks";
+import { useGetAllEducationsQuery } from "@/store/onboarding/education-api";
 import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
 import IEducation, { emptyEducation } from "@/types/onboarding/education";
-import { dateToMonthYearFormat } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
 import Background from "@public/images/onboarding/education-background.svg";
 
@@ -29,14 +20,12 @@ import EducationCard from "./EducationCard";
 export default function Education() {
   const dispatch = useAppDispatch();
 
-  const educations = useAppSelector((state) => state.education.educations);
-  const showEducationModal = useAppSelector(
-    (state) => state.education.showEducationModal
-  );
-  const showDeleteModal = useAppSelector(
-    (state) => state.education.showDeleteModal
-  );
-
+  const [educations, setEducations] = useState([] as IEducation[]);
+  const [showEducationModal, setShowEducationModal] = useState(false);
+  const [isEducationModalEditing, setIsEducationModalEditing] = useState(false);
+  const [modalEducation, setModalEducation] = useState(emptyEducation);
+  const [showDeleteEducationModal, setShowDeleteEducationModal] =
+    useState(false);
   const [disableNextButton, setDisableNextButton] = useState<boolean>(true);
 
   const {
@@ -46,19 +35,8 @@ export default function Education() {
   } = useGetAllEducationsQuery();
 
   useEffect(() => {
-    if (isEducationsDataSuccess) {
-      const educations = educationsData.educations.map((education) => {
-        return {
-          id: education.id,
-          school: education.school,
-          degree: education.degree,
-          fieldOfStudy: education.fieldOfStudy,
-          description: education.description,
-          startDate: dateToMonthYearFormat(education.startDate),
-          endDate: dateToMonthYearFormat(education.endDate),
-        };
-      });
-      dispatch(setEducations(educations));
+    if (isEducationsDataSuccess && educationsData) {
+      setEducations(educationsData);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [educationsData, isEducationsDataSuccess]);
@@ -68,30 +46,34 @@ export default function Education() {
   }, [educations]);
 
   const handleAddEducation = () => {
-    dispatch(setShowEducationModal(true));
-    dispatch(setModalEducation({ ...emptyEducation }));
-    dispatch(setIsEducationModalEditing(false));
+    setShowEducationModal(true);
+    setModalEducation({ ...emptyEducation });
+    setIsEducationModalEditing(false);
   };
 
-  const handleEditEducation = (education: IEducation, index: number) => () => {
-    dispatch(setEditingEducationIndex(index));
-    dispatch(setModalEducation({ ...education }));
-    dispatch(setIsEducationModalEditing(true));
-    dispatch(setShowEducationModal(true));
+  const handleEditEducation = (education: IEducation) => () => {
+    setModalEducation({ ...education });
+    setIsEducationModalEditing(true);
+    setShowEducationModal(true);
   };
 
   return (
     <div className="h-full overflow-hidden flex flex-col">
       <div className="flex-1 flex flex-col overflow-hidden">
         <DeleteEducationModal
-          open={showDeleteModal}
-          setOpen={(value: boolean) =>
-            dispatch(setShowDeleteEducationModal(value))
-          }
+          open={showDeleteEducationModal}
+          setOpen={setShowDeleteEducationModal}
+          education={modalEducation}
         />
         <EducationModal
           open={showEducationModal}
-          setOpen={(value: boolean) => dispatch(setShowEducationModal(value))}
+          setOpen={setShowEducationModal}
+          education={modalEducation}
+          isEditing={isEducationModalEditing}
+          onDelete={() => {
+            setShowDeleteEducationModal(true);
+            setShowEducationModal(false);
+          }}
         />
         <div className="flex-none w-full flex justify-between pb-2">
           <div className="text-xl font-medium">Add Education Info</div>
@@ -113,7 +95,7 @@ export default function Education() {
                   <EducationCard
                     education={education}
                     key={index}
-                    onEdit={handleEditEducation(education, index)}
+                    onEdit={handleEditEducation(education)}
                   />
                 ))}
               </div>

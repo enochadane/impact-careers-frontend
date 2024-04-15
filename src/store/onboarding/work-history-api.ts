@@ -44,7 +44,7 @@ export const workHistoryApiSlice = createApi({
   endpoints(builder) {
     return {
       addExperience: builder.mutation<void, IWorkExperience>({
-        query: (body: IWorkExperience) => {
+        query: (body) => {
           return {
             url: baseUrl,
             method: "POST",

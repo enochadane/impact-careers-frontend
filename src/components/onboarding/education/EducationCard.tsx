@@ -1,22 +1,13 @@
-import IEducation from "@/types/onboarding/education";
 import EditItemIcon from "@/components/onboarding/EditItemIcon";
-
-interface EducationCardProps extends React.ComponentProps<"div"> {
-  /**
-   * Education
-   */
-  education: IEducation;
-
-  /**
-   * On Edit
-   */
-  onEdit: () => void;
-}
+import IEducation from "@/types/onboarding/education";
 
 export default function EducationCard({
   education,
   onEdit,
-}: EducationCardProps) {
+}: {
+  education: IEducation;
+  onEdit: () => void;
+}) {
   return (
     <div className="w-full p-6 my-6 border-2 rounded-md bg-[#FAFAFA]">
       <div className="w-full flex justify-between mb-4">

@@ -6,7 +6,7 @@ import { userApiSlice } from "./auth/user-api";
 // import cvCertificationsSlice from "./main/cv-creator/certifications/certifications-slice";
 import { cvCreatorApiSlice } from "./main/cv-creator/cv-creator-api";
 import cvCreatorSlice from "./main/cv-creator/cv-creator-slice";
-import cvEducationSlice from "./main/cv-creator/education/education-slice";
+// import cvEducationSlice from "./main/cv-creator/education/education-slice";
 import cvSkillsSlice from "./main/cv-creator/skills/skills-slice";
 // import cvWorkHistorySlice from "./main/cv-creator/work-history/work-history-slice";
 import applyJobSlice from "./main/jobs/apply/apply-slice";
@@ -14,8 +14,7 @@ import filtersSlice from "./main/jobs/filters/filters-slice";
 import { jobsApiSlice } from "./main/jobs/jobs-api";
 import mainSlice from "./main/main-slice";
 import { certificationsApiSlice } from "./onboarding/certifications-api";
-import { educationApiSlice } from "./onboarding/education/education-api";
-import educationSlice from "./onboarding/education/education-slice";
+import { educationApiSlice } from "./onboarding/education-api";
 import { generalInfoApiSlice } from "./onboarding/general-info/general-info-api";
 import generalInfoSlice from "./onboarding/general-info/general-info-slice";
 import { idealJobApiSlice } from "./onboarding/ideal-job/ideal-job-api";
@@ -32,13 +31,12 @@ export const store = configureStore({
     onboarding: onboardingSlice.reducer,
     generalInfo: generalInfoSlice.reducer,
     skills: skillsSlice.reducer,
-    education: educationSlice.reducer,
     idealJob: idealJobSlice.reducer,
     jobsfilters: filtersSlice.reducer,
     applyjob: applyJobSlice.reducer,
     cvCreator: cvCreatorSlice.reducer,
     // cvWorkHistory: cvWorkHistorySlice.reducer,
-    cvEducation: cvEducationSlice.reducer,
+    // cvEducation: cvEducationSlice.reducer,
     // cvCertifications: cvCertificationsSlice.reducer,
     cvSkills: cvSkillsSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,

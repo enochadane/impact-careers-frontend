@@ -6,19 +6,19 @@ import { PulseLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { useDeleteEducationMutation } from "@/store/onboarding/education/education-api";
-import {
-  deleteEducation as deleteEducationState,
-  setShowDeleteEducationModal,
-} from "@/store/onboarding/education/education-slice";
+import { useDeleteEducationMutation } from "@/store/onboarding/education-api";
+import IEducation from "@/types/onboarding/education";
 import Background from "@public/images/onboarding/delete-education-modal.svg";
 
-export default function DeleteEducationModal({ open, setOpen }: ModalProps) {
-  const dispatch = useAppDispatch();
+interface DeleteEducationModalProps extends ModalProps {
+  education: IEducation;
+}
 
-  const education = useAppSelector((state) => state.education.modalEducation);
-
+export default function DeleteEducationModal({
+  open,
+  setOpen,
+  education,
+}: DeleteEducationModalProps) {
   const [
     deleteEducation,
     {
@@ -30,12 +30,10 @@ export default function DeleteEducationModal({ open, setOpen }: ModalProps) {
 
   useEffect(() => {
     if (isDeleteEducationSuccess) {
-      dispatch(deleteEducationState());
-      dispatch(setShowDeleteEducationModal(false));
+      setOpen(false);
       toast.success("Education deleted");
-    }
-    if (isDeleteEducationError) {
-      dispatch(setShowDeleteEducationModal(false));
+    } else if (isDeleteEducationError) {
+      setOpen(false);
       toast.error("Couldn't delete");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -54,9 +52,7 @@ export default function DeleteEducationModal({ open, setOpen }: ModalProps) {
         <div className="flex justify-between gap-6 mt-6">
           <Button
             className="mt-3 py-3 px-14 border-primary-700 text-primary-700 text-md font-semibold"
-            onClick={() => {
-              setOpen(false);
-            }}
+            onClick={() => setOpen(false)}
           >
             Cancel
           </Button>

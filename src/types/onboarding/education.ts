@@ -31,7 +31,7 @@ export const emptyEducation: IEducation = {
   description: "",
 };
 
-export interface IEducationDateFormatted {
+export interface IEducationResponse {
   id?: string;
   school: string;
   degree: string;
@@ -40,14 +40,7 @@ export interface IEducationDateFormatted {
   endDate: Date;
   description: string;
 }
+
 export interface IGetEducationsResponse {
-  educations: IEducationDateFormatted[];
-}
-
-export interface IPostEducationResponse {
-  education: IEducationDateFormatted;
-}
-
-export interface IEditEducationResponse {
-  updatedEducation: IEducationDateFormatted;
+  educations: IEducationResponse[];
 }

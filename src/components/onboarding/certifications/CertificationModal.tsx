@@ -2,24 +2,18 @@
 
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { PulseLoader } from "react-spinners";
 
-import Button from "@/components/common/Button";
-import Input from "@/components/common/Input";
 import Modal, { ModalProps } from "@/components/common/Modal";
-import SearchWithDropdown from "@/components/common/SearchWithDropdown";
-import monthsOfYear from "@/constants/months-of-year";
 import {
   useAddCertificationMutation,
   useEditCertificationMutation,
 } from "@/store/onboarding/certifications-api";
-import { IMonthYear } from "@/types/onboarding";
 import ICertification from "@/types/onboarding/certification";
 import { isMonthYearLessThanOrEqualTo } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
 import { isValidUrl } from "@/utils/url-validator";
 
-import { ChooseDate, TextField } from "../modal-components";
+import { ChooseDate, FooterButtons, TextField } from "../modal-components";
 
 interface ICertificationModalProps extends ModalProps {
   certification: ICertification;
@@ -213,53 +207,21 @@ export default function CertificationModal({
           </div>
         </div>
 
-        {/* Footer Buttons */}
-        <div className="flex justify-between items-center p-4">
-          <div className="flex-1">
-            {isEditing && (
-              <Button
-                className={`mt-3 ml-4 font-semibold text-md hidden md:block outline-none ${" text-primary-900 "}`}
-                onClick={onDelete}
-              >
-                Delete Certificate
-              </Button>
-            )}
-          </div>
-
-          <div className="flex-1 w-full  flex justify-between items-center gap-2 md:gap-6">
-            <Button
-              className="flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]"
-              onClick={() => {
-                setOpen(false);
-              }}
-            >
-              Cancel
-            </Button>
-            <Button
-              className={`flex-1 mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap h-[50px]
-            ${
-              isCertificationCompleted()
-                ? "bg-primary-700 text-white hover:bg-primary-500"
-                : "bg-gray-100 text-gray-400 outline-none cursor-auto"
+        <FooterButtons
+          isEditing={isEditing}
+          onDelete={onDelete}
+          onCancel={() => setOpen(false)}
+          onSave={() => {
+            if (isEditing) {
+              editCertification(currentCertification);
+            } else {
+              addCertification(currentCertification);
             }
-            `}
-              disabled={!isCertificationCompleted()}
-              onClick={(event) => {
-                if (isEditing) {
-                  editCertification(currentCertification);
-                } else {
-                  addCertification(currentCertification);
-                }
-              }}
-            >
-              {isAddCertificationLoading || isEditCertificationLoading ? (
-                <PulseLoader color="white" size={13} />
-              ) : (
-                <>Save {isEditing && "Edits"}</>
-              )}
-            </Button>
-          </div>
-        </div>
+          }}
+          deleteButtonText="Delete Certificate"
+          formIsCompleted={isCertificationCompleted() as boolean}
+          isLoading={isAddCertificationLoading || isEditCertificationLoading}
+        />
       </div>
     </Modal>
   );

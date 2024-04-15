@@ -1,31 +1,24 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { PulseLoader } from "react-spinners";
 
-import Button from "@/components/common/Button";
-import Input from "@/components/common/Input";
 import Modal, { ModalProps } from "@/components/common/Modal";
-import SearchWithDropdown from "@/components/common/SearchWithDropdown";
-import monthsOfYear from "@/constants/months-of-year";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
-  usePostEducationMutation,
-  useUpdateEducationMutation,
-} from "@/store/onboarding/education/education-api";
-import {
-  addEducation,
-  editEducation,
-  setModalEducation,
-  setShowDeleteEducationModal,
-  setShowEducationModal,
-} from "@/store/onboarding/education/education-slice";
-import IEducation, {
-  IEducationDateFormatted,
-} from "@/types/onboarding/education";
-import { stringToDate } from "@/utils/date-utils";
+  useAddEducationMutation,
+  useEditEducationMutation,
+} from "@/store/onboarding/education-api";
+import IEducation from "@/types/onboarding/education";
+import { isMonthYearLessThanOrEqualTo } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
+
+import {
+  ChooseDate,
+  ChooseOption,
+  Description,
+  FooterButtons,
+  TextField,
+} from "../modal-components";
 
 const universityOptions = [
   "Harvard University",
@@ -51,13 +44,33 @@ const universityOptions = [
   // Add more as needed
 ];
 
-export default function EducationModal({ open, setOpen }: ModalProps) {
-  const dispatch = useAppDispatch();
+interface EducationModalProps extends ModalProps {
+  education: IEducation;
+  isEditing: boolean;
+  onDelete: () => void;
+}
 
-  const currentEducation = useAppSelector(
-    (state) => state.education.modalEducation
-  );
-  const isEditing = useAppSelector((state) => state.education.isModalEditing);
+export default function EducationModal({
+  open,
+  setOpen,
+  education,
+  isEditing,
+  onDelete,
+}: EducationModalProps) {
+  const [currentEducation, setCurrentEducation] = useState(education);
+
+  const startDatePassingEndDate = () => {
+    return (
+      currentEducation.startDate.month.length > 0 &&
+      currentEducation.startDate.year.length > 0 &&
+      currentEducation.endDate.month.length > 0 &&
+      currentEducation.endDate.year.length > 0 &&
+      !isMonthYearLessThanOrEqualTo(
+        currentEducation.startDate,
+        currentEducation.endDate
+      )
+    );
+  };
 
   const isEducationCompleted = () => {
     return (
@@ -68,302 +81,166 @@ export default function EducationModal({ open, setOpen }: ModalProps) {
       currentEducation.startDate.year &&
       currentEducation.endDate.month &&
       currentEducation.endDate.year &&
-      currentEducation.description
+      currentEducation.description &&
+      !startDatePassingEndDate()
     );
   };
 
-  const educationDateFormatter = (
-    education: IEducation
-  ): IEducationDateFormatted => {
-    return {
-      ...education,
-      startDate: stringToDate(
-        education.startDate.month,
-        education.startDate.year
-      ),
-      endDate: stringToDate(education.endDate.month, education.endDate.year),
-    };
-  };
+  const [
+    addEducation,
+    {
+      isSuccess: isAddEducationSuccess,
+      isError: isAddEducationError,
+      isLoading: isAddEducationLoading,
+    },
+  ] = useAddEducationMutation();
 
   const [
-    postEducation,
+    editEducation,
     {
-      data: postEducationData,
-      isSuccess: isPostEducationSuccess,
-      isError: isPostEducationError,
-      isLoading: isPostEducationLoading,
+      isSuccess: isEditEducationSuccess,
+      isError: isEditEducationError,
+      isLoading: isEditEducationLoading,
     },
-  ] = usePostEducationMutation();
-
-  const [
-    updateEducation,
-    {
-      isSuccess: isUpdateEducationSuccess,
-      isError: isUpdateEducationError,
-      isLoading: isUpdateEducationLoading,
-    },
-  ] = useUpdateEducationMutation();
+  ] = useEditEducationMutation();
 
   useEffect(() => {
-    if (isPostEducationSuccess) {
-      if (postEducationData) {
-        const data = postEducationData.education;
-        dispatch(addEducation({ ...currentEducation, id: data.id }));
-      }
+    if (isAddEducationSuccess) {
       toast.success("Added successfully!");
-      dispatch(setShowEducationModal(false));
-    }
-    if (isPostEducationError) {
+      setOpen(false);
+    } else if (isAddEducationError) {
       toast.error("Error adding  Education");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPostEducationError, isPostEducationSuccess, postEducationData]);
+  }, [isAddEducationError, isAddEducationSuccess]);
 
   useEffect(() => {
-    if (isUpdateEducationSuccess) {
-      dispatch(editEducation({ ...currentEducation }));
+    if (isEditEducationSuccess) {
       toast.success("Edited successfully!");
-      dispatch(setShowEducationModal(false));
-    }
-    if (isUpdateEducationError) {
+      setOpen(false);
+    } else if (isEditEducationError) {
       toast.error("Error editing education");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isUpdateEducationSuccess, isUpdateEducationError]);
+  }, [isEditEducationSuccess, isEditEducationError]);
+
+  useEffect(() => {
+    setCurrentEducation(education);
+  }, [education]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
-      <div className="pt-2 overflow-hidden flex flex-col h-[550px] md:h-[630px] lg:h-[700px]">
+      <div className="py-2 overflow-hidden flex flex-col h-[550px] md:h-[630px] lg:h-[700px]">
         {/* Header */}
         <div className="flex-none px-8 py-4 font-medium text-2xl mb-4 border-b-[1px] border-gray-200 flex items-center">
           {isEditing ? "Edit" : "Add"} Education
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 px-8 overflow-y-auto font-normal">
-          {/* School */}
-          <div className="my-4">
-            <div className="mb-2">School</div>
-            <div>
-              <SearchWithDropdown
-                options={universityOptions.sort()}
-                selectedValue={currentEducation.school}
-                placeholder="Select school"
-                onChoose={(value) =>
-                  dispatch(
-                    setModalEducation({
-                      ...currentEducation,
-                      school: value,
-                    })
-                  )
+        <div className="flex-1 px-8 overflow-y-auto font-normal space-y-4">
+          <ChooseOption
+            title="School"
+            options={universityOptions.sort()}
+            selectedValue={currentEducation.school}
+            placeholder="Select school"
+            onChoose={(newSchool) =>
+              setCurrentEducation((prevState) => ({
+                ...prevState,
+                school: newSchool,
+              }))
+            }
+          />
+
+          <ChooseOption
+            title="Degree"
+            options={["Bachelors", "Masters", "PhD"]}
+            selectedValue={currentEducation.degree}
+            placeholder="Select degree"
+            onChoose={(newDegree) =>
+              setCurrentEducation((prevState) => ({
+                ...prevState,
+                degree: newDegree,
+              }))
+            }
+          />
+
+          <TextField
+            title="Field of study"
+            placeholder="Enter field of study"
+            inputValue={currentEducation.fieldOfStudy}
+            onChange={(newFieldOfStudy) =>
+              setCurrentEducation((prevState) => ({
+                ...prevState,
+                fieldOfStudy: newFieldOfStudy,
+              }))
+            }
+          />
+
+          <div>
+            <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
+              <ChooseDate
+                title="Start date"
+                date={currentEducation.startDate}
+                onChange={(newStartDate) =>
+                  setCurrentEducation((prevState) => ({
+                    ...prevState,
+                    startDate: newStartDate,
+                  }))
                 }
               />
-            </div>
-          </div>
 
-          {/* Degree */}
-          <div className="my-4">
-            <div className="mb-2">Degree</div>
-            <div>
-              <SearchWithDropdown
-                options={["Bachelors", "Masters", "PhD"]}
-                selectedValue={currentEducation.degree}
-                placeholder="Select degree"
-                onChoose={(value) =>
-                  dispatch(
-                    setModalEducation({
-                      ...currentEducation,
-                      degree: value,
-                    })
-                  )
+              <ChooseDate
+                title="End date (or expected)"
+                date={currentEducation.endDate}
+                onChange={(newEndDate) =>
+                  setCurrentEducation((prevState) => ({
+                    ...prevState,
+                    endDate: newEndDate,
+                  }))
                 }
+                yearOptions={generateYearList(
+                  parseInt(currentEducation.startDate.year),
+                  2035
+                )
+                  .reverse()
+                  .map((year) => year.toString())}
               />
             </div>
-          </div>
-
-          {/* Field of Study */}
-          <div className="my-4">
-            <div className="mb-2">Field of study</div>
-            <div>
-              <Input
-                placeholder="Enter field of study"
-                value={currentEducation.fieldOfStudy}
-                onChange={(event) =>
-                  dispatch(
-                    setModalEducation({
-                      ...currentEducation,
-                      fieldOfStudy: event.target.value,
-                    })
-                  )
-                }
-              />
-            </div>
-          </div>
-
-          {/* Start and End Date */}
-          <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
-            <div className="flex-1">
-              <div className="mb-2">Start date</div>
-              <div className="flex gap-2">
-                <SearchWithDropdown
-                  options={monthsOfYear}
-                  selectedValue={currentEducation.startDate.month}
-                  placeholder="Select month"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalEducation({
-                        ...currentEducation,
-                        startDate: {
-                          ...currentEducation.startDate,
-                          month: value,
-                        },
-                      })
-                    )
-                  }
-                />
-                <SearchWithDropdown
-                  options={generateYearList().map((year) => year.toString())}
-                  selectedValue={currentEducation.startDate.year}
-                  placeholder="Select year"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalEducation({
-                        ...currentEducation,
-                        startDate: {
-                          ...currentEducation.startDate,
-                          year: value,
-                        },
-                      })
-                    )
-                  }
-                />
+            {startDatePassingEndDate() && (
+              <div className="text-red-500 text-sm italic">
+                Start date must be before End date
               </div>
-            </div>
-            <div className="flex-1">
-              <div className="mb-2">End date (or expected)</div>
-              <div className="flex gap-2">
-                <SearchWithDropdown
-                  options={
-                    currentEducation.startDate.year &&
-                    currentEducation.startDate.month
-                      ? monthsOfYear
-                      : []
-                  }
-                  selectedValue={currentEducation.endDate.month}
-                  placeholder="Select month"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalEducation({
-                        ...currentEducation,
-                        endDate: {
-                          ...currentEducation.endDate,
-                          month: value,
-                        },
-                      })
-                    )
-                  }
-                />
-                <SearchWithDropdown
-                  options={
-                    currentEducation.startDate.year &&
-                    currentEducation.startDate.month
-                      ? generateYearList(
-                          parseInt(currentEducation.startDate.year)
-                        ).map((year) => year.toString())
-                      : []
-                  }
-                  selectedValue={currentEducation.endDate.year}
-                  placeholder="Select year"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalEducation({
-                        ...currentEducation,
-                        endDate: {
-                          ...currentEducation.endDate,
-                          year: value,
-                        },
-                      })
-                    )
-                  }
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="">
-            <div className="my-4">Description</div>
-            <div className="flex flex-col gap-1 w-full">
-              <textarea
-                rows={7}
-                className="border-2 border-gray-200 outline-none p-3 rounded-md w-full"
-                value={currentEducation.description}
-                onChange={(event) =>
-                  dispatch(
-                    setModalEducation({
-                      ...currentEducation,
-                      description: event.target.value,
-                    })
-                  )
-                }
-                placeholder="Enter education description"
-              ></textarea>
-              <div className="self-end text-gray-500">
-                {currentEducation.description.length}/1000
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer Buttons */}
-        <div className="flex-none flex justify-between items-center p-4">
-          <div className="flex-1">
-            {isEditing && (
-              <Button
-                className={`mt-3 ml-4 font-semibold text-md hidden md:block outline-none ${" text-primary-900 "}`}
-                onClick={() => {
-                  dispatch(setShowDeleteEducationModal(true));
-                  dispatch(setShowEducationModal(false));
-                }}
-              >
-                Delete Education
-              </Button>
             )}
           </div>
 
-          <div className="flex-1 w-full  flex justify-between items-center gap-2 md:gap-6">
-            <Button
-              className="flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]"
-              onClick={() => {
-                setOpen(false);
-              }}
-            >
-              Cancel
-            </Button>
-            <Button
-              className={`flex-1 mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap h-[50px]
-            ${
-              isEducationCompleted()
-                ? "bg-primary-700 text-white hover:bg-primary-500"
-                : "bg-gray-100 text-gray-400 outline-none cursor-auto"
+          <Description
+            title="Description"
+            inputValue={currentEducation.description}
+            onChange={(newDescription) =>
+              setCurrentEducation((prevState) => ({
+                ...prevState,
+                description: newDescription,
+              }))
             }
-            `}
-              disabled={!isEducationCompleted()}
-              onClick={(event) => {
-                if (isEditing) {
-                  updateEducation(educationDateFormatter(currentEducation));
-                } else {
-                  postEducation(educationDateFormatter(currentEducation));
-                }
-              }}
-            >
-              {isPostEducationLoading || isUpdateEducationLoading ? (
-                <PulseLoader color="white" size={13} />
-              ) : (
-                <>Save {isEditing && "Edits"}</>
-              )}
-            </Button>
-          </div>
+            placeholder="Enter education description"
+          />
         </div>
+
+        <FooterButtons
+          isEditing={isEditing}
+          onDelete={onDelete}
+          onCancel={() => setOpen(false)}
+          onSave={() => {
+            if (isEditing) {
+              editEducation(currentEducation);
+            } else {
+              addEducation(currentEducation);
+            }
+          }}
+          deleteButtonText="Delete Education"
+          formIsCompleted={isEducationCompleted() as boolean}
+          isLoading={isAddEducationLoading || isEditEducationLoading}
+        />
       </div>
     </Modal>
   );

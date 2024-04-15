@@ -14,7 +14,13 @@ import IWorkExperience from "@/types/onboarding/work-history";
 import { isMonthYearLessThanOrEqualTo } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
 
-import { ChooseDate, ChooseOption, TextField } from "../modal-components";
+import {
+  ChooseDate,
+  ChooseOption,
+  Description,
+  FooterButtons,
+  TextField,
+} from "../modal-components";
 
 const industryOptions = [
   "Software Engineering",
@@ -239,73 +245,34 @@ export default function ExperienceModal({
             )}
           </div>
 
-          <div className="space-y-2">
-            <div>Description</div>
-            <div className="flex flex-col gap-1 w-full">
-              <textarea
-                rows={7}
-                className="border-2 border-gray-200 outline-none p-3 rounded-md w-full"
-                value={currentExperience.description}
-                onChange={(event) =>
-                  setCurrentExperience((prevState) => ({
-                    ...prevState,
-                    description: event.target.value,
-                  }))
-                }
-                placeholder="Enter experience description"
-              ></textarea>
-              <div className="self-end text-gray-500">
-                {currentExperience.description.length}/1000
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer Buttons */}
-        <div className="flex-none flex justify-between items-center p-4">
-          <div className="flex-1">
-            {isEditing && (
-              <Button
-                className={`mt-3 ml-4 font-semibold text-md hidden md:block outline-none ${" text-primary-900 "}`}
-                onClick={onDelete}
-              >
-                Delete Experience
-              </Button>
-            )}
-          </div>
-
-          <div className="flex-1 w-full  flex justify-between items-center gap-2 md:gap-6">
-            <Button
-              className="flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]"
-              onClick={() => setOpen(false)}
-            >
-              Cancel
-            </Button>
-            <Button
-              className={`flex-1 mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap h-[50px]
-            ${
-              isExperienceCompleted()
-                ? "bg-primary-700 text-white hover:bg-primary-500"
-                : "bg-gray-100 text-gray-400 outline-none cursor-auto"
+          <Description
+            title="Description"
+            inputValue={currentExperience.description}
+            onChange={(newDescription) =>
+              setCurrentExperience((prevState) => ({
+                ...prevState,
+                description: newDescription,
+              }))
             }
-            `}
-              disabled={!isExperienceCompleted()}
-              onClick={(event) => {
-                if (isEditing) {
-                  editExperience(currentExperience);
-                } else {
-                  addExperience(currentExperience);
-                }
-              }}
-            >
-              {isAddExperienceLoading || isEditExperienceLoading ? (
-                <PulseLoader color="white" size={13} />
-              ) : (
-                <>Save {isEditing && "Edits"}</>
-              )}
-            </Button>
-          </div>
+            placeholder="Enter experience description"
+          />
         </div>
+
+        <FooterButtons
+          isEditing={isEditing}
+          onDelete={onDelete}
+          onCancel={() => setOpen(false)}
+          onSave={() => {
+            if (isEditing) {
+              editExperience(currentExperience);
+            } else {
+              addExperience(currentExperience);
+            }
+          }}
+          deleteButtonText="Delete Experience"
+          formIsCompleted={isExperienceCompleted() as boolean}
+          isLoading={isAddExperienceLoading || isEditExperienceLoading}
+        />
       </div>
     </Modal>
   );
