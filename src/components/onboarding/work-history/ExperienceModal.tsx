@@ -1,31 +1,20 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { PulseLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
-import Input from "@/components/common/Input";
 import Modal, { ModalProps } from "@/components/common/Modal";
-import SearchWithDropdown from "@/components/common/SearchWithDropdown";
-import monthsOfYear from "@/constants/months-of-year";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
-  usePostExperienceMutation,
-  useUpdateExperienceMutation,
-} from "@/store/onboarding/work-history/work-history-api";
-import {
-  addExperience,
-  editExperience,
-  setModalExperience,
-  setShowDeleteExperienceModal,
-  setShowExperienceModal,
-} from "@/store/onboarding/work-history/work-history-slice";
-import IWorkExperience, {
-  IWorkExperienceDateFormated,
-} from "@/types/onboarding/work-history";
-import { stringToDate } from "@/utils/date-utils";
+  useAddExperienceMutation,
+  useEditExperienceMutation,
+} from "@/store/onboarding/work-history-api";
+import IWorkExperience from "@/types/onboarding/work-history";
+import { isMonthYearLessThanOrEqualTo } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
+
+import { ChooseDate, ChooseOption, TextField } from "../modal-components";
 
 const industryOptions = [
   "Software Engineering",
@@ -50,13 +39,33 @@ const industryOptions = [
   "Agriculture and Farming",
 ];
 
-export default function ExperienceModal({ open, setOpen }: ModalProps) {
-  const dispatch = useAppDispatch();
+interface ExperienceModalProps extends ModalProps {
+  experience: IWorkExperience;
+  isEditing: boolean;
+  onDelete: () => void;
+}
 
-  const currentExperience = useAppSelector(
-    (state) => state.workHistory.modalExperience
-  );
-  const isEditing = useAppSelector((state) => state.workHistory.isModalEditing);
+export default function ExperienceModal({
+  open,
+  setOpen,
+  experience,
+  isEditing,
+  onDelete,
+}: ExperienceModalProps) {
+  const [currentExperience, setCurrentExperience] = useState(experience);
+
+  const startDatePassingEndDate = () => {
+    return (
+      currentExperience.startDate.month.length > 0 &&
+      currentExperience.startDate.year.length > 0 &&
+      currentExperience.endDate.month.length > 0 &&
+      currentExperience.endDate.year.length > 0 &&
+      !isMonthYearLessThanOrEqualTo(
+        currentExperience.startDate,
+        currentExperience.endDate
+      )
+    );
+  };
 
   const isExperienceCompleted = () => {
     return (
@@ -69,68 +78,53 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
       currentExperience.startDate.year &&
       currentExperience.endDate.month &&
       currentExperience.endDate.year &&
-      currentExperience.description
+      currentExperience.description &&
+      !startDatePassingEndDate()
     );
   };
 
-  const experienceDateFormatter = (
-    experience: IWorkExperience
-  ): IWorkExperienceDateFormated => {
-    return {
-      ...experience,
-      startDate: stringToDate(
-        experience.startDate.month,
-        experience.startDate.year
-      ),
-      endDate: stringToDate(experience.endDate.month, experience.endDate.year),
-    };
-  };
+  const [
+    addExperience,
+    {
+      data: addExperienceData,
+      isSuccess: isAddExperienceSuccess,
+      isError: isAddExperienceError,
+      isLoading: isAddExperienceLoading,
+    },
+  ] = useAddExperienceMutation();
 
   const [
-    postExperience,
+    editExperience,
     {
-      data: postExperienceData,
-      isSuccess: isPostExperienceSuccess,
-      isError: isPostExperienceError,
-      isLoading: isPostExperienceLoading,
+      isSuccess: isEditExperienceSuccess,
+      isError: isEditExperienceError,
+      isLoading: isEditExperienceLoading,
     },
-  ] = usePostExperienceMutation();
-
-  const [
-    updateExperience,
-    {
-      isSuccess: isUpdateExperienceSuccess,
-      isError: isUpdateExperienceError,
-      isLoading: isUpdateExperienceLoading,
-    },
-  ] = useUpdateExperienceMutation();
+  ] = useEditExperienceMutation();
 
   useEffect(() => {
-    if (isPostExperienceSuccess) {
-      if (postExperienceData) {
-        const data = postExperienceData.workHistory;
-        dispatch(addExperience({ ...currentExperience, id: data.id }));
-      }
+    if (isAddExperienceSuccess) {
       toast.success("Added successfully!");
-      dispatch(setShowExperienceModal(false));
-    }
-    if (isPostExperienceError) {
+      setOpen(false);
+    } else if (isAddExperienceError) {
       toast.error("Error adding work experience");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPostExperienceError, isPostExperienceSuccess, postExperienceData]);
+  }, [isAddExperienceSuccess, isAddExperienceError]);
 
   useEffect(() => {
-    if (isUpdateExperienceSuccess) {
-      dispatch(editExperience({ ...currentExperience }));
+    if (isEditExperienceSuccess) {
       toast.success("Edited successfully!");
-      dispatch(setShowExperienceModal(false));
-    }
-    if (isUpdateExperienceError) {
+      setOpen(false);
+    } else if (isEditExperienceError) {
       toast.error("Error editing work experience");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isUpdateExperienceSuccess, isUpdateExperienceError]);
+  }, [isEditExperienceSuccess, isEditExperienceError]);
+
+  useEffect(() => {
+    setCurrentExperience(experience);
+  }, [experience]);
 
   return (
     <Modal open={open} setOpen={setOpen}>
@@ -141,211 +135,122 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 px-8 overflow-y-auto font-normal">
-          {/* Job Title */}
-          <div className="my-4">
-            <div className="mb-2">Job title</div>
-            <div>
-              <Input
-                placeholder="Enter Job Title"
-                value={currentExperience.jobTitle}
-                onChange={(event) =>
-                  dispatch(
-                    setModalExperience({
-                      ...currentExperience,
-                      jobTitle: event.target.value,
-                    })
-                  )
-                }
-              />
-            </div>
-          </div>
+        <div className="flex-1 px-8 overflow-y-auto font-normal space-y-4">
+          <TextField
+            title="Job title"
+            placeholder="Enter Job Title"
+            inputValue={currentExperience.jobTitle}
+            onChange={(newJobTitle) =>
+              setCurrentExperience((prevState) => ({
+                ...prevState,
+                jobTitle: newJobTitle,
+              }))
+            }
+          />
 
-          {/* Company Name */}
-          <div className="my-4">
-            <div className="mb-2">Company name</div>
-            <div>
-              <Input
-                placeholder="Enter company name"
-                value={currentExperience.companyName}
-                onChange={(event) =>
-                  dispatch(
-                    setModalExperience({
-                      ...currentExperience,
-                      companyName: event.target.value,
-                    })
-                  )
-                }
-              />
-            </div>
-          </div>
+          <TextField
+            title="Company name"
+            placeholder="Enter company name"
+            inputValue={currentExperience.companyName}
+            onChange={(newCompanyName) =>
+              setCurrentExperience((prevState) => ({
+                ...prevState,
+                companyName: newCompanyName,
+              }))
+            }
+          />
 
-          {/* Industry */}
-          <div className="my-4">
-            <div className="mb-2">Industry</div>
-            <div>
-              <SearchWithDropdown
-                options={industryOptions}
-                selectedValue={currentExperience.industry}
-                placeholder="Select Industry"
-                onChoose={(value) =>
-                  dispatch(
-                    setModalExperience({
-                      ...currentExperience,
-                      industry: value,
-                    })
-                  )
-                }
-              />
-            </div>
-          </div>
+          <ChooseOption
+            title="Industry"
+            options={industryOptions}
+            selectedValue={currentExperience.industry}
+            placeholder="Select Industry"
+            onChoose={(newIndustry) =>
+              setCurrentExperience((prevState) => ({
+                ...prevState,
+                industry: newIndustry,
+              }))
+            }
+          />
 
           {/* Employment and location type */}
           <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
-            <div className="flex-1">
-              <div className="mb-2">Employment type</div>
-              <div>
-                <SearchWithDropdown
-                  options={["Full-time", "Part-time"]}
-                  selectedValue={currentExperience.employmentType}
-                  placeholder="Select employment type"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalExperience({
-                        ...currentExperience,
-                        employmentType: value,
-                      })
-                    )
-                  }
-                />
-              </div>
-            </div>
-            <div className="flex-1">
-              <div className="mb-2">Location type</div>
-              <div>
-                <SearchWithDropdown
-                  options={["On-site", "Remote", "Hybrid"]}
-                  selectedValue={currentExperience.locationType}
-                  placeholder="Select location type"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalExperience({
-                        ...currentExperience,
-                        locationType: value,
-                      })
-                    )
-                  }
-                />
-              </div>
-            </div>
+            <ChooseOption
+              title="Employment type"
+              options={["Full-time", "Part-time"]}
+              selectedValue={currentExperience.employmentType}
+              placeholder="Select employment type"
+              onChoose={(newEmploymentType) =>
+                setCurrentExperience((prevState) => ({
+                  ...prevState,
+                  employmentType: newEmploymentType,
+                }))
+              }
+            />
+            <ChooseOption
+              title="Location type"
+              options={["On-site", "Remote", "Hybrid"]}
+              selectedValue={currentExperience.locationType}
+              placeholder="Select location type"
+              onChoose={(newLocationType) =>
+                setCurrentExperience((prevState) => ({
+                  ...prevState,
+                  locationType: newLocationType,
+                }))
+              }
+            />
           </div>
 
-          {/* Start and End Date */}
-          <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
-            <div className="flex-1">
-              <div className="mb-2">Start date</div>
-              <div className="flex gap-2">
-                <SearchWithDropdown
-                  options={monthsOfYear}
-                  selectedValue={currentExperience.startDate.month}
-                  placeholder="Select month"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalExperience({
-                        ...currentExperience,
-                        startDate: {
-                          ...currentExperience.startDate,
-                          month: value,
-                        },
-                      })
-                    )
-                  }
-                />
-                <SearchWithDropdown
-                  options={generateYearList(1995).map((year) =>
-                    year.toString()
-                  )}
-                  selectedValue={currentExperience.startDate.year}
-                  placeholder="Select year"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalExperience({
-                        ...currentExperience,
-                        startDate: {
-                          ...currentExperience.startDate,
-                          year: value,
-                        },
-                      })
-                    )
-                  }
-                />
-              </div>
+          <div>
+            <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
+              <ChooseDate
+                title="Start date"
+                date={currentExperience.startDate}
+                onChange={(newStartDate) =>
+                  setCurrentExperience((prevState) => ({
+                    ...prevState,
+                    startDate: newStartDate,
+                  }))
+                }
+              />
+
+              <ChooseDate
+                title="End date"
+                date={currentExperience.endDate}
+                onChange={(newEndDate) =>
+                  setCurrentExperience((prevState) => ({
+                    ...prevState,
+                    endDate: newEndDate,
+                  }))
+                }
+                yearOptions={generateYearList(
+                  parseInt(currentExperience.startDate.year),
+                  2035
+                )
+                  .reverse()
+                  .map((year) => year.toString())}
+              />
             </div>
-            <div className="flex-1">
-              <div className="mb-2">End date</div>
-              <div className="flex gap-2">
-                <SearchWithDropdown
-                  options={
-                    currentExperience.startDate.month &&
-                    currentExperience.startDate.year
-                      ? monthsOfYear
-                      : []
-                  }
-                  selectedValue={currentExperience.endDate.month}
-                  placeholder="Select month"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalExperience({
-                        ...currentExperience,
-                        endDate: {
-                          ...currentExperience.endDate,
-                          month: value,
-                        },
-                      })
-                    )
-                  }
-                />
-                <SearchWithDropdown
-                  options={
-                    currentExperience.startDate.month &&
-                    currentExperience.startDate.year
-                      ? generateYearList(
-                          parseInt(currentExperience.startDate.year)
-                        ).map((year) => year.toString())
-                      : []
-                  }
-                  selectedValue={currentExperience.endDate.year}
-                  placeholder="Select year"
-                  onChoose={(value) =>
-                    dispatch(
-                      setModalExperience({
-                        ...currentExperience,
-                        endDate: {
-                          ...currentExperience.endDate,
-                          year: value,
-                        },
-                      })
-                    )
-                  }
-                />
+
+            {startDatePassingEndDate() && (
+              <div className="text-red-500 text-sm italic">
+                Start date must be before the End date
               </div>
-            </div>
+            )}
           </div>
 
-          <div className="">
-            <div className="my-4">Description</div>
+          <div className="space-y-2">
+            <div>Description</div>
             <div className="flex flex-col gap-1 w-full">
               <textarea
                 rows={7}
                 className="border-2 border-gray-200 outline-none p-3 rounded-md w-full"
                 value={currentExperience.description}
                 onChange={(event) =>
-                  dispatch(
-                    setModalExperience({
-                      ...currentExperience,
-                      description: event.target.value,
-                    })
-                  )
+                  setCurrentExperience((prevState) => ({
+                    ...prevState,
+                    description: event.target.value,
+                  }))
                 }
                 placeholder="Enter experience description"
               ></textarea>
@@ -362,10 +267,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
             {isEditing && (
               <Button
                 className={`mt-3 ml-4 font-semibold text-md hidden md:block outline-none ${" text-primary-900 "}`}
-                onClick={() => {
-                  dispatch(setShowDeleteExperienceModal(true));
-                  dispatch(setShowExperienceModal(false));
-                }}
+                onClick={onDelete}
               >
                 Delete Experience
               </Button>
@@ -375,9 +277,7 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
           <div className="flex-1 w-full  flex justify-between items-center gap-2 md:gap-6">
             <Button
               className="flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]"
-              onClick={() => {
-                setOpen(false);
-              }}
+              onClick={() => setOpen(false)}
             >
               Cancel
             </Button>
@@ -392,13 +292,13 @@ export default function ExperienceModal({ open, setOpen }: ModalProps) {
               disabled={!isExperienceCompleted()}
               onClick={(event) => {
                 if (isEditing) {
-                  updateExperience(experienceDateFormatter(currentExperience));
+                  editExperience(currentExperience);
                 } else {
-                  postExperience(experienceDateFormatter(currentExperience));
+                  addExperience(currentExperience);
                 }
               }}
             >
-              {isPostExperienceLoading || isUpdateExperienceLoading ? (
+              {isAddExperienceLoading || isEditExperienceLoading ? (
                 <PulseLoader color="white" size={13} />
               ) : (
                 <>Save {isEditing && "Edits"}</>

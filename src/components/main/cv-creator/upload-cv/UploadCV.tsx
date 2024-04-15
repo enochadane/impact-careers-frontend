@@ -12,11 +12,12 @@ import CheckCV from "./check-cv/CheckCV";
 import Education from "./education/Education";
 import GeneralInfo from "./general-info/GeneralInfo";
 import Skills from "./skills/Skills";
-import WorkHistory from "./work-history/WorkHistory";
+// import WorkHistory from "./work-history/WorkHistory";
 
 const Steps = [
   GeneralInfo,
-  WorkHistory,
+  // WorkHistory,
+  () => <></>,
   Education,
   Skills,
   // Certifications,

@@ -10,7 +10,7 @@ import CertificationModal from "@/components/onboarding/certifications/Certifica
 import DeleteCertificationModal from "@/components/onboarding/certifications/DeleteCertificationModal";
 import COLORS from "@/constants/colors";
 import { useAppDispatch } from "@/store/hooks";
-import { useGetAllCertificationsQuery } from "@/store/onboarding/certifications/certifications-api";
+import { useGetAllCertificationsQuery } from "@/store/onboarding/certifications-api";
 import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
 import ICertification, {
   emptyCertification,

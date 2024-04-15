@@ -5,7 +5,7 @@ import ICertification, {
 } from "@/types/onboarding/certification";
 import {
   convertMonthNameToNumber,
-  convertMonthNumberToName,
+  dateToMonthYearFormat,
 } from "@/utils/date-utils";
 import { createApi } from "@reduxjs/toolkit/query/react";
 
@@ -14,19 +14,12 @@ const baseUrl = "survey/certifications";
 function formatCertificationResponseToLocal(
   certification: ICertificationResponse
 ): ICertification {
-  const issueDate = new Date(certification.issueDate),
-    expirationDate = new Date(certification.expirationDate);
-
   return {
     ...certification,
-    issueDate: {
-      month: convertMonthNumberToName(issueDate.getMonth()),
-      year: issueDate.getFullYear().toString(),
-    },
-    expirationDate: {
-      month: convertMonthNumberToName(expirationDate.getMonth()),
-      year: expirationDate.getFullYear().toString(),
-    },
+    issueDate: dateToMonthYearFormat(new Date(certification.issueDate)),
+    expirationDate: dateToMonthYearFormat(
+      new Date(certification.expirationDate)
+    ),
   };
 }
 

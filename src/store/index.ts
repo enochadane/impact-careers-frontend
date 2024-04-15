@@ -8,12 +8,12 @@ import { cvCreatorApiSlice } from "./main/cv-creator/cv-creator-api";
 import cvCreatorSlice from "./main/cv-creator/cv-creator-slice";
 import cvEducationSlice from "./main/cv-creator/education/education-slice";
 import cvSkillsSlice from "./main/cv-creator/skills/skills-slice";
-import cvWorkHistorySlice from "./main/cv-creator/work-history/work-history-slice";
+// import cvWorkHistorySlice from "./main/cv-creator/work-history/work-history-slice";
 import applyJobSlice from "./main/jobs/apply/apply-slice";
 import filtersSlice from "./main/jobs/filters/filters-slice";
 import { jobsApiSlice } from "./main/jobs/jobs-api";
 import mainSlice from "./main/main-slice";
-import { certificationsApiSlice } from "./onboarding/certifications/certifications-api";
+import { certificationsApiSlice } from "./onboarding/certifications-api";
 import { educationApiSlice } from "./onboarding/education/education-api";
 import educationSlice from "./onboarding/education/education-slice";
 import { generalInfoApiSlice } from "./onboarding/general-info/general-info-api";
@@ -24,22 +24,20 @@ import onboardingApiSlice from "./onboarding/onboarding-api";
 import onboardingSlice from "./onboarding/onboarding-slice";
 import { skillsApiSlice } from "./onboarding/skills/skills-api";
 import skillsSlice from "./onboarding/skills/skills-slice";
-import { workHistoryApiSlice } from "./onboarding/work-history/work-history-api";
-import workHistorySlice from "./onboarding/work-history/work-history-slice";
+import { workHistoryApiSlice } from "./onboarding/work-history-api";
 
 export const store = configureStore({
   reducer: {
     auth: authSlice.reducer,
     onboarding: onboardingSlice.reducer,
     generalInfo: generalInfoSlice.reducer,
-    workHistory: workHistorySlice.reducer,
     skills: skillsSlice.reducer,
     education: educationSlice.reducer,
     idealJob: idealJobSlice.reducer,
     jobsfilters: filtersSlice.reducer,
     applyjob: applyJobSlice.reducer,
     cvCreator: cvCreatorSlice.reducer,
-    cvWorkHistory: cvWorkHistorySlice.reducer,
+    // cvWorkHistory: cvWorkHistorySlice.reducer,
     cvEducation: cvEducationSlice.reducer,
     // cvCertifications: cvCertificationsSlice.reducer,
     cvSkills: cvSkillsSlice.reducer,

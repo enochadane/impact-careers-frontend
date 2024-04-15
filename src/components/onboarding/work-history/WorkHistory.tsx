@@ -7,21 +7,12 @@ import Button from "@/components/common/Button";
 import AddItemIcon from "@/components/onboarding/AddItemIcon";
 import ExperienceModal from "@/components/onboarding/work-history/ExperienceModal";
 import COLORS from "@/constants/colors";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppDispatch } from "@/store/hooks";
 import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
-import { useGetAllExperiencesQuery } from "@/store/onboarding/work-history/work-history-api";
-import {
-  setEditingExperienceIndex,
-  setExperiences,
-  setIsExperienceModalEditing,
-  setModalExperience,
-  setShowDeleteExperienceModal,
-  setShowExperienceModal,
-} from "@/store/onboarding/work-history/work-history-slice";
+import { useGetAllExperiencesQuery } from "@/store/onboarding/work-history-api";
 import IWorkExperience, {
   emptyWorkExperience,
 } from "@/types/onboarding/work-history";
-import { dateToMonthYearFormat } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
 import Background from "@public/images/onboarding/work-history-background.svg";
 
@@ -32,14 +23,14 @@ import ExperienceCard from "./ExperienceCard";
 export default function WorkHistory() {
   const dispatch = useAppDispatch();
 
-  const experiences = useAppSelector((state) => state.workHistory.experiences);
-  const showExperienceModal = useAppSelector(
-    (state) => state.workHistory.showExperienceModal
-  );
-  const showDeleteModal = useAppSelector(
-    (state) => state.workHistory.showDeleteModal
-  );
-
+  const [experiences, setExperiences] = useState([] as IWorkExperience[]);
+  const [showExperienceModal, setShowExperienceModal] = useState(false);
+  const [isExperienceModalEditing, setIsExperienceModalEditing] =
+    useState(false);
+  const [modalExperience, setModalExperience] =
+    useState<IWorkExperience>(emptyWorkExperience);
+  const [showDeleteExperienceModal, setShowDeleteExperienceModal] =
+    useState(false);
   const [disableNextButton, setDisableNextButton] = useState<boolean>(true);
 
   const {
@@ -49,15 +40,8 @@ export default function WorkHistory() {
   } = useGetAllExperiencesQuery();
 
   useEffect(() => {
-    if (isExperiencesDataSuccess) {
-      const experiences = experiencesData.workHistories.map((experience) => {
-        return {
-          ...experience,
-          startDate: dateToMonthYearFormat(experience.startDate),
-          endDate: dateToMonthYearFormat(experience.endDate),
-        };
-      });
-      dispatch(setExperiences(experiences));
+    if (isExperiencesDataSuccess && experiencesData) {
+      setExperiences(experiencesData);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [experiencesData, isExperiencesDataSuccess]);
@@ -67,31 +51,34 @@ export default function WorkHistory() {
   }, [experiences]);
 
   const handleAddExperience = () => {
-    dispatch(setShowExperienceModal(true));
-    dispatch(setModalExperience({ ...emptyWorkExperience }));
-    dispatch(setIsExperienceModalEditing(false));
+    setShowExperienceModal(true);
+    setModalExperience({ ...emptyWorkExperience });
+    setIsExperienceModalEditing(false);
   };
 
-  const handleEditExperience =
-    (experience: IWorkExperience, index: number) => () => {
-      dispatch(setEditingExperienceIndex(index));
-      dispatch(setModalExperience({ ...experience }));
-      dispatch(setIsExperienceModalEditing(true));
-      dispatch(setShowExperienceModal(true));
-    };
+  const handleEditExperience = (experience: IWorkExperience) => () => {
+    setModalExperience({ ...experience });
+    setIsExperienceModalEditing(true);
+    setShowExperienceModal(true);
+  };
 
   return (
     <div className="h-full overflow-hidden flex flex-col">
       <div className="flex-1 flex flex-col overflow-hidden">
         <DeleteExperienceModal
-          open={showDeleteModal}
-          setOpen={(value: boolean) =>
-            dispatch(setShowDeleteExperienceModal(value))
-          }
+          open={showDeleteExperienceModal}
+          setOpen={setShowDeleteExperienceModal}
+          experience={modalExperience}
         />
         <ExperienceModal
           open={showExperienceModal}
-          setOpen={(value: boolean) => dispatch(setShowExperienceModal(value))}
+          setOpen={setShowExperienceModal}
+          experience={modalExperience}
+          isEditing={isExperienceModalEditing}
+          onDelete={() => {
+            setShowDeleteExperienceModal(true);
+            setShowExperienceModal(false);
+          }}
         />
         <div className="flex-none w-full flex justify-between pb-2">
           <div className="text-xl font-medium">Add Work History</div>
@@ -100,7 +87,6 @@ export default function WorkHistory() {
           </div>
         </div>
 
-        {/* Experiences */}
         {isExperiencesDataLoading ? (
           <div className="mt-5 h-full flex items-center justify-center text-xl">
             <PropagateLoader size={15} color={COLORS.primary[500]} />
@@ -109,15 +95,13 @@ export default function WorkHistory() {
           <>
             {experiences.length > 0 ? (
               <div className="flex-1 overflow-y-scroll pr-2">
-                {experiences.map(
-                  (experience: IWorkExperience, index: number) => (
-                    <ExperienceCard
-                      experience={experience}
-                      key={index}
-                      onEdit={handleEditExperience(experience, index)}
-                    />
-                  )
-                )}
+                {experiences.map((experience, index) => (
+                  <ExperienceCard
+                    experience={experience}
+                    key={index}
+                    onEdit={handleEditExperience(experience)}
+                  />
+                ))}
               </div>
             ) : (
               <div className="w-full flex-1 overflow-y-scroll flex flex-col items-center justify-center">

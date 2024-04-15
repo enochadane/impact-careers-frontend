@@ -6,7 +6,7 @@ import { PulseLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
-import { useDeleteCertificationMutation } from "@/store/onboarding/certifications/certifications-api";
+import { useDeleteCertificationMutation } from "@/store/onboarding/certifications-api";
 import ICertification from "@/types/onboarding/certification";
 import DeleteCertificationSvg from "@public/images/onboarding/delete-certification.svg";
 

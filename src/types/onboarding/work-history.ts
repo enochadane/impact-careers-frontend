@@ -34,7 +34,7 @@ export const emptyWorkExperience: IWorkExperience = {
   description: "",
 };
 
-export interface IWorkExperienceDateFormated {
+export interface IWorkExperienceResponse {
   id: string;
   jobTitle: string;
   companyName: string;
@@ -47,13 +47,5 @@ export interface IWorkExperienceDateFormated {
 }
 
 export interface IGetExperiencesResponse {
-  workHistories: IWorkExperienceDateFormated[];
-}
-
-export interface IPostExperienceResponse {
-  workHistory: IWorkExperienceDateFormated;
-}
-
-export interface IEditExperienceResponse {
-  updatedWorkHistory: IWorkExperienceDateFormated;
+  workHistories: IWorkExperienceResponse[];
 }

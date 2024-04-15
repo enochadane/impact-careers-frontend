@@ -6,20 +6,19 @@ import { PulseLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { useDeleteExperienceMutation } from "@/store/onboarding/work-history/work-history-api";
-import {
-  deleteExperience as deleteExperienceState,
-  setShowDeleteExperienceModal,
-} from "@/store/onboarding/work-history/work-history-slice";
+import { useDeleteExperienceMutation } from "@/store/onboarding/work-history-api";
+import IWorkExperience from "@/types/onboarding/work-history";
 import Background from "@public/images/onboarding/delete-experience-modal.svg";
 
-export default function DeleteExperienceModal({ open, setOpen }: ModalProps) {
-  const dispatch = useAppDispatch();
-  const experience = useAppSelector(
-    (state) => state.workHistory.modalExperience
-  );
+interface DeleteExperienceModalProps extends ModalProps {
+  experience: IWorkExperience;
+}
 
+export default function DeleteExperienceModal({
+  open,
+  setOpen,
+  experience,
+}: DeleteExperienceModalProps) {
   const [
     deleteExperience,
     {
@@ -31,12 +30,10 @@ export default function DeleteExperienceModal({ open, setOpen }: ModalProps) {
 
   useEffect(() => {
     if (isDeleteExperienceSuccess) {
-      dispatch(deleteExperienceState());
-      dispatch(setShowDeleteExperienceModal(false));
+      setOpen(false);
       toast.success("Experience deleted");
-    }
-    if (isDeleteExperienceError) {
-      dispatch(setShowDeleteExperienceModal(false));
+    } else if (isDeleteExperienceError) {
+      setOpen(false);
       toast.error("Couldn't delete");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -55,9 +52,7 @@ export default function DeleteExperienceModal({ open, setOpen }: ModalProps) {
         <div className="flex justify-between gap-6 mt-6">
           <Button
             className="mt-3 py-3 px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]"
-            onClick={() => {
-              setOpen(false);
-            }}
+            onClick={() => setOpen(false)}
           >
             Cancel
           </Button>

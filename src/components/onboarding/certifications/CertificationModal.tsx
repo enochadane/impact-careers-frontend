@@ -12,12 +12,14 @@ import monthsOfYear from "@/constants/months-of-year";
 import {
   useAddCertificationMutation,
   useEditCertificationMutation,
-} from "@/store/onboarding/certifications/certifications-api";
+} from "@/store/onboarding/certifications-api";
 import { IMonthYear } from "@/types/onboarding";
 import ICertification from "@/types/onboarding/certification";
 import { isMonthYearLessThanOrEqualTo } from "@/utils/date-utils";
 import generateYearList from "@/utils/generate-year-list";
 import { isValidUrl } from "@/utils/url-validator";
+
+import { ChooseDate, TextField } from "../modal-components";
 
 interface ICertificationModalProps extends ModalProps {
   certification: ICertification;
@@ -173,7 +175,7 @@ export default function CertificationModal({
             </div>
             {issueDatePassingExpirationDate() && (
               <div className="text-red-500 text-sm italic">
-                Issue date must be before the Expiration Date
+                Issue date must be before the Expiration date
               </div>
             )}
           </div>
@@ -260,64 +262,5 @@ export default function CertificationModal({
         </div>
       </div>
     </Modal>
-  );
-}
-
-function ChooseDate({
-  title,
-  date,
-  onChange,
-  monthOptions = monthsOfYear,
-  yearOptions = generateYearList(1995).map((year) => year.toString()),
-}: {
-  title: string;
-  date: IMonthYear;
-  onChange: (newDate: IMonthYear) => void;
-  monthOptions?: string[];
-  yearOptions?: string[];
-}) {
-  return (
-    <div className="flex-1">
-      <div className="mb-2">{title}</div>
-      <div className="flex gap-2">
-        <SearchWithDropdown
-          options={monthOptions}
-          selectedValue={date.month}
-          placeholder="Select month"
-          onChoose={(month) => onChange({ ...date, month })}
-        />
-        <SearchWithDropdown
-          options={yearOptions}
-          selectedValue={date.year}
-          placeholder="Select year"
-          onChoose={(year) => onChange({ ...date, year })}
-        />
-      </div>
-    </div>
-  );
-}
-
-function TextField({
-  title,
-  placeholder,
-  inputValue,
-  onChange,
-}: {
-  title: string;
-  placeholder: string;
-  inputValue: string;
-  onChange: (newText: string) => void;
-}) {
-  return (
-    <div className="space-y-2">
-      <div>{title}</div>
-      <div>
-        <Input
-          placeholder={placeholder}
-          value={inputValue}
-          onChange={(event) => onChange(event.target.value)}
-        />
-      </div>
-    </div>
   );
 }

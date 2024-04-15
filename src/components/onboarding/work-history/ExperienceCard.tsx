@@ -1,22 +1,13 @@
-import IWorkExperience from "@/types/onboarding/work-history";
 import EditItemIcon from "@/components/onboarding/EditItemIcon";
-
-interface ExperienceCardProps extends React.ComponentProps<"div"> {
-  /**
-   * Work experience
-   */
-  experience: IWorkExperience;
-
-  /**
-   * On Edit
-   */
-  onEdit: () => void;
-}
+import IWorkExperience from "@/types/onboarding/work-history";
 
 export default function ExperienceCard({
   experience,
   onEdit,
-}: ExperienceCardProps) {
+}: {
+  experience: IWorkExperience;
+  onEdit: () => void;
+}) {
   return (
     <div className="w-full p-6 my-6 border-2 rounded-md bg-[#FAFAFA]">
       <div className="w-full flex justify-between mb-4">
