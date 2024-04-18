@@ -41,7 +41,7 @@ const universityOptions = [
   "University of British Columbia",
   "London School of Economics and Political Science (LSE)",
   "University of Sydney",
-  // Add more as needed
+  "Other"
 ];
 
 interface EducationModalProps extends ModalProps {

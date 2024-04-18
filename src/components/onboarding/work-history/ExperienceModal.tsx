@@ -43,6 +43,7 @@ const industryOptions = [
   "Food and Beverage",
   "Retail and E-commerce",
   "Agriculture and Farming",
+  "Other"
 ];
 
 interface ExperienceModalProps extends ModalProps {
