@@ -27,3 +27,16 @@
 .job-filter ::-webkit-scrollbar-thumb {
   background-color: rgb(229 231 235);
 }
+
+
+/* rc-slider */
+.rc-slider-track {
+  background-color: #4ac55e;
+}
+
+/* Changes the color of the thumb (the draggable button) */
+.rc-slider-handle,
+.rc-slider-handle:hover {
+  border: 2px solid #3ba34a;
+  background-color: white;
+}
