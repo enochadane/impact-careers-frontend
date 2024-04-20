@@ -16,6 +16,7 @@ import {
 } from "@/store/auth/auth-api";
 import { updateLogin as updateLoginState } from "@/store/auth/auth-slice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { IAuthErrorResponse } from "@/types/auth";
 import { saveToken } from "@/utils/cookie";
 import validateEmail from "@/utils/email-validator";
 import FacebookIcon from "@public/images/auth/facebook.svg";
@@ -30,6 +31,7 @@ export default function Login() {
   const rememberMe = useAppSelector((state) => state.auth.login.rememberMe);
   const [isEmailValid, setIsEmailValid] = useState(true);
   const [showOtpVerification, setShowOtpVerification] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const [
     loginUser,
@@ -37,6 +39,7 @@ export default function Login() {
       isSuccess: isLoginSuccess,
       isError: isLoginError,
       isLoading: isLoginLoading,
+      error: loginError,
     },
   ] = useLoginUserMutation();
 
@@ -47,6 +50,7 @@ export default function Login() {
       isSuccess: isOtpSuccess,
       isError: isOtpError,
       isLoading: isOtpLoading,
+      error: otpError,
     },
   ] = useVerifyLoginOtpMutation();
 
@@ -68,15 +72,21 @@ export default function Login() {
     if (isLoginSuccess) {
       toast.success("OTP sent to your email!");
       setShowOtpVerification(true);
+    } else if (isLoginError && loginError) {
+      const error = loginError as IAuthErrorResponse;
+      setErrorMessage(error.data?.message || error.data?.error);
     }
-  }, [isLoginSuccess]);
+  }, [isLoginSuccess, loginError, isLoginError]);
 
   useEffect(() => {
     if (isOtpSuccess && otpData) {
       saveToken(otpData, rememberMe);
       router.push("/jobs");
+    } else if (isOtpError && otpError) {
+      const error = otpError as IAuthErrorResponse;
+      setErrorMessage(error.data?.message || error.data?.error);
     }
-  }, [isOtpSuccess, otpData, rememberMe, router]);
+  }, [isOtpSuccess, otpData, rememberMe, router, isOtpError, otpError]);
 
   return (
     <div className="flex flex-col justify-center items-center min-h-full w-full">
@@ -99,8 +109,7 @@ export default function Login() {
             }}
           />
           <div className="text-red-500 italic mt-3">
-            {(isLoginError || isOtpError) &&
-              `* Something went wrong. Please try again.`}
+            {(isLoginError || isOtpError) && errorMessage}
           </div>
         </div>
         <Checkbox

@@ -16,12 +16,12 @@ import {
 } from "@/store/auth/auth-api";
 import { updateSignup as updateSignupState } from "@/store/auth/auth-slice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { ISignupResponse } from "@/types/auth";
+import { IAuthErrorResponse, ISignupResponse } from "@/types/auth";
+import { saveToken } from "@/utils/cookie";
 import validateEmail from "@/utils/email-validator";
 import FacebookIcon from "@public/images/auth/facebook.svg";
 import GoogleIcon from "@public/images/auth/google.svg";
 import LinkedInIcon from "@public/images/auth/linkedin.svg";
-import { saveToken } from "@/utils/cookie";
 
 export default function Signup() {
   const router = useRouter();
@@ -39,6 +39,7 @@ export default function Signup() {
   const [isLastNameValid, setIsLastNameValid] = useState(true);
   const [isEmailValid, setIsEmailValid] = useState(true);
   const [showOtpVerification, setShowOtpVerification] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const [
     signupUser,
@@ -47,6 +48,7 @@ export default function Signup() {
       isSuccess: isSignupSuccess,
       isError: isSignupError,
       isLoading: isSignupLoading,
+      error: signupError,
     },
   ] = useSignupUserMutation();
 
@@ -57,6 +59,7 @@ export default function Signup() {
       isError: isOtpError,
       isLoading: isOtpLoading,
       data: otpData,
+      error: otpError,
     },
   ] = useVerifySignupOtpMutation();
 
@@ -108,16 +111,22 @@ export default function Signup() {
     if (isSignupSuccess) {
       toast.success("OTP sent to your email!");
       setShowOtpVerification(true);
+    } else if (isSignupError && signupError) {
+      const error = signupError as IAuthErrorResponse;
+      setErrorMessage(error.data?.message || error.data?.error);
     }
-  }, [isSignupSuccess]);
+  }, [isSignupSuccess, isSignupError, signupError]);
 
   useEffect(() => {
     if (isOtpSuccess && otpData) {
       saveToken(otpData, true);
       router.push("/onboarding");
+    } else if (isOtpError && otpError) {
+      const error = otpError as IAuthErrorResponse;
+      setErrorMessage(error.data?.message || error.data?.error);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOtpSuccess, otpData]);
+  }, [isOtpSuccess, otpData, isOtpError, otpError]);
 
   return (
     <div className="flex flex-col justify-center items-center min-h-full w-full">
@@ -164,8 +173,7 @@ export default function Signup() {
             }}
           />
           <div className="text-red-500 italic mt-3">
-            {(isSignupError || isOtpError) &&
-              `* Something went wrong. Please try again.`}
+            {(isSignupError || isOtpError) && errorMessage}
           </div>
         </div>
         <Checkbox

@@ -51,3 +51,10 @@ export interface IRefreshTokenResponse {
   message: string;
   accessToken: string;
 }
+
+export interface IAuthErrorResponse {
+  data: {
+    message: string;
+    error: string;
+  };
+}
