@@ -45,6 +45,63 @@ export const authApiSlice = createApi({
           return { url: "auth/signin/verify-otp", method: "POST", body };
         },
       }),
+
+      getGoogleSigninLink: builder.query<string, void>({
+        query: () => {
+          return {
+            url: `auth/google`,
+            method: "GET",
+          };
+        },
+        transformResponse: (response: { url: string }) => response.url,
+      }),
+
+      googleSignin: builder.query<IOtpResponse, string>({
+        query: (code) => {
+          return {
+            url: `auth/google/callback?code=${encodeURIComponent(code)}`,
+            method: "GET",
+          };
+        },
+      }),
+
+      getLinkedinSigninLink: builder.query<string, void>({
+        query: () => {
+          return {
+            url: `auth/linkedin`,
+            method: "GET",
+          };
+        },
+        transformResponse: (response: { url: string }) => response.url,
+      }),
+
+      linkedinSignin: builder.query<IOtpResponse, string>({
+        query: (code) => {
+          return {
+            url: `auth/linkedin/callback?code=${encodeURIComponent(code)}`,
+            method: "GET",
+          };
+        },
+      }),
+
+      getFacebookSigninLink: builder.query<string, void>({
+        query: () => {
+          return {
+            url: `auth/facebook`,
+            method: "GET",
+          };
+        },
+        transformResponse: (response: { url: string }) => response.url,
+      }),
+
+      facebookSignin: builder.query<IOtpResponse, string>({
+        query: (code) => {
+          return {
+            url: `auth/facebook/callback?code=${encodeURIComponent(code)}`,
+            method: "GET",
+          };
+        },
+      }),
     };
   },
 });
@@ -54,4 +111,10 @@ export const {
   useVerifySignupOtpMutation,
   useLoginUserMutation,
   useVerifyLoginOtpMutation,
+  useGetFacebookSigninLinkQuery,
+  useGoogleSigninQuery,
+  useGetGoogleSigninLinkQuery,
+  useLinkedinSigninQuery,
+  useFacebookSigninQuery,
+  useGetLinkedinSigninLinkQuery,
 } = authApiSlice;

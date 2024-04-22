@@ -20,7 +20,8 @@ export default function TokenProvider({
       !accessToken &&
       pathName != "/login" &&
       pathName != "/signup" &&
-      pathName != "/role"
+      pathName != "/role" &&
+      !pathName.startsWith("/oauth")
     ) {
       router.push("/login");
     }

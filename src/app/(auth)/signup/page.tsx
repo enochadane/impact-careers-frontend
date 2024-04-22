@@ -11,6 +11,9 @@ import InputField from "@/components/auth/InputField";
 import SocialButton from "@/components/auth/SocialButton";
 import VerifyOtpModal from "@/components/auth/VerifyOtpModal";
 import {
+  useGetFacebookSigninLinkQuery,
+  useGetGoogleSigninLinkQuery,
+  useGetLinkedinSigninLinkQuery,
   useSignupUserMutation,
   useVerifySignupOtpMutation,
 } from "@/store/auth/auth-api";
@@ -62,6 +65,10 @@ export default function Signup() {
       error: otpError,
     },
   ] = useVerifySignupOtpMutation();
+
+  const { data: googleSigninLink } = useGetGoogleSigninLinkQuery();
+  const { data: facebookSigninLink } = useGetFacebookSigninLinkQuery();
+  const { data: linkedinSigninLink } = useGetLinkedinSigninLinkQuery();
 
   const handleUserSignup = () => {
     signupUser({
@@ -210,9 +217,21 @@ export default function Signup() {
             verify={handleOptVerification}
           ></VerifyOtpModal>
 
-          <SocialButton icon={<GoogleIcon />} text="Continue with Google" />
-          <SocialButton icon={<LinkedInIcon />} text="Continue with LinkedIn" />
-          <SocialButton icon={<FacebookIcon />} text="Continue with Facebook" />
+          <SocialButton
+            icon={<GoogleIcon />}
+            text="Continue with Google"
+            url={googleSigninLink || ""}
+          />
+          <SocialButton
+            icon={<LinkedInIcon />}
+            text="Continue with LinkedIn"
+            url={linkedinSigninLink || ""}
+          />
+          <SocialButton
+            icon={<FacebookIcon />}
+            text="Continue with Facebook"
+            url={facebookSigninLink || ""}
+          />
         </div>
       </form>
       <div className="mt-6 text-gray-400">
