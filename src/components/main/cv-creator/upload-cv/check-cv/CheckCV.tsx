@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import Button from "@/components/common/Button";
-import { useAppDispatch } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   stepForward,
   stepBack,
@@ -19,6 +19,8 @@ import EditItemIcon from "../EditItemIcon";
 export default function CheckCV({ onFinish }: { onFinish: () => void }) {
   const dispatch = useAppDispatch();
 
+  const cvDetail = useAppSelector((state) => state.cvCreator.cvDetail);
+
   return (
     <div>
       <div className="space-y-6">
@@ -27,13 +29,15 @@ export default function CheckCV({ onFinish }: { onFinish: () => void }) {
         <div className="border-[1px] p-5 rounded-md space-y-5">
           <div className="space-y-2">
             <div className="flex justify-between font-medium text-lg">
-              Yeabsira Driba{" "}
+              {cvDetail.generalInfo.name}
               <EditItemIcon onClick={() => dispatch(setCurrentStep(0))} />
             </div>
-            <div className="text-gray-500">+1 1234 567 567</div>
-            <div className="text-gray-500">dryeab@gmail.com</div>
+            <div className="text-gray-500">{/* +1 1234 567 567 */}</div>
+            <div className="text-gray-500">{cvDetail.generalInfo.email}</div>
             <div className="text-gray-500">
-              USA, California, Sacramento 12234
+              {cvDetail.generalInfo.currentCity}{" "}
+              {cvDetail.generalInfo.currentRegion}{" "}
+              {cvDetail.generalInfo.currentCountry}
             </div>
             <div className="text-gray-500 flex gap-2">
               <svg
@@ -48,28 +52,11 @@ export default function CheckCV({ onFinish }: { onFinish: () => void }) {
                   fill="#A1A1AA"
                 />
               </svg>
-              https://www.linkedin.com/in/john-smith-07b875218/
+              https://www.linkedin.com/in/dryeab/
             </div>
             <div>
               <div className="text-lg">About you</div>
-              <div className="text-justify">
-                I am a passionate and versatile graphic designer with a keen eye
-                for visual aesthetics and a strong commitment to delivering
-                exceptional design solutions. With 4 years of experience in the
-                field, I have developed a deep understanding of the power of
-                visual communication and its impact on shaping brands and
-                captivating audiences. Throughout my career, I have honed my
-                skills in utilizing industry-standard design tools such as Adobe
-                Creative Suite, including Photoshop, Illustrator, and InDesign.
-                I possess a solid foundation in typography, color theory, and
-                layout composition, which allows me to create visually
-                compelling and cohesive designs. I take pride in my ability to
-                understand client requirements and translate them into
-                captivating visual concepts that effectively convey their brand
-                identity and messaging. I am adept at creating engaging designs
-                for various mediums, including print materials, digital
-                platforms, and social media
-              </div>
+              <div className="text-justify">{cvDetail.generalInfo.bio}</div>
             </div>
           </div>
         </div>
@@ -80,9 +67,9 @@ export default function CheckCV({ onFinish }: { onFinish: () => void }) {
             <EditItemIcon onClick={() => dispatch(setCurrentStep(1))} />
           </div>
           <div>
-            <ExperienceCard />
-            <ExperienceCard />
-            <ExperienceCard />
+            {cvDetail.workHistories.map((wh, index) => (
+              <ExperienceCard key={index} experience={wh} />
+            ))}
           </div>
         </div>
 
@@ -92,9 +79,9 @@ export default function CheckCV({ onFinish }: { onFinish: () => void }) {
             <EditItemIcon onClick={() => dispatch(setCurrentStep(2))} />
           </div>
           <div>
-            <EducationCard />
-            <EducationCard />
-            <EducationCard />
+            {cvDetail.educations.map((education, index) => (
+              <EducationCard key={index} education={education} />
+            ))}
           </div>
         </div>
 
@@ -103,9 +90,9 @@ export default function CheckCV({ onFinish }: { onFinish: () => void }) {
             Skills <EditItemIcon onClick={() => dispatch(setCurrentStep(3))} />
           </div>
           <div className="space-y-3">
-            <SkillCard />
-            <SkillCard />
-            <SkillCard />
+            {cvDetail.skills.map((skill, index) => (
+              <SkillCard key={index} skill={skill} />
+            ))}
           </div>
         </div>
 
@@ -115,9 +102,9 @@ export default function CheckCV({ onFinish }: { onFinish: () => void }) {
             <EditItemIcon onClick={() => dispatch(setCurrentStep(4))} />
           </div>
           <div>
-            <CertificationsCard />
-            <CertificationsCard />
-            <CertificationsCard />
+            {cvDetail.certifications.map((certification, index) => (
+              <CertificationsCard key={index} certification={certification} />
+            ))}
           </div>
         </div>
 
@@ -144,68 +131,62 @@ export default function CheckCV({ onFinish }: { onFinish: () => void }) {
   );
 }
 
-function ExperienceCard() {
+function ExperienceCard({ experience }: { experience: any }) {
   return (
     <div className="w-full p-6 my-6 border-2 rounded-md bg-[#FAFAFA]">
-      <div className="font-medium text-lg">Graphic Designer</div>
-
-      <div className="font-medium my-1">Microsoft - Full-time</div>
-      <div className="font-normal text-gray-600">Mar 2021 - Jan 2023</div>
-      <div className="mt-2">
-        Porem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate
-        libero et velit interdum, ac aliquet odio mattis. Class aptent taciti
-        sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-        Curabitur tempus urna at turpis condimentum lobortis. Ut commodo
-        efficitur neque.
-      </div>
-    </div>
-  );
-}
-
-function EducationCard() {
-  return (
-    <div className="w-full p-6 my-6 border-2 rounded-md bg-[#FAFAFA]">
-      <div className="font-medium text-lg">D&AD</div>
+      <div className="font-medium text-lg">{experience.jobTitle}</div>
 
       <div className="font-medium my-1">
-        Master’s degree · Graphic design · Grade 5
+        {experience.companyName} {" - "} {experience.employmentType}
       </div>
-      <div className="font-normal text-gray-600">May 2022 - May 2026</div>
-      <div className="mt-2">
-        Porem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate
-        libero et velit interdum, ac aliquet odio mattis. Class aptent taciti
-        sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-        Curabitur tempus urna at turpis condimentum lobortis. Ut commodo
-        efficitur neque.
+      <div className="font-normal text-gray-600">
+        {experience.startDate} {" - "}
+        {experience.endDate}
       </div>
+      <div className="mt-2">{experience.description}</div>
     </div>
   );
 }
 
-function CertificationsCard() {
+function EducationCard({ education }: { education: any }) {
   return (
     <div className="w-full p-6 my-6 border-2 rounded-md bg-[#FAFAFA]">
-      <div className="font-medium text-lg">
-        Artificial Intelligence on microsoft Azure
-      </div>
+      <div className="font-medium text-lg">{education.school}</div>
 
-      <div className="font-medium my-1">Coursera · AR22073IT</div>
-      <div className="font-normal text-gray-600">May 2022 - May 2026</div>
-      <div className="mt-2">https://www.linkedin.com/in/07b875218</div>
+      <div className="font-medium my-1">
+        {education.degree} degree - {education.fieldOfStudy}
+      </div>
+      <div className="font-normal text-gray-600">
+        {education.startDate} {" - "}
+        {education.endDate}
+      </div>
+      <div className="mt-2">{education.description}</div>
     </div>
   );
 }
 
-function SkillCard() {
+function CertificationsCard({ certification }: { certification: any }) {
+  return (
+    <div className="w-full p-6 my-6 border-2 rounded-md bg-[#FAFAFA]">
+      <div className="font-medium text-lg">{certification.title}</div>
+
+      <div className="font-medium my-1">
+        {certification.issuingOrganization} {" - "} {certification.credentialId}
+      </div>
+      <div className="font-normal text-gray-600">
+        {" "}
+        {certification.issueDate} {" - "}
+        {certification.expirationDate}
+      </div>
+      <div className="mt-2">{certification.credentialUrl}</div>
+    </div>
+  );
+}
+
+function SkillCard({ skill }: { skill: string }) {
   return (
     <div className="border-[1px] py-3 px-4 rounded-md flex justify-between items-center">
-      <div>
-        Porem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate
-        libero et velit interdum, ac aliquet odio mattis. Class aptent taciti
-        sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-        Curabitur tempus urna at turpis condimentum lobortis. Ut commodo
-        efficitur neque.
-      </div>
+      <div>{skill}</div>
       <EditItemIcon onClick={() => {}} />
     </div>
   );

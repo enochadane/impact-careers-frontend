@@ -9,11 +9,17 @@ import {
 import { useEffect, useState } from "react";
 
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { setCVDetail } from "@/store/main/cv-creator/cv-creator-slice";
 
 export default function Location() {
-  const [country, setCountry] = useState("Ethiopia");
-  const [region, setRegion] = useState("Addis Ababa");
-  const [city, setCity] = useState("Addis Ababa");
+  const dispatch = useAppDispatch();
+
+  // const [country, setCountry] = useState("Ethiopia");
+  // const [region, setRegion] = useState("Addis Ababa");
+  // const [city, setCity] = useState("Addis Ababa");
+
+  const cvDetail = useAppSelector((state) => state.cvCreator.cvDetail);
 
   const [countryOptions, setCountryOptions] = useState<ICountry[]>([]);
   const [regionOptions, setRegionOptions] = useState<IState[]>([]);
@@ -38,16 +44,27 @@ export default function Location() {
   }, []);
 
   useEffect(() => {
-    setRegionOptions(State.getStatesOfCountry(getCountryCode(country)));
+    setRegionOptions(
+      State.getStatesOfCountry(
+        getCountryCode(cvDetail.generalInfo.currentCountry)
+      )
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [country, countryOptions]);
+  }, [cvDetail.generalInfo.currentCountry, countryOptions]);
 
   useEffect(() => {
     setCityOptions(
-      City.getCitiesOfState(getCountryCode(country), getStateCode(region))
+      City.getCitiesOfState(
+        getCountryCode(cvDetail.generalInfo.currentCountry),
+        getStateCode(cvDetail.generalInfo.currentRegion)
+      )
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [country, region, regionOptions]);
+  }, [
+    cvDetail.generalInfo.currentCountry,
+    cvDetail.generalInfo.currentRegion,
+    regionOptions,
+  ]);
 
   return (
     <div className="space-y-3">
@@ -57,13 +74,18 @@ export default function Location() {
           <div>Country</div>
           <SearchWithDropdown
             placeholder="Select country"
-            selectedValue={country}
-            onChoose={(newCountry: string) => {
-              setCountry(newCountry);
-              if (newCountry != country) {
-                setRegion(""), setCity("");
-              }
-            }}
+            selectedValue={cvDetail.generalInfo.currentCountry}
+            onChoose={(newCountry: string) =>
+              dispatch(
+                setCVDetail({
+                  ...cvDetail,
+                  generalInfo: {
+                    ...cvDetail.generalInfo,
+                    currentCountry: newCountry,
+                  },
+                })
+              )
+            }
             options={countryOptions.map((country) => country.name)}
           />
         </div>
@@ -72,13 +94,18 @@ export default function Location() {
           <div>Region</div>
           <SearchWithDropdown
             placeholder="Select region"
-            selectedValue={region}
-            onChoose={(newRegion: string) => {
-              setRegion(newRegion);
-              if (newRegion != region) {
-                setCity("");
-              }
-            }}
+            selectedValue={cvDetail.generalInfo.currentRegion}
+            onChoose={(newRegion: string) =>
+              dispatch(
+                setCVDetail({
+                  ...cvDetail,
+                  generalInfo: {
+                    ...cvDetail.generalInfo,
+                    currentRegion: newRegion,
+                  },
+                })
+              )
+            }
             options={regionOptions.map((region) => region.name)}
           />
         </div>
@@ -87,8 +114,18 @@ export default function Location() {
           <div>City</div>
           <SearchWithDropdown
             placeholder="Select city"
-            selectedValue={city}
-            onChoose={(newCity: string) => setCity(newCity)}
+            selectedValue={cvDetail.generalInfo.currentCity}
+            onChoose={(newCity: string) =>
+              dispatch(
+                setCVDetail({
+                  ...cvDetail,
+                  generalInfo: {
+                    ...cvDetail.generalInfo,
+                    currentCity: newCity,
+                  },
+                })
+              )
+            }
             options={cityOptions.map((city) => city.name)}
           />
         </div>

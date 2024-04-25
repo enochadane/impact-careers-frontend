@@ -1,10 +1,15 @@
 import { useState } from "react";
 
 import Input from "@/components/common/Input";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { setCVDetail } from "@/store/main/cv-creator/cv-creator-slice";
 
 export default function Name() {
-  const [firstName, setFirstName] = useState("Yeabsira");
-  const [lastName, setLastName] = useState("Driba");
+  const dispatch = useAppDispatch();
+
+  const cvDetail = useAppSelector((state) => state.cvCreator.cvDetail);
+
+  const [firstName, lastName] = cvDetail.generalInfo.name.split(" ");
 
   return (
     <div className="space-y-3">
@@ -15,7 +20,17 @@ export default function Name() {
           <Input
             placeholder="Enter your first name"
             value={firstName}
-            onChange={(event) => setFirstName(event.target.value)}
+            onChange={(event) =>
+              dispatch(
+                setCVDetail({
+                  ...cvDetail,
+                  generalInfo: {
+                    ...cvDetail.generalInfo,
+                    name: event.target.value + " " + (lastName || ""),
+                  },
+                })
+              )
+            }
           />
         </div>
 
@@ -24,7 +39,17 @@ export default function Name() {
           <Input
             placeholder="Enter your last name"
             value={lastName}
-            onChange={(event) => setLastName(event.target.value)}
+            onChange={(event) =>
+              dispatch(
+                setCVDetail({
+                  ...cvDetail,
+                  generalInfo: {
+                    ...cvDetail.generalInfo,
+                    name: (firstName || "") + " " + event.target.value,
+                  },
+                })
+              )
+            }
           />
         </div>
       </div>

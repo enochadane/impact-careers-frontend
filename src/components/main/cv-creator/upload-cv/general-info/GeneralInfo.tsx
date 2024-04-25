@@ -1,8 +1,16 @@
+import { useEffect, useState } from "react";
 import { SyncLoader } from "react-spinners";
 
 import COLORS from "@/constants/colors";
-import { useAppDispatch } from "@/store/hooks";
-import { stepForward } from "@/store/main/cv-creator/cv-creator-slice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  useEditResumeMutation,
+  useGetResumeQuery,
+} from "@/store/main/cv-creator/cv-creator-api";
+import {
+  setCVDetail,
+  stepForward,
+} from "@/store/main/cv-creator/cv-creator-slice";
 
 import NavigationButtons from "../NavigationButtons";
 import About from "./About";
@@ -12,6 +20,20 @@ import Name from "./Name";
 
 export default function GeneralInfo() {
   const dispatch = useAppDispatch();
+
+  const cvDetailId = useAppSelector((state) => state.cvCreator.cvDetailId);
+  const cvDetail = useAppSelector((state) => state.cvCreator.cvDetail);
+
+  const { data: resumeDetail, isSuccess: isResumeDetailSuccess } =
+    useGetResumeQuery(cvDetailId);
+
+  const [editResume, { isSuccess, isError }] = useEditResumeMutation();
+
+  useEffect(() => {
+    if (isResumeDetailSuccess && resumeDetail) {
+      dispatch(setCVDetail(resumeDetail));
+    }
+  }, [isResumeDetailSuccess, resumeDetail]);
 
   return (
     <div className="space-y-10">
@@ -35,7 +57,10 @@ export default function GeneralInfo() {
         isInProgress={false}
         hideBackButton={true}
         disableNextButton={false}
-        onNextClick={() => dispatch(stepForward())}
+        onNextClick={() => {
+          dispatch(stepForward());
+          editResume({ resumeId: cvDetailId, body: cvDetail });
+        }}
       />
     </div>
   );

@@ -7,21 +7,14 @@ import { PropagateLoader } from "react-spinners";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
+  setCVDetail,
   stepBack,
   stepForward,
 } from "@/store/main/cv-creator/cv-creator-slice";
-// import {
-//   useGetSkillsOptionsQuery,
-//   useGetSkillsQuery,
-//   useUpdateSkillsMutation,
-// } from "@/store/onboarding/skills/skills-api";
-import {
-  addSkill,
-  removeSkill,
-  setSkills,
-} from "@/store/main/cv-creator/skills/skills-slice";
-import { ISkillsOption } from "@/types/onboarding/skills";
 
+import { ISkillsOption } from "@/types/onboarding/skills";
+import toggleValueInArray from "@/utils/toggleValueInArray";
+import { useEditResumeMutation } from "@/store/main/cv-creator/cv-creator-api";
 import AddItemIcon from "../AddItemIcon";
 import NavigationButtons from "../NavigationButtons";
 import EditItemIcon from "../EditItemIcon";
@@ -43,58 +36,23 @@ export default function Skills() {
 
   const [currentSkill, setCurrentSkill] = useState("");
 
-  const skills = useAppSelector((state) => state.cvSkills.skills);
-  const [disableNextButton, setDisableNextButton] = useState<boolean>(true);
   const [skillsOptions, setSkillsOptions] = useState<ISkillsOption[]>([]);
 
-  // const {
-  //   data: skillsOptionsData,
-  //   isSuccess: skillsOptionsDataLoadedSuccessfully,
-  // } = useGetSkillsOptionsQuery();
+  const cvDetail = useAppSelector((state) => state.cvCreator.cvDetail);
+  const cvDetailId = useAppSelector((state) => state.cvCreator.cvDetailId);
 
-  // const {
-  //   data: skillsData,
-  //   isSuccess: skillsDataLoadedSuccessfully,
-  //   isLoading: isSkillsDataLoading,
-  // } = useGetSkillsQuery();
-
-  // const [
-  //   updateSkills,
-  //   {
-  //     isSuccess: isSkillsUpdateSuccess,
-  //     isError: isSkillsUpdateFail,
-  //     isLoading: isUpdating,
-  //   },
-  // ] = useUpdateSkillsMutation();
-
-  // useEffect(() => {
-  //   if (isSkillsUpdateSuccess) {
-  //     toast.success("Saved successfully!");
-  //     dispatch(stepForward());
-  //   }
-  //   if (isSkillsUpdateFail) {
-  //     toast.error("Error saving your data!");
-  //   }
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [isSkillsUpdateFail, isSkillsUpdateSuccess]);
-
-  // useEffect(() => {
-  //   if (skillsDataLoadedSuccessfully) {
-  //     const data = skillsData.skills.map((skill) => skill.name);
-  //     dispatch(setSkills(data));
-  //   }
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [skillsData, skillsDataLoadedSuccessfully]);
-
-  // useEffect(() => {
-  //   if (skillsOptionsDataLoadedSuccessfully) {
-  //     setSkillsOptions(skillsOptionsData.skills);
-  //   }
-  // }, [skillsOptionsData, skillsOptionsDataLoadedSuccessfully]);
+  const [editResume, { isSuccess, isError, isLoading }] =
+    useEditResumeMutation();
 
   useEffect(() => {
-    setDisableNextButton(skills.length == 0);
-  }, [skills]);
+    if (isSuccess) {
+      toast.success("Successful!");
+      dispatch(stepForward());
+    }
+    if (isError) {
+      toast.error("An error occured!");
+    }
+  }, [isSuccess, isError]);
 
   return (
     <div className="w-full h-full overflow-hidden flex flex-col">
@@ -110,7 +68,12 @@ export default function Skills() {
             />
             <AddItemIcon
               onClick={() => {
-                dispatch(addSkill(currentSkill));
+                dispatch(
+                  setCVDetail({
+                    ...cvDetail,
+                    skills: toggleValueInArray(cvDetail.skills, currentSkill),
+                  })
+                );
                 setCurrentSkill("");
               }}
             />
@@ -119,7 +82,7 @@ export default function Skills() {
 
         {/* The skills */}
         <div className="space-y-3">
-          {skills.map((skill, index) => (
+          {cvDetail.skills.map((skill, index) => (
             <SkillCard text={skill} key={index} />
           ))}
         </div>
@@ -131,7 +94,12 @@ export default function Skills() {
               <SuggestedSkill
                 text={skill}
                 onClick={() => {
-                  dispatch(addSkill(skill));
+                  dispatch(
+                    setCVDetail({
+                      ...cvDetail,
+                      skills: toggleValueInArray(cvDetail.skills, skill),
+                    })
+                  );
                 }}
                 key={index}
               />
@@ -141,19 +109,13 @@ export default function Skills() {
       </div>
       <div className="flex-none">
         <NavigationButtons
-          isInProgress={false}
+          isInProgress={isLoading}
           hideBackButton={false}
-          disableNextButton={disableNextButton}
+          disableNextButton={false}
           onBackClick={() => dispatch(stepBack())}
           onNextClick={() => {
-            dispatch(stepForward())
-            // const data = {
-            //   skillIds: skills.map(
-            //     (name) =>
-            //       skillsOptions.filter((option) => option.name == name)[0].id
-            //   ),
-            // };
-            // updateSkills(data);
+            editResume({ resumeId: cvDetailId, body: cvDetail });
+            dispatch(stepForward());
           }}
         />
       </div>
@@ -178,7 +140,10 @@ function SuggestedSkill({
   onClick: () => void;
 }) {
   return (
-    <div className="flex gap-3 items-center border-[1px] rounded-md px-4 py-3 hover:border-primary-500 cursor-pointer" onClick={onClick}>
+    <div
+      className="flex gap-3 items-center border-[1px] rounded-md px-4 py-3 hover:border-primary-500 cursor-pointer"
+      onClick={onClick}
+    >
       <div>
         <svg
           width="12"

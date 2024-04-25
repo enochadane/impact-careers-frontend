@@ -2,27 +2,25 @@
 
 import { PropagateLoader } from "react-spinners";
 
-import ProgressIndicator from "@/components/onboarding/ProgressIndicator";
+// import ProgressIndicator from "@/components/onboarding/ProgressIndicator";
+import ProgressIndicator from "./ProgressIndicator";
 import COLORS from "@/constants/colors";
 import { useAppSelector } from "@/store/hooks";
 import NextButtonSvgIcon from "@public/images/main/cv-creator/next-button.svg";
 
-// import Certifications from "./certifications/Certifications";
+import Certifications from "./certifications/Certifications";
 import CheckCV from "./check-cv/CheckCV";
-// import Education from "./education/Education";
+import Education from "./education/Education";
 import GeneralInfo from "./general-info/GeneralInfo";
 import Skills from "./skills/Skills";
-// import WorkHistory from "./work-history/WorkHistory";
+import WorkHistory from "./work-history/WorkHistory";
 
 const Steps = [
   GeneralInfo,
-  // WorkHistory,
-  () => <></>,
-  // Education,
-  () => <></>,
+  WorkHistory,
+  Education,
   Skills,
-  // Certifications,
-  () => <></>,
+  Certifications,
   CheckCV,
 ];
 

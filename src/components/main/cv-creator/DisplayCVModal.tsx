@@ -5,11 +5,11 @@ import { Document, Page, pdfjs } from "react-pdf";
 import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
 import { cn } from "@/utils/cn";
-import { IEnhancedResume } from "@/store/main/cv-creator/cv-creator-api";
+import { IResume } from "@/store/main/cv-creator/cv-creator-api";
 import { useEffect } from "react";
 
 interface DisplayCVModalProps extends ModalProps {
-  resume: IEnhancedResume;
+  resume: IResume;
 }
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
@@ -38,7 +38,7 @@ const Wrapped = ({
   resume,
   setOpen,
 }: {
-  resume: IEnhancedResume;
+  resume: IResume;
   setOpen: (x: boolean) => void;
 }) => {
   return (

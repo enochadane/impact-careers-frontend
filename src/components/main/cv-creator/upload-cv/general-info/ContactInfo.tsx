@@ -8,14 +8,18 @@ import { cn } from "@/utils/cn";
 import { allCountries } from "@/utils/country";
 import { Popover, Transition } from "@headlessui/react";
 import DropdownSvgIcon from "@public/images/main/profile/dropdown.svg";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { setCVDetail } from "@/store/main/cv-creator/cv-creator-slice";
 
 export default function ContactInfo() {
+  const dispatch = useAppDispatch();
+
+  const cvDetail = useAppSelector((state) => state.cvCreator.cvDetail);
+
   const [country, setCountry] = useState("US");
-  const [phoneNumber, setPhoneNumber] = useState("+1 123 456 789");
-  const [email, setEmail] = useState("dryeab@gmail.com");
-  const [linkedinUrl, setLinkedinUrl] = useState(
-    "https://linkedin.com/in/myurl"
-  );
+  const [phoneNumber, setPhoneNumber] = useState("");
+
+  const [linkedinUrl, setLinkedinUrl] = useState("");
 
   return (
     <div className="space-y-3">
@@ -42,9 +46,19 @@ export default function ContactInfo() {
             <div>
               <Input
                 placeholder="Enter your email"
-                value={email}
+                value={cvDetail.generalInfo.email}
                 type="email"
-                onChange={(event) => setEmail(event.target.value)}
+                onChange={(event) =>
+                  dispatch(
+                    setCVDetail({
+                      ...cvDetail,
+                      generalInfo: {
+                        ...cvDetail.generalInfo,
+                        email: event.target.value,
+                      },
+                    })
+                  )
+                }
               />
             </div>
           </div>

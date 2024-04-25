@@ -1,45 +1,64 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import ReactPaginate from "react-paginate";
 import { SyncLoader } from "react-spinners";
+
 import CVItem from "@/components/main/cv-creator/CVItem";
+import DisplayCVModal from "@/components/main/cv-creator/DisplayCVModal";
 import Search from "@/components/main/cv-creator/Search";
 import UploadCV from "@/components/main/cv-creator/upload-cv/UploadCV";
 import UploadCVButton from "@/components/main/cv-creator/UploadCVButton";
-import UploadCVModal from "@/components/main/cv-creator/UploadCVModal";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  useGenerateResumeMutation,
+  useGetAllResumesQuery,
+  useGetResumeQuery,
+} from "@/store/main/cv-creator/cv-creator-api";
+import { setCVDetailId } from "@/store/main/cv-creator/cv-creator-slice";
+import { IResume } from "@/types/main/cv-creator";
 import NextLabelSvgIcon from "@public/images/main/jobs/nextLabel.svg";
 import PreviousLabelSvgIcon from "@public/images/main/jobs/previousLabel.svg";
-import {
-  IEnhancedResume,
-  useGetAllEnhancedResumesQuery,
-} from "@/store/main/cv-creator/cv-creator-api";
-import DisplayCVModal from "@/components/main/cv-creator/DisplayCVModal";
-import { PropagateLoader } from "react-spinners";
 
 export default function CVCreator() {
+  const dispatch = useAppDispatch();
+
   const [displayUploadCV, setDisplayUploadCV] = useState(false);
   const [showUploadCVStep, setShowUploadCVStep] = useState(false);
   const [showDisplayCVModal, setShowDisplayCVModal] = useState(false);
-  const [displayCV, setDisplayCV] = useState<IEnhancedResume>();
+  const [displayCV, setDisplayCV] = useState<IResume>();
 
-  const { data: enhanceResumes } = useGetAllEnhancedResumesQuery();
+  const { data: allResumes } = useGetAllResumesQuery();
 
+  const [
+    generateResume,
+    { isSuccess: isGenerateResumeSuccess, isLoading: isGenerateResumeLoading },
+  ] = useGenerateResumeMutation();
+
+  useEffect(() => {
+    if (isGenerateResumeSuccess) {
+      toast.success("CV generated successfully!");
+    }
+  }, [isGenerateResumeSuccess]);
+
+  console.log("resujes", allResumes);
+  
   return (
     <>
-      <DisplayCVModal
+      {/* <DisplayCVModal
         open={showDisplayCVModal && displayCV != undefined}
         setOpen={setShowDisplayCVModal}
         resume={displayCV!}
-      />
-      <UploadCVModal
+      /> */}
+      {/* <UploadCVModal
         open={displayUploadCV}
         setOpen={setDisplayUploadCV}
         onCheckCV={() => {
           // setShowUploadCVStep(true);
           setDisplayUploadCV(false);
         }}
-      />
+      /> */}
 
       <div className="px-5 md:px-10 mt-5">
         {showUploadCVStep ? (
@@ -48,17 +67,19 @@ export default function CVCreator() {
           <div className="space-y-5">
             <div className="flex flex-col md:flex-row gap-5 justify-between">
               <div className="text-2xl font-semibold">CV Creator</div>
-              <UploadCVButton onClick={() => setDisplayUploadCV(true)} />
+              <UploadCVButton
+                loading={isGenerateResumeLoading}
+                onClick={() => generateResume()}
+              />
             </div>
             <Search />
             <div className="space-y-5">
-              {enhanceResumes ? (
-                enhanceResumes.map((resume, index) => (
+              {allResumes ? (
+                allResumes.map((resume, index) => (
                   <CVItem
                     onClick={() => {
-                      // setShowUploadCVStep(true);
-                      setShowDisplayCVModal(true);
-                      setDisplayCV(resume);
+                      dispatch(setCVDetailId(resume.id));
+                      setShowUploadCVStep(true);
                     }}
                     resume={{ ...resume, id: `${index + 1}` }}
                     key={index}
@@ -69,20 +90,6 @@ export default function CVCreator() {
                   <SyncLoader color="#4ac55e" />
                 </div>
               )}
-
-              {/* <CVItem onClick={() => setShowUploadCVStep(true)} />
-              <CVItem onClick={() => setShowUploadCVStep(true)} />
-              <CVItem onClick={() => setShowUploadCVStep(true)} />
-              <CVItem
-                inprogress={true}
-                onClick={() => setShowUploadCVStep(true)}
-              />
-              <CVItem onClick={() => setShowUploadCVStep(true)} />
-              <CVItem
-                inprogress={true}
-                onClick={() => setShowUploadCVStep(true)}
-              />
-              <CVItem onClick={() => setShowUploadCVStep(true)} /> */}
             </div>
             {/* <div className="w-fit mt-20 mx-auto">
               <ReactPaginate

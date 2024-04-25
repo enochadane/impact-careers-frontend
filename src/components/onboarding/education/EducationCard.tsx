@@ -5,7 +5,7 @@ export default function EducationCard({
   education,
   onEdit,
 }: {
-  education: IEducation;
+  education: any;
   onEdit: () => void;
 }) {
   return (
@@ -20,8 +20,8 @@ export default function EducationCard({
         {education.degree} degree - {education.fieldOfStudy}
       </div>
       <div className="font-normal text-gray-600">
-        {education.startDate.month} {education.startDate.year} {" - "}
-        {education.endDate.month} {education.endDate.year}
+        {education.startDate} {" - "}
+        {education.endDate}
       </div>
       <div className="mt-2">{education.description}</div>
     </div>

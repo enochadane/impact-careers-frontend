@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-import { IEnhancedResume } from "@/store/main/cv-creator/cv-creator-api";
+import { IResume } from "@/types/main/cv-creator";
 import { cn } from "@/utils/cn";
 import { Popover, Transition } from "@headlessui/react";
 import CompletedCVSvgIcon from "@public/images/main/cv-creator/completed-cv.svg";
@@ -12,7 +12,7 @@ export default function CVItem({
   inprogress = false,
   resume,
 }: {
-  resume: IEnhancedResume;
+  resume: IResume;
   inprogress?: boolean;
   onClick: () => void;
 }) {
