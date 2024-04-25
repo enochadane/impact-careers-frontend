@@ -6,7 +6,7 @@ import ReactPaginate from "react-paginate";
 import { SyncLoader } from "react-spinners";
 
 import CVItem from "@/components/main/cv-creator/CVItem";
-import DisplayCVModal from "@/components/main/cv-creator/DisplayCVModal";
+// import DisplayCVModal from "@/components/main/cv-creator/DisplayCVModal";
 import Search from "@/components/main/cv-creator/Search";
 import UploadCV from "@/components/main/cv-creator/upload-cv/UploadCV";
 import UploadCVButton from "@/components/main/cv-creator/UploadCVButton";
