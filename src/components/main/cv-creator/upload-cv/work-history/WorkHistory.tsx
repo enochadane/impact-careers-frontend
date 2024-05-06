@@ -1,39 +1,36 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { PropagateLoader } from "react-spinners";
+import { useEffect, useState } from 'react';
+import { PropagateLoader } from 'react-spinners';
 
-import Button from "@/components/common/Button";
-import COLORS from "@/constants/colors";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import Button from '@/components/common/Button';
+import COLORS from '@/constants/colors';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   stepBack,
   stepForward,
-} from "@/store/main/cv-creator/cv-creator-slice";
+} from '@/store/main/cv-creator/cv-creator-slice';
 // import { useGetAllExperiencesQuery } from "@/store/onboarding/work-history/work-history-api";
-import IWorkExperience, {
-  
-} from "@/types/onboarding/work-history";
-import { dateToMonthYearFormat } from "@/utils/date-utils";
-import AddIconSvg from "@public/images/onboarding/add-icon.svg";
-import Background from "@public/images/onboarding/work-history-background.svg";
+import IWorkExperience from '@/types/onboarding/work-history';
+import { dateToMonthYearFormat } from '@/utils/date-utils';
+import AddIconSvg from '@public/images/onboarding/add-icon.svg';
+import Background from '@public/images/onboarding/work-history-background.svg';
 
-import AddItemIcon from "../AddItemIcon";
-import NavigationButtons from "../NavigationButtons";
+import AddItemIcon from '../AddItemIcon';
+import NavigationButtons from '../NavigationButtons';
 // import DeleteExperienceModal from "./DeleteExperienceModal";
-import ExperienceCard from "./ExperienceCard";
-import ExperienceModal from "./ExperienceModal";
-
+import ExperienceCard from './ExperienceCard';
+import ExperienceModal from './ExperienceModal';
 
 const emptyWorkExperience = {
-  jobTitle: "",
-  companyName: "",
-  industry: "",
-  employmentType: "",
-  locationType: "",
-  startDate: "",
-  endDate: "",
-  description: "",
+  jobTitle: '',
+  companyName: '',
+  industry: '',
+  employmentType: '',
+  locationType: '',
+  startDate: '',
+  endDate: '',
+  description: '',
 };
 
 export default function WorkHistory() {
@@ -41,9 +38,8 @@ export default function WorkHistory() {
 
   const [showExperienceModal, setShowExperienceModal] = useState(false);
   const [isExperienceModalEditing, setIsExperienceModalEditing] = useState(-1); // set the index
-  const [modalExperience, setModalExperience] = useState<any>(
-    emptyWorkExperience
-  );
+  const [modalExperience, setModalExperience] =
+    useState<any>(emptyWorkExperience);
   const [showDeleteExperienceModal, setShowDeleteExperienceModal] =
     useState(false);
 
@@ -65,11 +61,9 @@ export default function WorkHistory() {
     setShowExperienceModal(true);
   };
 
-  console.log("Detail is ", cvDetail);
-
   return (
-    <div className="h-full overflow-hidden flex flex-col">
-      <div className="flex-1 flex flex-col overflow-hidden">
+    <div className='h-full overflow-hidden flex flex-col'>
+      <div className='flex-1 flex flex-col overflow-hidden'>
         {/* <DeleteExperienceModal
           open={showDeleteModal}
           setOpen={(value: boolean) =>
@@ -84,8 +78,8 @@ export default function WorkHistory() {
           editingIndex={isExperienceModalEditing}
           onDelete={() => {}}
         />
-        <div className="flex-none w-full flex justify-between pb-2">
-          <div className="text-xl font-medium">Work History</div>
+        <div className='flex-none w-full flex justify-between pb-2'>
+          <div className='text-xl font-medium'>Work History</div>
           <div>
             <AddItemIcon onClick={() => handleAddExperience()} />
           </div>
@@ -93,13 +87,13 @@ export default function WorkHistory() {
 
         {/* Experiences */}
         {false ? (
-          <div className="mt-5 h-full flex items-center justify-center text-xl">
+          <div className='mt-5 h-full flex items-center justify-center text-xl'>
             <PropagateLoader size={15} color={COLORS.primary[500]} />
           </div>
         ) : (
           <>
             {cvDetail.workHistories.length > 0 ? (
-              <div className="flex-1 overflow-y-scroll pr-2">
+              <div className='flex-1 overflow-y-scroll pr-2'>
                 {cvDetail.workHistories.map(
                   (experience: any, index: number) => (
                     <ExperienceCard
@@ -111,19 +105,19 @@ export default function WorkHistory() {
                 )}
               </div>
             ) : (
-              <div className="w-full flex-1 overflow-y-scroll flex flex-col items-center justify-center">
-                <div className="">
-                  <Background className="w-full" />
+              <div className='w-full flex-1 overflow-y-scroll flex flex-col items-center justify-center'>
+                <div className=''>
+                  <Background className='w-full' />
                 </div>
-                <div className="font-light text-gray-600 text-lg tracking-wide text-center">
+                <div className='font-light text-gray-600 text-lg tracking-wide text-center'>
                   Please add upto 10 experiences
                 </div>
                 <div>
                   <Button
-                    className={`mt-3 font-semibold text-md py-3 px-14 ${"bg-primary-700 text-white hover:bg-primary-500"} w-full`}
+                    className={`mt-3 font-semibold text-md py-3 px-14 ${'bg-primary-700 text-white hover:bg-primary-500'} w-full`}
                     onClick={() => handleAddExperience()}
                   >
-                    <div className="flex gap-3 items-center justify-center">
+                    <div className='flex gap-3 items-center justify-center'>
                       <span>Add Experience</span>
                       <AddIconSvg />
                     </div>
@@ -134,7 +128,7 @@ export default function WorkHistory() {
           </>
         )}
       </div>
-      <div className="flex-none">
+      <div className='flex-none'>
         <NavigationButtons
           isInProgress={false}
           hideBackButton={false}

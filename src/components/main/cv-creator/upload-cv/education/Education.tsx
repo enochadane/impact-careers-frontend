@@ -1,32 +1,32 @@
-"use client";
-import { useEffect, useState } from "react";
-import { PropagateLoader } from "react-spinners";
+'use client';
+import { useEffect, useState } from 'react';
+import { PropagateLoader } from 'react-spinners';
 
-import Button from "@/components/common/Button";
-import COLORS from "@/constants/colors";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import Button from '@/components/common/Button';
+import COLORS from '@/constants/colors';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   stepBack,
   stepForward,
-} from "@/store/main/cv-creator/cv-creator-slice";
-import IEducation from "@/types/onboarding/education";
-import { dateToMonthYearFormat } from "@/utils/date-utils";
-import AddIconSvg from "@public/images/onboarding/add-icon.svg";
-import Background from "@public/images/onboarding/education-background.svg";
+} from '@/store/main/cv-creator/cv-creator-slice';
+import IEducation from '@/types/onboarding/education';
+import { dateToMonthYearFormat } from '@/utils/date-utils';
+import AddIconSvg from '@public/images/onboarding/add-icon.svg';
+import Background from '@public/images/onboarding/education-background.svg';
 
-import AddItemIcon from "../AddItemIcon";
-import NavigationButtons from "../NavigationButtons";
+import AddItemIcon from '../AddItemIcon';
+import NavigationButtons from '../NavigationButtons';
 // import DeleteEducationModal from "./DeleteEducationModal";
-import EducationCard from "./EducationCard";
-import EducationModal from "./EducationModal";
+import EducationCard from './EducationCard';
+import EducationModal from './EducationModal';
 
 const emptyEducation = {
-  school: "",
-  degree: "",
-  fieldOfStudy: "",
-  startDate: "",
-  endDate: "",
-  description: "",
+  school: '',
+  degree: '',
+  fieldOfStudy: '',
+  startDate: '',
+  endDate: '',
+  description: '',
 };
 
 export default function Education() {
@@ -53,8 +53,8 @@ export default function Education() {
   };
 
   return (
-    <div className="h-full overflow-hidden flex flex-col">
-      <div className="flex-1 flex flex-col overflow-hidden">
+    <div className='h-full overflow-hidden flex flex-col'>
+      <div className='flex-1 flex flex-col overflow-hidden'>
         {/* <DeleteEducationModal
           open={showDeleteModal}
           setOpen={(value: boolean) =>
@@ -69,8 +69,8 @@ export default function Education() {
           editingIndex={isEducationModalEditing}
           onDelete={() => {}}
         />
-        <div className="flex-none w-full flex justify-between pb-2">
-          <div className="text-xl font-medium">Education Info</div>
+        <div className='flex-none w-full flex justify-between pb-2'>
+          <div className='text-xl font-medium'>Education Info</div>
           <div>
             <AddItemIcon onClick={() => handleAddEducation()} />
           </div>
@@ -78,13 +78,13 @@ export default function Education() {
 
         {/* Educations */}
         {false ? (
-          <div className="mt-5 h-full flex items-center justify-center text-xl">
+          <div className='mt-5 h-full flex items-center justify-center text-xl'>
             <PropagateLoader size={15} color={COLORS.primary[500]} />
           </div>
         ) : (
           <>
             {cvDetail.educations.length > 0 ? (
-              <div className="flex-1 overflow-y-scroll pr-2">
+              <div className='flex-1 overflow-y-scroll pr-2'>
                 {cvDetail.educations.map((education: any, index: number) => (
                   <EducationCard
                     education={education}
@@ -94,19 +94,19 @@ export default function Education() {
                 ))}
               </div>
             ) : (
-              <div className="w-full flex-1 flex flex-col items-center justify-center">
+              <div className='w-full flex-1 flex flex-col items-center justify-center'>
                 <div>
-                  <Background className="w-full" />
+                  <Background className='w-full' />
                 </div>
-                <div className="font-light text-gray-600 text-lg tracking-wide text-center">
+                <div className='font-light text-gray-600 text-lg tracking-wide text-center'>
                   Please add up to 10 education information
                 </div>
                 <div>
                   <Button
-                    className={`mt-3 font-semibold text-md py-3 px-14 ${"bg-primary-700 text-white hover:bg-primary-500"} w-full`}
+                    className={`mt-3 font-semibold text-md py-3 px-14 ${'bg-primary-700 text-white hover:bg-primary-500'} w-full`}
                     onClick={() => handleAddEducation()}
                   >
-                    <div className="flex gap-3 items-center justify-center">
+                    <div className='flex gap-3 items-center justify-center'>
                       <span>Add Education</span>
                       <AddIconSvg />
                     </div>
@@ -117,7 +117,7 @@ export default function Education() {
           </>
         )}
       </div>
-      <div className="flex-none">
+      <div className='flex-none'>
         <NavigationButtons
           isInProgress={false}
           hideBackButton={false}
