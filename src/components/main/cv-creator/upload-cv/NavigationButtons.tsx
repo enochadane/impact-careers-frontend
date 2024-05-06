@@ -26,7 +26,7 @@ export default function NavigationButtons({
       <Button
         className={cn(
           "font-semibold text-md outline-none text-primary-900 ",
-          hideBackButton && "invisible"
+          hideBackButton && "invisible",
         )}
         onClick={onBackClick}
       >
@@ -38,7 +38,7 @@ export default function NavigationButtons({
           "font-semibold text-md h-[50px] min-w-[190px]",
           disableNextButton
             ? "bg-gray-100 text-gray-400 outline-none cursor-not-allowed"
-            : "bg-primary-700 text-white hover:bg-primary-500"
+            : "bg-primary-700 text-white hover:bg-primary-500",
         )}
         disabled={disableNextButton || isInProgress}
         onClick={onNextClick}

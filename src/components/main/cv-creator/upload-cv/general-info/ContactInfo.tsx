@@ -1,15 +1,15 @@
 "use client";
 
-import { Country, ICountry } from "country-state-city";
 import { Fragment, useState } from "react";
+import { Popover, Transition } from "@headlessui/react";
+import { Country, ICountry } from "country-state-city";
 
 import Input from "@/components/common/Input";
-import { cn } from "@/utils/cn";
-import { allCountries } from "@/utils/country";
-import { Popover, Transition } from "@headlessui/react";
-import DropdownSvgIcon from "@public/images/main/profile/dropdown.svg";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setCVDetail } from "@/store/main/cv-creator/cv-creator-slice";
+import { cn } from "@/utils/cn";
+import { allCountries } from "@/utils/country";
+import DropdownSvgIcon from "@public/images/main/profile/dropdown.svg";
 
 export default function ContactInfo() {
   const dispatch = useAppDispatch();
@@ -56,7 +56,7 @@ export default function ContactInfo() {
                         ...cvDetail.generalInfo,
                         email: event.target.value,
                       },
-                    })
+                    }),
                   )
                 }
               />
@@ -95,7 +95,7 @@ function ChooseCountry({
               <div
                 className={cn(
                   "transition-all ease-in-out duration-500",
-                  open ? "rotate-180" : "rotate-0"
+                  open ? "rotate-180" : "rotate-0",
                 )}
               >
                 <DropdownSvgIcon />

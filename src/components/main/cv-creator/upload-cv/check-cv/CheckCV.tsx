@@ -1,20 +1,13 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-
-import Button from "@/components/common/Button";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
-  stepForward,
   stepBack,
   setCurrentStep,
 } from "@/store/main/cv-creator/cv-creator-slice";
-import AddFromLibrarySvgIcon from "@public/images/main/jobs/apply/add-from-library.svg";
-import HideCVDetailSvgIcon from "@public/images/main/jobs/apply/hide-cv-detail.svg";
 
-import NavigationButtons from "../NavigationButtons";
 import EditItemIcon from "../EditItemIcon";
+import NavigationButtons from "../NavigationButtons";
 
 export default function CheckCV({ onFinish }: { onFinish: () => void }) {
   const dispatch = useAppDispatch();

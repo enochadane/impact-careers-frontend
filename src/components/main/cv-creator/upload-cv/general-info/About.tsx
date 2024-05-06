@@ -1,6 +1,5 @@
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setCVDetail } from "@/store/main/cv-creator/cv-creator-slice";
-import { useState } from "react";
 
 export default function About() {
   const dispatch = useAppDispatch();
@@ -26,7 +25,7 @@ export default function About() {
                   ...cvDetail.generalInfo,
                   bio: event.target.value,
                 },
-              })
+              }),
             )
           }
           placeholder="Add info about years of experience, industry, skills, achievements or previous job experiences"

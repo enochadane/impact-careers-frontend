@@ -1,6 +1,4 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { baseQuery } from "../baseQuery";
-
 import {
   IOtpRequest,
   ISignupRequest,
@@ -8,6 +6,7 @@ import {
   ISignupResponse,
   IOtpResponse,
 } from "@/types/auth";
+import { baseQuery } from "../baseQuery";
 
 export const authApiSlice = createApi({
   reducerPath: "auth/api",

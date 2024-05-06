@@ -9,7 +9,7 @@ export default function Button({
     <button
       className={cn(
         "outline outline-1 flex justify-center items-center gap-x-3 text-md rounded-md transition-colors duration-500 ease-in-out",
-        className
+        className,
       )}
       {...props}
     >

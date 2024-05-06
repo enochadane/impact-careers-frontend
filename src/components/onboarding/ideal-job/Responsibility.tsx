@@ -43,7 +43,7 @@ export default function Responsibility({
                   onClick={() => {
                     if (responsibilities.find((resp) => resp == value)) {
                       onChange(
-                        responsibilities.filter((resp) => resp != value)
+                        responsibilities.filter((resp) => resp != value),
                       );
                     } else {
                       onChange([...responsibilities, value]);

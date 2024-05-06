@@ -8,5 +8,4 @@ const jobsSlice = createSlice({
   reducers: {},
 });
 
-export const {} = jobsSlice.actions;
 export default jobsSlice;

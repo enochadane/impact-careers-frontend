@@ -21,8 +21,8 @@ export default function ProgressIndicator({
           currentStep == 0
             ? StepStatus.inProgress
             : currentStep > 0
-            ? StepStatus.completed
-            : StepStatus.notStarted
+              ? StepStatus.completed
+              : StepStatus.notStarted
         }
         text="General Info"
         start={true}
@@ -42,8 +42,8 @@ export default function ProgressIndicator({
           currentStep == 1
             ? StepStatus.inProgress
             : currentStep > 1
-            ? StepStatus.completed
-            : StepStatus.notStarted
+              ? StepStatus.completed
+              : StepStatus.notStarted
         }
         text="Skills"
         id="skills"
@@ -62,8 +62,8 @@ export default function ProgressIndicator({
           currentStep == 2
             ? StepStatus.inProgress
             : currentStep > 2
-            ? StepStatus.completed
-            : StepStatus.notStarted
+              ? StepStatus.completed
+              : StepStatus.notStarted
         }
         text="Work History"
         id="work-history"
@@ -82,8 +82,8 @@ export default function ProgressIndicator({
           currentStep == 3
             ? StepStatus.inProgress
             : currentStep > 3
-            ? StepStatus.completed
-            : StepStatus.notStarted
+              ? StepStatus.completed
+              : StepStatus.notStarted
         }
         text="Certifications"
         id="certifications"
@@ -102,8 +102,8 @@ export default function ProgressIndicator({
           currentStep == 4
             ? StepStatus.inProgress
             : currentStep > 4
-            ? StepStatus.completed
-            : StepStatus.notStarted
+              ? StepStatus.completed
+              : StepStatus.notStarted
         }
         text="Education"
         id="education"
@@ -122,8 +122,8 @@ export default function ProgressIndicator({
           currentStep == 5
             ? StepStatus.inProgress
             : currentStep > 5
-            ? StepStatus.completed
-            : StepStatus.notStarted
+              ? StepStatus.completed
+              : StepStatus.notStarted
         }
         text="Ideal Job"
         end={true}

@@ -21,8 +21,8 @@ export default function ProgressIndicator({
           currentStep == 0
             ? StepStatus.inProgress
             : currentStep > 0
-            ? StepStatus.completed
-            : StepStatus.notStarted
+              ? StepStatus.completed
+              : StepStatus.notStarted
         }
         text="Add CV"
         start={true}
@@ -42,8 +42,8 @@ export default function ProgressIndicator({
           currentStep == 1
             ? StepStatus.inProgress
             : currentStep > 1
-            ? StepStatus.completed
-            : StepStatus.notStarted
+              ? StepStatus.completed
+              : StepStatus.notStarted
         }
         text="Cover Letter"
         id="cover-letter"
@@ -62,8 +62,8 @@ export default function ProgressIndicator({
           currentStep == 2
             ? StepStatus.inProgress
             : currentStep > 2
-            ? StepStatus.completed
-            : StepStatus.notStarted
+              ? StepStatus.completed
+              : StepStatus.notStarted
         }
         text="Check Details"
         id="check-details"

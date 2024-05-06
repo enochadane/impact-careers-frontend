@@ -39,7 +39,7 @@ function Process({
       <div
         className={cn(
           "flex-1 space-y-3 relative max-w-[70%]",
-          order == 1 ? "order-first" : order == 3 ? "order-last" : ""
+          order == 1 ? "order-first" : order == 3 ? "order-last" : "",
         )}
       >
         <div className="absolute -z-10 right-0 -top-0 -translate-y-2/4">

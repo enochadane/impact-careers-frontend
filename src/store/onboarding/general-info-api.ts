@@ -1,9 +1,9 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "@/store/baseQuery";
 import IGeneralInfo, {
   IGeneralInfoRequest,
   IGetGeneralInfoResponse,
 } from "@/types/onboarding/general-info";
-import { createApi } from "@reduxjs/toolkit/query/react";
 
 const baseUrl = "survey/general-info";
 

@@ -1,3 +1,4 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "@/store/baseQuery";
 import IWorkExperience, {
   IGetExperiencesResponse,
@@ -7,12 +8,11 @@ import {
   convertMonthNameToNumber,
   dateToMonthYearFormat,
 } from "@/utils/date-utils";
-import { createApi } from "@reduxjs/toolkit/query/react";
 
 const baseUrl = "survey/work-history";
 
 function formatResponseToLocal(
-  workHistory: IWorkExperienceResponse
+  workHistory: IWorkExperienceResponse,
 ): IWorkExperience {
   return {
     ...workHistory,
@@ -22,17 +22,17 @@ function formatResponseToLocal(
 }
 
 function formatLocalToRequest(
-  workHistory: IWorkExperience
+  workHistory: IWorkExperience,
 ): IWorkExperienceResponse {
   return {
     ...workHistory,
     startDate: new Date(
       parseInt(workHistory.startDate.year),
-      convertMonthNameToNumber(workHistory.startDate.month)
+      convertMonthNameToNumber(workHistory.startDate.month),
     ),
     endDate: new Date(
       parseInt(workHistory.endDate.year),
-      convertMonthNameToNumber(workHistory.endDate.month)
+      convertMonthNameToNumber(workHistory.endDate.month),
     ),
   };
 }
@@ -83,7 +83,7 @@ export const workHistoryApiSlice = createApi({
         providesTags: ["work-history"],
         transformResponse: (response) =>
           (response as IGetExperiencesResponse).workHistories.map(
-            formatResponseToLocal
+            formatResponseToLocal,
           ),
       }),
     };

@@ -17,10 +17,10 @@ export const saveToken = (
     accessToken = "",
     refreshToken = "",
   }: { accessToken?: string; refreshToken?: string },
-  rememberMe = false
+  rememberMe = false,
 ) => {
   if (rememberMe) {
-    var expirationDate = new Date();
+    const expirationDate = new Date();
     expirationDate.setFullYear(expirationDate.getFullYear() + 5); // Expires after 5 years
     if (accessToken) {
       setCookie("accessToken", accessToken, {

@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import toast from 'react-hot-toast';
-import { PulseLoader } from 'react-spinners';
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { PulseLoader } from "react-spinners";
 
-import Button from '@/components/common/Button';
-import Input from '@/components/common/Input';
-import Modal, { ModalProps } from '@/components/common/Modal';
-import SearchWithDropdown from '@/components/common/SearchWithDropdown';
-import monthsOfYear from '@/constants/months-of-year';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import Button from "@/components/common/Button";
+import Input from "@/components/common/Input";
+import Modal, { ModalProps } from "@/components/common/Modal";
+import SearchWithDropdown from "@/components/common/SearchWithDropdown";
+import monthsOfYear from "@/constants/months-of-year";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 // import {
 //   usePostExperienceMutation,
 //   useUpdateExperienceMutation,
@@ -21,34 +21,32 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 //   setShowDeleteExperienceModal,
 //   setShowExperienceModal,
 // } from "@/store/main/cv-creator/work-history/work-history-slice";
-import IWorkExperience from '@/types/onboarding/work-history';
-import { stringToDate } from '@/utils/date-utils';
-import generateYearList from '@/utils/generate-year-list';
-import { useEditResumeMutation } from '@/store/main/cv-creator/cv-creator-api';
-import { setCVDetail } from '@/store/main/cv-creator/cv-creator-slice';
+import { useEditResumeMutation } from "@/store/main/cv-creator/cv-creator-api";
+import { setCVDetail } from "@/store/main/cv-creator/cv-creator-slice";
+import generateYearList from "@/utils/generate-year-list";
 
 const industryOptions = [
-  'Software Engineering',
-  'Graphic Design',
-  'Translation and Localization',
-  'Marketing and Advertising',
-  'Healthcare and Medicine',
-  'Education and Training',
-  'Financial Services',
-  'Hospitality and Tourism',
-  'Real Estate and Property Management',
-  'Automotive Industry',
-  'Fashion and Apparel',
-  'Entertainment and Media',
-  'Information Technology (IT) Consulting',
-  'Environmental Services',
-  'Legal Services',
-  'Manufacturing and Production',
-  'Renewable Energy',
-  'Food and Beverage',
-  'Retail and E-commerce',
-  'Agriculture and Farming',
-  'Other',
+  "Software Engineering",
+  "Graphic Design",
+  "Translation and Localization",
+  "Marketing and Advertising",
+  "Healthcare and Medicine",
+  "Education and Training",
+  "Financial Services",
+  "Hospitality and Tourism",
+  "Real Estate and Property Management",
+  "Automotive Industry",
+  "Fashion and Apparel",
+  "Entertainment and Media",
+  "Information Technology (IT) Consulting",
+  "Environmental Services",
+  "Legal Services",
+  "Manufacturing and Production",
+  "Renewable Energy",
+  "Food and Beverage",
+  "Retail and E-commerce",
+  "Agriculture and Farming",
+  "Other",
 ];
 
 type WH = {
@@ -83,14 +81,14 @@ export default function ExperienceModal({
   const cvDetailId = useAppSelector((state) => state.cvCreator.cvDetailId);
 
   const [currentExperience, setCurrentExperience] = useState(experience);
-  const [other, setOther] = useState('');
+  const [other, setOther] = useState("");
 
   useEffect(() => {
     setCurrentExperience(experience);
   }, [experience]);
 
   const isExperienceCompleted = () => {
-    if (currentExperience.industry === 'Other') {
+    if (currentExperience.industry === "Other") {
       return (
         currentExperience.jobTitle &&
         currentExperience.companyName &&
@@ -115,8 +113,7 @@ export default function ExperienceModal({
       );
     }
   };
-  const [editResume, { isSuccess, isError, isLoading }] =
-    useEditResumeMutation();
+  const [editResume, { isLoading }] = useEditResumeMutation();
 
   // useEffect(() => {
   //   if (isSuccess) {
@@ -130,20 +127,20 @@ export default function ExperienceModal({
 
   return (
     <Modal open={open} setOpen={setOpen}>
-      <div className='pt-2 overflow-hidden flex flex-col h-[550px] md:h-[630px] lg:h-[700px]'>
+      <div className="pt-2 overflow-hidden flex flex-col h-[550px] md:h-[630px] lg:h-[700px]">
         {/* Header */}
-        <div className='flex-none px-8 py-4 font-medium text-2xl mb-4 border-b-[1px] border-gray-200 flex items-center'>
-          {isEditing ? 'Edit' : 'Add'} Experience
+        <div className="flex-none px-8 py-4 font-medium text-2xl mb-4 border-b-[1px] border-gray-200 flex items-center">
+          {isEditing ? "Edit" : "Add"} Experience
         </div>
 
         {/* Main Content */}
-        <div className='flex-1 px-8 overflow-y-auto font-normal'>
+        <div className="flex-1 px-8 overflow-y-auto font-normal">
           {/* Job Title */}
-          <div className='my-4'>
-            <div className='mb-2'>Job title</div>
+          <div className="my-4">
+            <div className="mb-2">Job title</div>
             <div>
               <Input
-                placeholder='Enter Job Title'
+                placeholder="Enter Job Title"
                 value={currentExperience.jobTitle}
                 onChange={(event) =>
                   setCurrentExperience({
@@ -157,11 +154,11 @@ export default function ExperienceModal({
           </div>
 
           {/* Company Name */}
-          <div className='my-4'>
-            <div className='mb-2'>Company name</div>
+          <div className="my-4">
+            <div className="mb-2">Company name</div>
             <div>
               <Input
-                placeholder='Enter company name'
+                placeholder="Enter company name"
                 value={currentExperience.companyName}
                 onChange={(event) =>
                   setCurrentExperience({
@@ -174,26 +171,26 @@ export default function ExperienceModal({
           </div>
 
           {/* Industry */}
-          <div className='my-4'>
-            <div className='mb-2'>Industry</div>
+          <div className="my-4">
+            <div className="mb-2">Industry</div>
             {isEditing &&
             !industryOptions.includes(currentExperience.industry) ? (
               <div>
                 <SearchWithDropdown
-                  options={['Other', ...industryOptions]}
-                  selectedValue='Other'
-                  placeholder='Select Industry'
+                  options={["Other", ...industryOptions]}
+                  selectedValue="Other"
+                  placeholder="Select Industry"
                   onChoose={(value) => {
                     setCurrentExperience({
                       ...currentExperience,
-                      industry: value === 'Other' ? '' : value,
+                      industry: value === "Other" ? "" : value,
                     });
                   }}
                 />
-                <div className='my-4'>
+                <div className="my-4">
                   <div>
                     <Input
-                      placeholder='Enter Industry'
+                      placeholder="Enter Industry"
                       value={currentExperience.industry}
                       onChange={(event) =>
                         setCurrentExperience({
@@ -210,7 +207,7 @@ export default function ExperienceModal({
                 <SearchWithDropdown
                   options={industryOptions}
                   selectedValue={currentExperience.industry}
-                  placeholder='Select Industry'
+                  placeholder="Select Industry"
                   onChoose={(value) =>
                     setCurrentExperience({
                       ...currentExperience,
@@ -221,11 +218,11 @@ export default function ExperienceModal({
               </div>
             )}
           </div>
-          {currentExperience.industry === 'Other' && (
-            <div className='my-4'>
+          {currentExperience.industry === "Other" && (
+            <div className="my-4">
               <div>
                 <Input
-                  placeholder='Enter Industry'
+                  placeholder="Enter Industry"
                   value={other}
                   onChange={(event) => setOther(event.target.value)}
                 />
@@ -233,14 +230,14 @@ export default function ExperienceModal({
             </div>
           )}
           {/* Employment and location type */}
-          <div className='flex flex-col md:flex-row justify-between gap-6 my-4'>
-            <div className='flex-1'>
-              <div className='mb-2'>Employment type</div>
+          <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
+            <div className="flex-1">
+              <div className="mb-2">Employment type</div>
               <div>
                 <SearchWithDropdown
-                  options={['Full-time', 'Part-time']}
+                  options={["Full-time", "Part-time"]}
                   selectedValue={currentExperience.employmentType}
-                  placeholder='Select employment type'
+                  placeholder="Select employment type"
                   onChoose={(value) =>
                     setCurrentExperience({
                       ...currentExperience,
@@ -250,13 +247,13 @@ export default function ExperienceModal({
                 />
               </div>
             </div>
-            <div className='flex-1'>
-              <div className='mb-2'>Location type</div>
+            <div className="flex-1">
+              <div className="mb-2">Location type</div>
               <div>
                 <SearchWithDropdown
-                  options={['On-site', 'Remote', 'Hybrid']}
+                  options={["On-site", "Remote", "Hybrid"]}
                   selectedValue={currentExperience.locationType}
-                  placeholder='Select location type'
+                  placeholder="Select location type"
                   onChoose={(value) =>
                     setCurrentExperience({
                       ...currentExperience,
@@ -269,85 +266,85 @@ export default function ExperienceModal({
           </div>
 
           {/* Start and End Date */}
-          <div className='flex flex-col md:flex-row justify-between gap-6 my-4'>
-            <div className='flex-1'>
-              <div className='mb-2'>Start date</div>
-              <div className='flex gap-2'>
+          <div className="flex flex-col md:flex-row justify-between gap-6 my-4">
+            <div className="flex-1">
+              <div className="mb-2">Start date</div>
+              <div className="flex gap-2">
                 <SearchWithDropdown
                   options={monthsOfYear}
                   selectedValue={
-                    (currentExperience.startDate as string).split(' ')[0] || ''
+                    (currentExperience.startDate as string).split(" ")[0] || ""
                   }
-                  placeholder='Select month'
+                  placeholder="Select month"
                   onChoose={(value) =>
                     setCurrentExperience({
                       ...currentExperience,
                       startDate:
                         value +
-                        ' ' +
+                        " " +
                         ((currentExperience.startDate as string).split(
-                          ' '
-                        )[1] || ''),
+                          " ",
+                        )[1] || ""),
                     })
                   }
                 />
                 <SearchWithDropdown
                   options={generateYearList(1995).map((year) =>
-                    year.toString()
+                    year.toString(),
                   )}
                   selectedValue={
-                    (currentExperience.startDate as string).split(' ')[1] || ''
+                    (currentExperience.startDate as string).split(" ")[1] || ""
                   }
-                  placeholder='Select year'
+                  placeholder="Select year"
                   onChoose={(value) =>
                     setCurrentExperience({
                       ...currentExperience,
                       startDate:
                         ((currentExperience.startDate as string).split(
-                          ' '
-                        )[0] || '') +
-                        ' ' +
+                          " ",
+                        )[0] || "") +
+                        " " +
                         value,
                     })
                   }
                 />
               </div>
             </div>
-            <div className='flex-1'>
-              <div className='mb-2'>End date</div>
-              <div className='flex gap-2'>
+            <div className="flex-1">
+              <div className="mb-2">End date</div>
+              <div className="flex gap-2">
                 <SearchWithDropdown
                   options={monthsOfYear}
                   selectedValue={
-                    (currentExperience.endDate as string).split(' ')[0] || ''
+                    (currentExperience.endDate as string).split(" ")[0] || ""
                   }
-                  placeholder='Select month'
+                  placeholder="Select month"
                   onChoose={(value) =>
                     setCurrentExperience({
                       ...currentExperience,
                       endDate:
                         value +
-                        ' ' +
-                        ((currentExperience.endDate as string).split(' ')[1] ||
-                          ''),
+                        " " +
+                        ((currentExperience.endDate as string).split(" ")[1] ||
+                          ""),
                     })
                   }
                 />
                 <SearchWithDropdown
                   options={generateYearList(1995).map((year) =>
-                    year.toString()
+                    year.toString(),
                   )}
                   selectedValue={
-                    (currentExperience.endDate as string).split(' ')[1] || ''
+                    (currentExperience.endDate as string).split(" ")[1] || ""
                   }
-                  placeholder='Select year'
+                  placeholder="Select year"
                   onChoose={(value) =>
                     setCurrentExperience({
                       ...currentExperience,
                       endDate:
-                        ((currentExperience.endDate as string).split(' ')[0] ||
-                          '') +
-                        ' ' +
+                        ((currentExperience.endDate as string).split(" ")[0] ||
+                          "") +
+                        " " +
                         value,
                     })
                   }
@@ -356,12 +353,12 @@ export default function ExperienceModal({
             </div>
           </div>
 
-          <div className=''>
-            <div className='my-4'>Description</div>
-            <div className='flex flex-col gap-1 w-full'>
+          <div className="">
+            <div className="my-4">Description</div>
+            <div className="flex flex-col gap-1 w-full">
               <textarea
                 rows={7}
-                className='border-2 border-gray-200 outline-none p-3 rounded-md w-full'
+                className="border-2 border-gray-200 outline-none p-3 rounded-md w-full"
                 value={currentExperience.description}
                 onChange={(event) =>
                   setCurrentExperience({
@@ -369,9 +366,9 @@ export default function ExperienceModal({
                     description: event.target.value,
                   })
                 }
-                placeholder='Enter experience description'
+                placeholder="Enter experience description"
               ></textarea>
-              <div className='self-end text-gray-500'>
+              <div className="self-end text-gray-500">
                 {currentExperience.description.length}/1000
               </div>
             </div>
@@ -379,11 +376,11 @@ export default function ExperienceModal({
         </div>
 
         {/* Footer Buttons */}
-        <div className='flex-none flex justify-between items-center p-4'>
-          <div className='flex-1'>
+        <div className="flex-none flex justify-between items-center p-4">
+          <div className="flex-1">
             {isEditing && (
               <Button
-                className={`mt-3 ml-4 font-semibold text-md hidden md:block outline-none ${' text-primary-900 '}`}
+                className={`mt-3 ml-4 font-semibold text-md hidden md:block outline-none ${" text-primary-900 "}`}
                 onClick={() => {
                   onDelete();
                   //   dispatch(setShowDeleteExperienceModal(true));
@@ -395,9 +392,9 @@ export default function ExperienceModal({
             )}
           </div>
 
-          <div className='flex-1 w-full  flex justify-between items-center gap-2 md:gap-6'>
+          <div className="flex-1 w-full  flex justify-between items-center gap-2 md:gap-6">
             <Button
-              className='flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]'
+              className="flex-1 mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold h-[50px]"
               onClick={() => {
                 setOpen(false);
               }}
@@ -408,17 +405,17 @@ export default function ExperienceModal({
               className={`flex-1 mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap h-[50px]
             ${
               isExperienceCompleted()
-                ? 'bg-primary-700 text-white hover:bg-primary-500'
-                : 'bg-gray-100 text-gray-400 outline-none cursor-auto'
+                ? "bg-primary-700 text-white hover:bg-primary-500"
+                : "bg-gray-100 text-gray-400 outline-none cursor-auto"
             }
             `}
               disabled={!isExperienceCompleted()}
-              onClick={(event) => {
+              onClick={() => {
                 const updatedExperience = {
                   ...currentExperience,
                   // Update industry to otherIndustry if industry is 'Other'
                   industry:
-                    currentExperience.industry === 'Other'
+                    currentExperience.industry === "Other"
                       ? other
                       : currentExperience.industry,
                 };
@@ -430,9 +427,9 @@ export default function ExperienceModal({
                         (workHistory: WH, index: number) =>
                           index == editingIndex
                             ? (updatedExperience as WH)
-                            : workHistory
+                            : workHistory,
                       ) as WH[],
-                    })
+                    }),
                   );
 
                   editResume({
@@ -443,7 +440,7 @@ export default function ExperienceModal({
                         (workHistory: WH, index: number) =>
                           index == editingIndex
                             ? (updatedExperience as WH)
-                            : workHistory
+                            : workHistory,
                       ) as WH[],
                     },
                   });
@@ -455,7 +452,7 @@ export default function ExperienceModal({
                         ...cvDetail.workHistories,
                         updatedExperience,
                       ],
-                    })
+                    }),
                   );
 
                   editResume({
@@ -469,14 +466,14 @@ export default function ExperienceModal({
                     },
                   });
                 }
-                toast.success('Added successfully!');
+                toast.success("Added successfully!");
                 setOpen(false);
               }}
             >
               {isLoading ? (
-                <PulseLoader color='white' size={13} />
+                <PulseLoader color="white" size={13} />
               ) : (
-                <>Save {isEditing && 'Edits'}</>
+                <>Save {isEditing && "Edits"}</>
               )}
             </Button>
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import toast, { Toaster, ToastBar, ToastIcon } from "react-hot-toast";
+import toast, { Toaster, ToastBar } from "react-hot-toast";
 
 export default function ToasterProvider() {
   return (

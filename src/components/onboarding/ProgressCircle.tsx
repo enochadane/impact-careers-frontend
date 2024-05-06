@@ -23,8 +23,7 @@ export interface ProgressCircleProps extends React.ComponentProps<"div"> {
 export default function ProgressCircle({
   status,
   text,
-  start = false,
-  end = false,
+
   id,
 }: ProgressCircleProps) {
   return (

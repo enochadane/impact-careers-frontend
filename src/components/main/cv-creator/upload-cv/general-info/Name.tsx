@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import Input from "@/components/common/Input";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setCVDetail } from "@/store/main/cv-creator/cv-creator-slice";
@@ -28,7 +26,7 @@ export default function Name() {
                     ...cvDetail.generalInfo,
                     name: event.target.value + " " + (lastName || ""),
                   },
-                })
+                }),
               )
             }
           />
@@ -47,7 +45,7 @@ export default function Name() {
                     ...cvDetail.generalInfo,
                     name: (firstName || "") + " " + event.target.value,
                   },
-                })
+                }),
               )
             }
           />

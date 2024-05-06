@@ -20,7 +20,9 @@ export default function AuthLayout({
           width={40}
           height={40}
         ></Image>
-        <div className="text-[20px] font-medium text-nowrap">Impact Careers</div>
+        <div className="text-[20px] font-medium text-nowrap">
+          Impact Careers
+        </div>
       </Link>
       <div className="w-7/12 px-20 pt-8 border-none min-h-screen relative hidden lg:block">
         <Image

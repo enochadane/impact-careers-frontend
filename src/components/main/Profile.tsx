@@ -1,12 +1,12 @@
 "use client";
 
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
 
+import { Popover, Transition } from "@headlessui/react";
 import { useGetUserInfoQuery } from "@/store/auth/user-api";
 import { cn } from "@/utils/cn";
-import { Popover, Transition } from "@headlessui/react";
 import DropdownIcon from "@public/images/main/profile/dropdown.svg";
 import LogoutIcon from "@public/images/main/profile/logout.svg";
 import MyJobsIcon from "@public/images/main/profile/my-jobs.svg";
@@ -23,7 +23,7 @@ export default function Profile() {
           <Popover.Button
             className={cn(
               "outline-none ring-0 border-0",
-              open && "text-green-500"
+              open && "text-green-500",
             )}
           >
             <div className="flex gap-4 items-center">
@@ -34,7 +34,7 @@ export default function Profile() {
                 <div
                   className={cn(
                     "text-sm font-normal text-gray-500",
-                    open && "text-black"
+                    open && "text-black",
                   )}
                 >
                   Employee
@@ -48,7 +48,7 @@ export default function Profile() {
                   height={50}
                   className={cn(
                     "rounded-full border-2 border-white",
-                    open && " border-green-500"
+                    open && " border-green-500",
                   )}
                 ></Image>
               </div>

@@ -1,11 +1,8 @@
 import Image from "next/image";
 
-import Button from "@/components/common/Button";
-import LinkArrowIcon from "@public/images/main/jobs/link-arrow.svg";
-
 import Tags from "../Tags";
 
-export default function JobDetail({ onClose }: { onClose: () => void }) {
+export default function JobDetail() {
   return (
     <div className="space-y-5 mx-5">
       <div className="flex justify-between">

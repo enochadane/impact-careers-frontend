@@ -89,7 +89,7 @@ export default function GeneralInfo() {
         generalInfo.location.city.length > 0 &&
         typeof generalInfo.legallyAuthorized === "boolean" &&
         generalInfo.about.length > 0
-      )
+      ),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [generalInfo]);

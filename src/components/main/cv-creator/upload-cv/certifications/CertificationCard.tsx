@@ -1,6 +1,5 @@
 "use client";
 
-import ICertification from "@/types/onboarding/certification";
 import EditItemIcon from "@/components/onboarding/EditItemIcon";
 
 interface CertificationCardProps extends React.ComponentProps<"div"> {

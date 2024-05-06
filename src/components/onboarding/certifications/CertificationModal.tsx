@@ -39,7 +39,7 @@ export default function CertificationModal({
       currentCertification.expirationDate.year.length > 0 &&
       !isMonthYearLessThanOrEqualTo(
         currentCertification.issueDate,
-        currentCertification.expirationDate
+        currentCertification.expirationDate,
       )
     );
   };
@@ -161,7 +161,7 @@ export default function CertificationModal({
                 }
                 yearOptions={generateYearList(
                   parseInt(currentCertification.issueDate.year),
-                  2035
+                  2035,
                 )
                   .reverse()
                   .map((year) => year.toString())}

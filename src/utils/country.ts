@@ -3,14 +3,7 @@
  * @module country
  */
 
-import {
-  City,
-  Country,
-  ICity,
-  ICountry,
-  IState,
-  State,
-} from "country-state-city";
+import { Country } from "country-state-city";
 
 /**
  * An array containing all countries with their respective details.

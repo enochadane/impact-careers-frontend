@@ -13,7 +13,9 @@ export default function Logo() {
         width={40}
         height={40}
       ></Image>
-      <div className="text-[18px] font-medium text-nowrap hidden md:block">Impact Careers</div>
+      <div className="text-[18px] font-medium text-nowrap hidden md:block">
+        Impact Careers
+      </div>
     </Link>
   );
 }

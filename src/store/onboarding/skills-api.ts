@@ -1,9 +1,9 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "@/store/baseQuery";
 import {
   ISkillsOptionsResponse,
   ISkillsUpdateRequest,
 } from "@/types/onboarding/skills";
-import { createApi } from "@reduxjs/toolkit/query/react";
 
 const baseUrl = "survey/skills";
 

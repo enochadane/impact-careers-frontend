@@ -4,7 +4,7 @@
  */
 function generateYearList(
   startYear: number = 1980,
-  endYear: number = new Date().getFullYear()
+  endYear: number = new Date().getFullYear(),
 ) {
   const yearsList: number[] = [];
   for (let year = endYear; year >= startYear; year--) {

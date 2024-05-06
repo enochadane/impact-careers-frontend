@@ -1,4 +1,3 @@
-import Input from "@/components/common/Input";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import IIdealJob from "@/types/onboarding/ideal-job";
 

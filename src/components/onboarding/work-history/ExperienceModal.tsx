@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { PulseLoader } from "react-spinners";
 
-import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
 import {
   useAddExperienceMutation,
@@ -43,7 +41,7 @@ const industryOptions = [
   "Food and Beverage",
   "Retail and E-commerce",
   "Agriculture and Farming",
-  "Other"
+  "Other",
 ];
 
 interface ExperienceModalProps extends ModalProps {
@@ -69,7 +67,7 @@ export default function ExperienceModal({
       currentExperience.endDate.year.length > 0 &&
       !isMonthYearLessThanOrEqualTo(
         currentExperience.startDate,
-        currentExperience.endDate
+        currentExperience.endDate,
       )
     );
   };
@@ -93,7 +91,6 @@ export default function ExperienceModal({
   const [
     addExperience,
     {
-      data: addExperienceData,
       isSuccess: isAddExperienceSuccess,
       isError: isAddExperienceError,
       isLoading: isAddExperienceLoading,
@@ -232,7 +229,7 @@ export default function ExperienceModal({
                 }
                 yearOptions={generateYearList(
                   parseInt(currentExperience.startDate.year),
-                  2035
+                  2035,
                 )
                   .reverse()
                   .map((year) => year.toString())}

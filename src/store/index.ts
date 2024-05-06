@@ -50,7 +50,7 @@ export const store = configureStore({
       educationApiSlice.middleware,
       idealJobApiSlice.middleware,
       jobsApiSlice.middleware,
-      cvCreatorApiSlice.middleware
+      cvCreatorApiSlice.middleware,
     );
   },
 });

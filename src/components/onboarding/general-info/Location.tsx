@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   City,
   Country,
@@ -6,9 +7,6 @@ import {
   IState,
   State,
 } from "country-state-city";
-import { useEffect, useState } from "react";
-
-import { useAppDispatch } from "@/store/hooks";
 
 import SearchWithDropdown from "../../common/SearchWithDropdown";
 
@@ -23,8 +21,6 @@ export default function Location({
   city: string;
   onChange: (x: any) => void;
 }) {
-  const dispatch = useAppDispatch();
-
   const [countryOptions, setCountryOptions] = useState<ICountry[]>([]);
   const [regionOptions, setRegionOptions] = useState<IState[]>([]);
   const [cityOptions, setCityOptions] = useState<ICity[]>([]);
@@ -54,7 +50,7 @@ export default function Location({
 
   useEffect(() => {
     setCityOptions(
-      City.getCitiesOfState(getCountryCode(country), getStateCode(region))
+      City.getCitiesOfState(getCountryCode(country), getStateCode(region)),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [country, region, regionOptions]);

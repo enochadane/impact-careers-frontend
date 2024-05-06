@@ -1,6 +1,6 @@
 "use client";
 
-export default function Background(props: any) {
+export default function Background() {
   return (
     <svg
       width="350"

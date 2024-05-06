@@ -41,7 +41,7 @@ const universityOptions = [
   "University of British Columbia",
   "London School of Economics and Political Science (LSE)",
   "University of Sydney",
-  "Other"
+  "Other",
 ];
 
 interface EducationModalProps extends ModalProps {
@@ -67,7 +67,7 @@ export default function EducationModal({
       currentEducation.endDate.year.length > 0 &&
       !isMonthYearLessThanOrEqualTo(
         currentEducation.startDate,
-        currentEducation.endDate
+        currentEducation.endDate,
       )
     );
   };
@@ -200,7 +200,7 @@ export default function EducationModal({
                 }
                 yearOptions={generateYearList(
                   parseInt(currentEducation.startDate.year),
-                  2035
+                  2035,
                 )
                   .reverse()
                   .map((year) => year.toString())}

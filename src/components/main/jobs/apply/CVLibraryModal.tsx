@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
@@ -44,7 +44,7 @@ export default function CVLibraryModal({
             type="text"
             className={cn(
               focused ? "ring-primary-500" : "ring-gray-300",
-              "pl-10 pr-10 py-3 w-full outline-none ring-[1px] rounded-md"
+              "pl-10 pr-10 py-3 w-full outline-none ring-[1px] rounded-md",
             )}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
@@ -77,7 +77,7 @@ export default function CVLibraryModal({
               "mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap h-[50px]",
               picked >= 0
                 ? "bg-primary-700 text-white hover:bg-primary-500"
-                : "bg-gray-100 text-gray-400 outline-none cursor-auto"
+                : "bg-gray-100 text-gray-400 outline-none cursor-auto",
             )}
             disabled={picked == -1}
             onClick={onSelect}
@@ -101,7 +101,7 @@ function CVOption({
     <div
       className={cn(
         "flex items-center gap-5 border-[1px] border-white hover:border-primary-500 py-4 px-3 rounded-md cursor-pointer",
-        selected && "bg-primary-100/50"
+        selected && "bg-primary-100/50",
       )}
       onClick={onClick}
     >

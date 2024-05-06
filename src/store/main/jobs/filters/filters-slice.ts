@@ -1,5 +1,5 @@
-import IFilters, { emptyFilters } from "@/types/main/jobs/filters";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import IFilters, { emptyFilters } from "@/types/main/jobs/filters";
 
 const initialState: IFilters = emptyFilters;
 

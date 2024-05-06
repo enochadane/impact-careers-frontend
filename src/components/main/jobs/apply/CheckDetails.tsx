@@ -1,5 +1,5 @@
-import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 import Button from "@/components/common/Button";
 import { useAppDispatch } from "@/store/hooks";
@@ -217,7 +217,7 @@ export default function CheckDetails() {
             <Button
               className={`mt-3 font-semibold text-md h-[50px] min-w-[190px]
      ${
-       !false
+       router
          ? "bg-primary-700 text-white hover:bg-primary-500"
          : "bg-gray-100 text-gray-400 outline-none cursor-not-allowed"
      }

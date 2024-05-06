@@ -3,11 +3,11 @@ import "./globals.css";
 
 import { Prompt } from "next/font/google";
 
+import type { Metadata } from "next";
 import ToasterProvider from "@/components/common/ToasterProvider";
 import ReduxProvider from "@/components/ReduxProvider";
 import TokenProvider from "@/components/TokenProvider";
 
-import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Impact Careers",
   description: "",

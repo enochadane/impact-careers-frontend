@@ -1,3 +1,4 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "@/store/baseQuery";
 import ICertification, {
   ICertificationResponse,
@@ -7,34 +8,33 @@ import {
   convertMonthNameToNumber,
   dateToMonthYearFormat,
 } from "@/utils/date-utils";
-import { createApi } from "@reduxjs/toolkit/query/react";
 
 const baseUrl = "survey/certifications";
 
 function formatCertificationResponseToLocal(
-  certification: ICertificationResponse
+  certification: ICertificationResponse,
 ): ICertification {
   return {
     ...certification,
     issueDate: dateToMonthYearFormat(new Date(certification.issueDate)),
     expirationDate: dateToMonthYearFormat(
-      new Date(certification.expirationDate)
+      new Date(certification.expirationDate),
     ),
   };
 }
 
 function formatLocalToCertificationResponse(
-  certification: ICertification
+  certification: ICertification,
 ): ICertificationResponse {
   return {
     ...certification,
     issueDate: new Date(
       parseInt(certification.issueDate.year),
-      convertMonthNameToNumber(certification.issueDate.month)
+      convertMonthNameToNumber(certification.issueDate.month),
     ),
     expirationDate: new Date(
       parseInt(certification.expirationDate.year),
-      convertMonthNameToNumber(certification.expirationDate.month)
+      convertMonthNameToNumber(certification.expirationDate.month),
     ),
   };
 }
@@ -85,7 +85,7 @@ export const certificationsApiSlice = createApi({
         providesTags: ["certifications"],
         transformResponse: (response) =>
           (response as IGetCertificationsResponse).certifications.map(
-            formatCertificationResponseToLocal
+            formatCertificationResponseToLocal,
           ),
       }),
     };

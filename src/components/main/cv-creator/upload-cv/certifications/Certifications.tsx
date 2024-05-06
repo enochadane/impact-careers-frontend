@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PropagateLoader } from "react-spinners";
 
 import Button from "@/components/common/Button";
@@ -10,8 +10,6 @@ import {
   stepBack,
   stepForward,
 } from "@/store/main/cv-creator/cv-creator-slice";
-import ICertification from "@/types/onboarding/certification";
-import { dateToMonthYearFormat } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
 import Background from "@public/images/onboarding/certifications-background.svg";
 
@@ -40,7 +38,7 @@ export default function Certifications() {
     useState(-1);
   const [modalCertification, setModalCertification] =
     useState<any>(emptyCertification);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  // const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const handleAddCertification = () => {
     setShowCertificationModal(true);
@@ -94,7 +92,7 @@ export default function Certifications() {
                       key={index}
                       onEdit={handleEditCertification(certification, index)}
                     />
-                  )
+                  ),
                 )}
               </div>
             ) : (

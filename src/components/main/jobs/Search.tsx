@@ -35,7 +35,7 @@ export default function Search() {
         <div
           className={cn(
             "absolute inset-y-0 end-3 flex items-center ps-3",
-            searchTerm.length == 0 && "hidden"
+            searchTerm.length == 0 && "hidden",
           )}
           onClick={() => setSearchTerm("")}
         >
@@ -45,7 +45,7 @@ export default function Search() {
           type="text"
           className={cn(
             focused ? "ring-primary-500" : "ring-gray-300",
-            "pl-10 pr-10 py-3 w-full outline-none ring-[1px] rounded-md"
+            "pl-10 pr-10 py-3 w-full outline-none ring-[1px] rounded-md",
           )}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -65,7 +65,7 @@ export default function Search() {
             "w-full font-semibold text-md h-[48px] min-w-[170px] outline-none ",
             searchTerm.length > 0
               ? "bg-primary-700 text-white hover:bg-primary-500"
-              : "bg-gray-100 text-gray-400"
+              : "bg-gray-100 text-gray-400",
           )}
           disabled={searchTerm.length == 0}
           onClick={() => {}}

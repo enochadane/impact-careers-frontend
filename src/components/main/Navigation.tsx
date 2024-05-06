@@ -1,8 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 
 import Logo from "@/components/main/Logo";
 import { cn } from "@/utils/cn";
@@ -79,7 +79,7 @@ export default function Navigation() {
       <div
         className={cn(
           "absolute z-50  h-screen pt-8 bg-slate-100 transition-all duration-500 ease-in-out overflow-hidden",
-          displayHumbergerMenu ? "w-screen" : "w-0"
+          displayHumbergerMenu ? "w-screen" : "w-0",
         )}
       >
         <div className="flex flex-col gap-4 items-center justify-center h-[80%] text-xl">
@@ -89,7 +89,7 @@ export default function Navigation() {
               href={page.url}
               className={cn(
                 "border-[1px] border-primary-500 rounded-md w-52 text-center py-2",
-                pathName.includes(page.url) && "bg-primary-500 text-white"
+                pathName.includes(page.url) && "bg-primary-500 text-white",
               )}
               onClick={() => setDisplayHumbergerMenu(false)}
             >

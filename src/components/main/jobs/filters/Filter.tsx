@@ -25,7 +25,7 @@ export default function Filter({
           <div
             className={cn(
               "text-xs bg-gray-100 rounded-md px-2 py-1",
-              selected == 0 && "hidden"
+              selected == 0 && "hidden",
             )}
           >
             {selected}
@@ -34,7 +34,7 @@ export default function Filter({
         <div
           className={cn(
             "transition-transform duration-500",
-            !showContent && "rotate-180 transform translate-x-1/4"
+            !showContent && "rotate-180 transform translate-x-1/4",
           )}
         >
           <ArrowUpIcon />
@@ -43,7 +43,7 @@ export default function Filter({
       <div
         className={cn(
           "max-h-[150px] px-3 overflow-hidden hover:overflow-y-auto transition-all duration-500 ease-in-out",
-          !showContent && "max-h-0"
+          !showContent && "max-h-0",
         )}
       >
         {children}

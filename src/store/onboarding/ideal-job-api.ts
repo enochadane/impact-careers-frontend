@@ -1,6 +1,6 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "@/store/baseQuery";
 import IIdealJob, { IIdealJobResponse } from "@/types/onboarding/ideal-job";
-import { createApi } from "@reduxjs/toolkit/query/react";
 
 const baseUrl = "survey/ideal-job/";
 

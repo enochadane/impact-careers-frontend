@@ -63,7 +63,7 @@ export default function FAQ() {
   );
 }
 
-function Question({ question, answer }: { question: string; answer: string }) {
+function Question({ question }: { question: string; answer: string }) {
   const [displayAnswer, setDisplayAnswer] = useState(false);
 
   return (
@@ -76,7 +76,7 @@ function Question({ question, answer }: { question: string; answer: string }) {
         <div
           className={cn(
             "transition-all duration-500",
-            displayAnswer && "rotate-45"
+            displayAnswer && "rotate-45",
           )}
         >
           <FaqExpandSvgIcon />
@@ -85,7 +85,7 @@ function Question({ question, answer }: { question: string; answer: string }) {
       <div
         className={cn(
           "text-justify overflow-y-hidden transition-all duration-700 ease-in-out",
-          displayAnswer ? "max-h-[300px]" : "max-h-0"
+          displayAnswer ? "max-h-[300px]" : "max-h-0",
         )}
       >
         Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ut, laudantium

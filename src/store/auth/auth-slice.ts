@@ -1,6 +1,6 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { KeyValuePair } from "@/types";
 import { IAuthState } from "@/types/auth";
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState: IAuthState = {
   signup: {

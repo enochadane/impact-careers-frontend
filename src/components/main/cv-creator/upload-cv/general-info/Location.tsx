@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   City,
   Country,
@@ -6,7 +7,6 @@ import {
   IState,
   State,
 } from "country-state-city";
-import { useEffect, useState } from "react";
 
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -46,8 +46,8 @@ export default function Location() {
   useEffect(() => {
     setRegionOptions(
       State.getStatesOfCountry(
-        getCountryCode(cvDetail.generalInfo.currentCountry)
-      )
+        getCountryCode(cvDetail.generalInfo.currentCountry),
+      ),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cvDetail.generalInfo.currentCountry, countryOptions]);
@@ -56,8 +56,8 @@ export default function Location() {
     setCityOptions(
       City.getCitiesOfState(
         getCountryCode(cvDetail.generalInfo.currentCountry),
-        getStateCode(cvDetail.generalInfo.currentRegion)
-      )
+        getStateCode(cvDetail.generalInfo.currentRegion),
+      ),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -83,7 +83,7 @@ export default function Location() {
                     ...cvDetail.generalInfo,
                     currentCountry: newCountry,
                   },
-                })
+                }),
               )
             }
             options={countryOptions.map((country) => country.name)}
@@ -103,7 +103,7 @@ export default function Location() {
                     ...cvDetail.generalInfo,
                     currentRegion: newRegion,
                   },
-                })
+                }),
               )
             }
             options={regionOptions.map((region) => region.name)}
@@ -123,7 +123,7 @@ export default function Location() {
                     ...cvDetail.generalInfo,
                     currentCity: newCity,
                   },
-                })
+                }),
               )
             }
             options={cityOptions.map((city) => city.name)}

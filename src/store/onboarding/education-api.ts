@@ -1,3 +1,4 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "@/store/baseQuery";
 import IEducation, {
   IEducationResponse,
@@ -7,7 +8,6 @@ import {
   convertMonthNameToNumber,
   dateToMonthYearFormat,
 } from "@/utils/date-utils";
-import { createApi } from "@reduxjs/toolkit/query/react";
 
 const baseUrl = "survey/educations";
 
@@ -27,11 +27,11 @@ function formatLocalToRequest(education: IEducation): IEducationResponse {
     description: education.fieldOfStudy,
     startDate: new Date(
       parseInt(education.startDate.year),
-      convertMonthNameToNumber(education.startDate.month)
+      convertMonthNameToNumber(education.startDate.month),
     ),
     endDate: new Date(
       parseInt(education.endDate.year),
-      convertMonthNameToNumber(education.endDate.month)
+      convertMonthNameToNumber(education.endDate.month),
     ),
   };
 }
@@ -79,7 +79,7 @@ export const educationApiSlice = createApi({
         providesTags: ["educations"],
         transformResponse: (response) =>
           (response as IGetEducationsResponse).educations.map(
-            formatResponseToLocal
+            formatResponseToLocal,
           ),
       }),
     };

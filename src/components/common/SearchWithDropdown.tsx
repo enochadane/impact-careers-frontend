@@ -30,8 +30,8 @@ export default function SearchWithDropdown({
   useEffect(() => {
     setFilteredOptions(
       options.filter((option) =>
-        option.toLowerCase().includes(inputValue.toLowerCase())
-      )
+        option.toLowerCase().includes(inputValue.toLowerCase()),
+      ),
     );
   }, [inputValue, options]);
 

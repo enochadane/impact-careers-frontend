@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { Fragment } from "react";
+import Image from "next/image";
 
+import { Popover, Transition } from "@headlessui/react";
 import { IJobResponse } from "@/types/main/jobs/jobs";
 import { cn } from "@/utils/cn";
 import { timeAgo } from "@/utils/date-utils";
-import { Popover, Transition } from "@headlessui/react";
 import BookmarkSvgIcon from "@public/images/main/jobs/bookmark.svg";
 import HideJobSvgIcon from "@public/images/main/jobs/hide-job.svg";
 import OptionsSvgIcon from "@public/images/main/jobs/options.svg";
@@ -26,7 +26,7 @@ export default function JobItem({
     <div
       className={cn(
         "space-y-5 py-2 pl-2 border-l-4 border-white transition duration-300 ease-linear",
-        selected && " border-primary-700"
+        selected && " border-primary-700",
       )}
     >
       <div className="flex justify-between">
@@ -66,7 +66,7 @@ export default function JobItem({
 function Options() {
   return (
     <Popover className="relative">
-      {({ open }) => (
+      {() => (
         <>
           <Popover.Button className="outline-none ring-0 border-0">
             <OptionsSvgIcon />

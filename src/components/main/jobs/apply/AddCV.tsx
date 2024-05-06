@@ -1,7 +1,8 @@
-import Image from "next/image";
 import { useState } from "react";
+import Image from "next/image";
 
 import NavigationButtons from "@/components/onboarding/NavigationButtons";
+import { useAppDispatch } from "@/store/hooks";
 import { setCurrentStep } from "@/store/main/jobs/apply/apply-slice";
 import { cn } from "@/utils/cn";
 import AddFromLibrarySvgIcon from "@public/images/main/jobs/apply/add-from-library.svg";
@@ -9,7 +10,6 @@ import DeleteCVSvgIcon from "@public/images/main/jobs/apply/delete-cv.svg";
 import UploadCVSvgIcon from "@public/images/main/jobs/apply/upload-cv.svg";
 
 import CVLibraryModal from "./CVLibraryModal";
-import { useAppDispatch } from "@/store/hooks";
 
 export default function AddCV() {
   const dispatch = useAppDispatch();
@@ -34,7 +34,7 @@ export default function AddCV() {
         <div
           className={cn(
             "flex items-center gap-4 border-[1px] p-5 border-gray-200 rounded-md hover:border-primary-500 font-medium",
-            loadedCV ? "bg-primary-500/10" : "cursor-pointer"
+            loadedCV ? "bg-primary-500/10" : "cursor-pointer",
           )}
           onClick={loadedCV ? () => {} : () => setDisplayCVLibraryModal(true)}
         >

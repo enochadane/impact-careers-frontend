@@ -1,8 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 import AuthButton from "@/components/auth/AuthButton";
@@ -35,7 +35,7 @@ export default function Signup() {
   const email = useAppSelector((state) => state.auth.signup.email);
   const role = useAppSelector((state) => state.auth.signup.role);
   const agreedToTerms = useAppSelector(
-    (state) => state.auth.signup.agreedToTerms
+    (state) => state.auth.signup.agreedToTerms,
   );
   const [isFormValid, setIsFormValid] = useState<boolean>(false);
   const [isFirstNameValid, setIsFirstNameValid] = useState(true);
@@ -187,7 +187,9 @@ export default function Signup() {
           checked={agreedToTerms}
           onClick={() =>
             dispatch(
-              updateSignupState({ agreedToTerms: agreedToTerms ? false : true })
+              updateSignupState({
+                agreedToTerms: agreedToTerms ? false : true,
+              }),
             )
           }
         >

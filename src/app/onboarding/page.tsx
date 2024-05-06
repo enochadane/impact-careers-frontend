@@ -1,9 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
+import { PropagateLoader } from "react-spinners";
 import Certifications from "@/components/onboarding/certifications/Certifications";
 import Education from "@/components/onboarding/education/Education";
 import GeneralInfo from "@/components/onboarding/general-info/GeneralInfo";
@@ -11,11 +12,10 @@ import IdealJob from "@/components/onboarding/ideal-job/IdealJob";
 import ProgressIndicator from "@/components/onboarding/ProgressIndicator";
 import Skills from "@/components/onboarding/skills/Skills";
 import WorkHistory from "@/components/onboarding/work-history/WorkHistory";
+import COLORS from "@/constants/colors";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { useGetAllQuery as useGetAllOnboardingInfoQuery } from "@/store/onboarding/onboarding-api";
 import { setCurrentStep } from "@/store/onboarding/onboarding-slice";
-import { PropagateLoader } from "react-spinners";
-import COLORS from "@/constants/colors";
 
 const Steps = [
   GeneralInfo,

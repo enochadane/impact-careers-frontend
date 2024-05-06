@@ -1,14 +1,14 @@
-import { emptyResumeDetail, IResumeDetail } from '@/types/main/cv-creator';
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { emptyResumeDetail, IResumeDetail } from "@/types/main/cv-creator";
 
 const initialState = {
   currentStep: 0,
-  cvDetailId: '',
+  cvDetailId: "",
   cvDetail: emptyResumeDetail,
 };
 
 const cvCreatorSlice = createSlice({
-  name: 'cv-creator',
+  name: "cv-creator",
   initialState,
   reducers: {
     setCurrentStep(state, action: PayloadAction<number>) {

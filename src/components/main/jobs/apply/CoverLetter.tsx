@@ -40,7 +40,7 @@ export default function CoverLetter() {
       <Button
         className={cn(
           "mt-3 py-3 px-7 md:px-14 border-primary-700 text-primary-700 text-md font-semibold w-full hover:bg-primary-100/30",
-          applyWithoutCV && "bg-primary-100/30"
+          applyWithoutCV && "bg-primary-100/30",
         )}
         onClick={() => {
           setApplyWithoutCV(true);

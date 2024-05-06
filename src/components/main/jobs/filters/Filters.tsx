@@ -1,7 +1,8 @@
 "use client";
 
-import Slider from "rc-slider";
 import { Fragment } from "react";
+import { Popover, Transition } from "@headlessui/react";
+import Slider from "rc-slider";
 
 import Button from "@/components/common/Button";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -9,7 +10,6 @@ import { updateFilters as updateFiltersState } from "@/store/main/jobs/filters/f
 import IFilters, { emptyFilters } from "@/types/main/jobs/filters";
 import { cn } from "@/utils/cn";
 import toggleValueInArray from "@/utils/toggleValueInArray";
-import { Popover, Transition } from "@headlessui/react";
 import ClearAllIcon from "@public/images/main/jobs/filters/clear-all.svg";
 import FilterAppliedIcon from "@public/images/main/jobs/filters/filter-applied.svg";
 import FilterIcon from "@public/images/main/jobs/filters/filter.svg";
@@ -33,7 +33,7 @@ export default function Filters() {
       "education",
       "jobCategory",
     ];
-    for (let key of filterKeys) {
+    for (const key of filterKeys) {
       const selectedOptions = filters[key] as string[];
       const newSelectedOptions = selectedOptions.map(
         (option) =>
@@ -44,10 +44,10 @@ export default function Filters() {
                 updateFiltersState({
                   ...filters,
                   [key]: toggleValueInArray(selectedOptions, option),
-                })
+                }),
               );
             },
-          ] as StringFunctionPair
+          ] as StringFunctionPair,
       );
       newAllSelectedOptions = [...newAllSelectedOptions, ...newSelectedOptions];
     }
@@ -57,7 +57,7 @@ export default function Filters() {
 
   return (
     <Popover className="relative">
-      {({ open }) => (
+      {() => (
         <>
           <Popover.Button className="outline-none ring-0 border-0">
             <div className="w-fit h-fit relative">
@@ -65,7 +65,7 @@ export default function Filters() {
               <div
                 className={cn(
                   "absolute -top-1 -right-1",
-                  allSelectedOptions.length > 0 ? "visible" : "invisible"
+                  allSelectedOptions.length > 0 ? "visible" : "invisible",
                 )}
               >
                 <FilterAppliedIcon />
@@ -91,7 +91,7 @@ export default function Filters() {
                         "flex items-center gap-3 font-medium",
                         allSelectedOptions.length > 0
                           ? "text-primary-700"
-                          : "text-gray-400"
+                          : "text-gray-400",
                       )}
                       onClick={() => dispatch(updateFiltersState(emptyFilters))}
                     >
@@ -122,9 +122,9 @@ export default function Filters() {
                             ...filters,
                             locationType: toggleValueInArray(
                               filters.locationType,
-                              value
+                              value,
                             ),
-                          })
+                          }),
                         )
                       }
                     />
@@ -145,9 +145,9 @@ export default function Filters() {
                             ...filters,
                             employmentType: toggleValueInArray(
                               filters.employmentType,
-                              value
+                              value,
                             ),
-                          })
+                          }),
                         )
                       }
                     />
@@ -166,9 +166,9 @@ export default function Filters() {
                             ...filters,
                             careerLevel: toggleValueInArray(
                               filters.careerLevel,
-                              value
+                              value,
                             ),
-                          })
+                          }),
                         )
                       }
                     />
@@ -188,9 +188,9 @@ export default function Filters() {
                             ...filters,
                             education: toggleValueInArray(
                               filters.education,
-                              value
+                              value,
                             ),
-                          })
+                          }),
                         )
                       }
                     />
@@ -212,7 +212,7 @@ export default function Filters() {
                               updateFiltersState({
                                 ...filters,
                                 salarayRange: { min: range[0], max: range[1] },
-                              })
+                              }),
                             );
                           }}
                         />
@@ -241,9 +241,9 @@ export default function Filters() {
                             ...filters,
                             jobCategory: toggleValueInArray(
                               filters.jobCategory,
-                              value
+                              value,
                             ),
-                          })
+                          }),
                         )
                       }
                     />
@@ -255,7 +255,7 @@ export default function Filters() {
                         "w-full font-semibold h-[40px] outline-none",
                         allSelectedOptions.length > 0
                           ? "bg-primary-700 text-white hover:bg-primary-500"
-                          : "bg-gray-100 text-gray-400"
+                          : "bg-gray-100 text-gray-400",
                       )}
                       disabled={allSelectedOptions.length > 0}
                       onClick={() => {}}

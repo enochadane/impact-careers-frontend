@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { SyncLoader } from "react-spinners";
 
 import COLORS from "@/constants/colors";
@@ -27,7 +27,7 @@ export default function GeneralInfo() {
   const { data: resumeDetail, isSuccess: isResumeDetailSuccess } =
     useGetResumeQuery(cvDetailId);
 
-  const [editResume, { isSuccess, isError }] = useEditResumeMutation();
+  const [editResume] = useEditResumeMutation();
 
   useEffect(() => {
     if (isResumeDetailSuccess && resumeDetail) {
@@ -39,7 +39,7 @@ export default function GeneralInfo() {
     <div className="space-y-10">
       <div className="space-y-6">
         <div className="flex-none text-xl font-semibold">General Info</div>
-        {false ? (
+        {isResumeDetailSuccess ? (
           <div className="h-full flex items-center justify-center text-xl">
             <SyncLoader size={12} color={COLORS.primary[500]} />
           </div>

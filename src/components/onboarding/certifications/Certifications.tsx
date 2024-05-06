@@ -105,7 +105,7 @@ export default function Certifications() {
                       key={index}
                       onEdit={handleEditCertification(certification)}
                     />
-                  )
+                  ),
                 )}
               </div>
             ) : (

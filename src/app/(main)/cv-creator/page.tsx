@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import ReactPaginate from "react-paginate";
 import { SyncLoader } from "react-spinners";
 
 import CVItem from "@/components/main/cv-creator/CVItem";
@@ -10,24 +9,21 @@ import CVItem from "@/components/main/cv-creator/CVItem";
 import Search from "@/components/main/cv-creator/Search";
 import UploadCV from "@/components/main/cv-creator/upload-cv/UploadCV";
 import UploadCVButton from "@/components/main/cv-creator/UploadCVButton";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppDispatch } from "@/store/hooks";
 import {
   useGenerateResumeMutation,
   useGetAllResumesQuery,
-  useGetResumeQuery,
 } from "@/store/main/cv-creator/cv-creator-api";
 import { setCVDetailId } from "@/store/main/cv-creator/cv-creator-slice";
-import { IResume } from "@/types/main/cv-creator";
-import NextLabelSvgIcon from "@public/images/main/jobs/nextLabel.svg";
-import PreviousLabelSvgIcon from "@public/images/main/jobs/previousLabel.svg";
+// import { IResume } from "@/types/main/cv-creator";
 
 export default function CVCreator() {
   const dispatch = useAppDispatch();
 
-  const [displayUploadCV, setDisplayUploadCV] = useState(false);
+  // const [displayUploadCV, setDisplayUploadCV] = useState(false);
   const [showUploadCVStep, setShowUploadCVStep] = useState(false);
-  const [showDisplayCVModal, setShowDisplayCVModal] = useState(false);
-  const [displayCV, setDisplayCV] = useState<IResume>();
+  // const [showDisplayCVModal, setShowDisplayCVModal] = useState(false);
+  // const [displayCV, setDisplayCV] = useState<IResume>();
 
   const { data: allResumes } = useGetAllResumesQuery();
 
@@ -43,7 +39,7 @@ export default function CVCreator() {
   }, [isGenerateResumeSuccess]);
 
   console.log("resujes", allResumes);
-  
+
   return (
     <>
       {/* <DisplayCVModal

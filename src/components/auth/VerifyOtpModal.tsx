@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { useRef, useState } from "react";
+import Image from "next/image";
 
 import Button from "@/components/common/Button";
 import Modal, { ModalProps } from "@/components/common/Modal";
@@ -17,7 +17,7 @@ export default function VerifyOtpModal({
   verify,
 }: VerifyOtpModalProps) {
   const [otpValues, setOtpValues] = useState<(string | null)[]>(
-    Array(6).fill(null)
+    Array(6).fill(null),
   );
 
   const inputRefs = useRef(Array(6).fill(null));

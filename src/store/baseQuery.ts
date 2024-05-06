@@ -1,11 +1,11 @@
-import { IRefreshTokenResponse } from "@/types/auth";
-import { getCookie, removeToken, saveToken } from "@/utils/cookie";
 import {
   BaseQueryFn,
   FetchArgs,
   fetchBaseQuery,
   FetchBaseQueryError,
 } from "@reduxjs/toolkit/query/react";
+import { IRefreshTokenResponse } from "@/types/auth";
+import { getCookie, removeToken, saveToken } from "@/utils/cookie";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
@@ -36,7 +36,7 @@ export const baseQueryWithReauth: BaseQueryFn<
         body: { refreshToken },
       },
       api,
-      extraOptions
+      extraOptions,
     );
 
     if (refreshResult.data) {

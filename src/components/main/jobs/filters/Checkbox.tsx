@@ -38,8 +38,8 @@ export default function Checkbox({
           onHover
             ? "text-primary-500"
             : checked
-            ? "text-black/75"
-            : "text-gray-400"
+              ? "text-black/75"
+              : "text-gray-400",
         )}
       >
         {label}

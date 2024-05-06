@@ -123,14 +123,14 @@ export default function Skills() {
                       showDeleteIcon={skills.length > 0}
                       deleteChip={() =>
                         setSkills((skills) =>
-                          skills.filter((el) => el != skill)
+                          skills.filter((el) => el != skill),
                         )
                       }
                     >
                       {skill}
                     </Chips>
                   );
-                }
+                },
               )}
             </div>
           )}
@@ -146,7 +146,7 @@ export default function Skills() {
             const data = {
               skillIds: skills.map(
                 (name) =>
-                  skillsOptions.filter((option) => option.name == name)[0].id
+                  skillsOptions.filter((option) => option.name == name)[0].id,
               ),
             };
             updateSkills(data);

@@ -1,6 +1,6 @@
+import { PulseLoader } from "react-spinners";
 import Button from "@/components/common/Button";
 import UploadCVSvgIcon from "@public/images/main/cv-creator/upload-cv.svg";
-import { PulseLoader } from "react-spinners";
 
 export default function UploadCVButton({
   onClick,

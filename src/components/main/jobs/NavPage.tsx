@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import React, { useState } from "react";
+import Link from "next/link";
 
 import { cn } from "@/utils/cn";
 
@@ -25,7 +25,7 @@ export default function NavPage({
         <div
           className={cn(
             "text-base mx-2 text-gray-500 hover:text-black",
-            active && "text-black font-semibold"
+            active && "text-black font-semibold",
           )}
         >
           {text}
@@ -34,7 +34,7 @@ export default function NavPage({
           className={cn(
             "border-t-4 rounded-t-3xl bg-transparent border-white",
             onHover && "border-primary-500",
-            active && " border-primary-700"
+            active && " border-primary-700",
           )}
         ></div>
       </div>

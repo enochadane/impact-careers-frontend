@@ -1,10 +1,10 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "@/store/baseQuery";
 import {
   IGetJobsResponse,
   IGetSavedJobsResponse,
   IGetRecommededJobsResponse,
 } from "@/types/main/jobs/jobs";
-import { createApi } from "@reduxjs/toolkit/query/react";
 
 const baseUrl = "jobs";
 

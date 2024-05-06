@@ -2,23 +2,20 @@
 
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { PropagateLoader } from "react-spinners";
 
-import SearchWithDropdown from "@/components/common/SearchWithDropdown";
+import Input from "@/components/common/Input";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useEditResumeMutation } from "@/store/main/cv-creator/cv-creator-api";
 import {
   setCVDetail,
   stepBack,
   stepForward,
 } from "@/store/main/cv-creator/cv-creator-slice";
 
-import { ISkillsOption } from "@/types/onboarding/skills";
 import toggleValueInArray from "@/utils/toggleValueInArray";
-import { useEditResumeMutation } from "@/store/main/cv-creator/cv-creator-api";
 import AddItemIcon from "../AddItemIcon";
-import NavigationButtons from "../NavigationButtons";
 import EditItemIcon from "../EditItemIcon";
-import Input from "@/components/common/Input";
+import NavigationButtons from "../NavigationButtons";
 
 const suggestedSkills = [
   "Adobe Creative Suite",
@@ -36,7 +33,7 @@ export default function Skills() {
 
   const [currentSkill, setCurrentSkill] = useState("");
 
-  const [skillsOptions, setSkillsOptions] = useState<ISkillsOption[]>([]);
+  // const [skillsOptions, setSkillsOptions] = useState<ISkillsOption[]>([]);
 
   const cvDetail = useAppSelector((state) => state.cvCreator.cvDetail);
   const cvDetailId = useAppSelector((state) => state.cvCreator.cvDetailId);
@@ -72,7 +69,7 @@ export default function Skills() {
                   setCVDetail({
                     ...cvDetail,
                     skills: toggleValueInArray(cvDetail.skills, currentSkill),
-                  })
+                  }),
                 );
                 setCurrentSkill("");
               }}
@@ -98,7 +95,7 @@ export default function Skills() {
                     setCVDetail({
                       ...cvDetail,
                       skills: toggleValueInArray(cvDetail.skills, skill),
-                    })
+                    }),
                   );
                 }}
                 key={index}

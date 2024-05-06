@@ -20,5 +20,6 @@ const onboardingSlice = createSlice({
   },
 });
 
-export const { stepBack, stepForward, setCurrentStep } = onboardingSlice.actions;
+export const { stepBack, stepForward, setCurrentStep } =
+  onboardingSlice.actions;
 export default onboardingSlice;

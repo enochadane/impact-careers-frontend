@@ -1,8 +1,8 @@
 import { Fragment } from "react";
 
+import { Popover, Transition } from "@headlessui/react";
 import { IResume } from "@/types/main/cv-creator";
 import { cn } from "@/utils/cn";
-import { Popover, Transition } from "@headlessui/react";
 import CompletedCVSvgIcon from "@public/images/main/cv-creator/completed-cv.svg";
 import InprogressCVSvgIcon from "@public/images/main/cv-creator/inprogress-cv.svg";
 import OptionsSvgIcon from "@public/images/main/jobs/options.svg";
@@ -33,7 +33,7 @@ export default function CVItem({
               "px-4 py-0.5 rounded-3xl font-semibold hidden md:block",
               inprogress
                 ? "bg-yellow-100 text-yellow-600"
-                : "bg-primary-100 text-primary-700"
+                : "bg-primary-100 text-primary-700",
             )}
           >
             {inprogress ? "In progress" : "Completed"}
@@ -50,7 +50,7 @@ export default function CVItem({
 function Options() {
   return (
     <Popover className="relative">
-      {({ open }) => (
+      {() => (
         <>
           <Popover.Button className="outline-none ring-0 border-0">
             <OptionsSvgIcon />

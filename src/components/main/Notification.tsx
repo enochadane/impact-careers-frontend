@@ -8,7 +8,7 @@ import NewNotificationIcon from "@public/images/main/notification-on.svg";
 export default function Notification() {
   return (
     <Popover className="relative">
-      {({ open }) => (
+      {() => (
         <>
           <Popover.Button className="outline-none ring-0 border-0">
             <NewNotificationIcon />

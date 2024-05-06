@@ -24,7 +24,7 @@ export const dateToMonthYearFormat = (date: Date) => {
  */
 export const isMonthYearLessThanOrEqualTo = (
   first: IMonthYear,
-  second: IMonthYear
+  second: IMonthYear,
 ): boolean => {
   if (
     first.year < second.year ||

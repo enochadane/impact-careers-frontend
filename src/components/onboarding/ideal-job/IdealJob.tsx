@@ -1,10 +1,10 @@
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { PropagateLoader } from "react-spinners";
 
 import COLORS from "@/constants/colors";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppDispatch } from "@/store/hooks";
 import {
   useGetIdealJobQuery,
   usePostIdealJobMutation,
@@ -12,6 +12,7 @@ import {
 } from "@/store/onboarding/ideal-job-api";
 import { stepBack } from "@/store/onboarding/onboarding-slice";
 import { useGetSkillsOptionsQuery } from "@/store/onboarding/skills-api";
+import { emptyIdealJob } from "@/types/onboarding/ideal-job";
 import { ISkillsOption } from "@/types/onboarding/skills";
 
 import NavigationButtons from "../NavigationButtons";
@@ -24,7 +25,6 @@ import LocationType from "./LocationType";
 import PreferredLocation from "./PreferredLocation";
 import Responsibility from "./Responsibility";
 import Skills from "./Skills";
-import { emptyIdealJob } from "@/types/onboarding/ideal-job";
 
 export default function IdealJob() {
   const router = useRouter();
@@ -72,7 +72,7 @@ export default function IdealJob() {
         idealJob.preferredIndustry.length == 0 ||
         idealJob.skills.length == 0 ||
         idealJob.desiredResponsibilities.length == 0 ||
-        idealJob.additionalComments.length == 0
+        idealJob.additionalComments.length == 0,
     );
   }, [idealJob]);
 
@@ -221,7 +221,7 @@ export default function IdealJob() {
               ...idealJob,
               skillIds: idealJob.skills.map(
                 (name) =>
-                  skillsOptions.filter((option) => option.name == name)[0].id
+                  skillsOptions.filter((option) => option.name == name)[0].id,
               ),
             };
             (isFirstTime ? postIdealJob : updateIdealJob)(data);

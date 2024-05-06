@@ -69,7 +69,7 @@ export default function ApplyJob() {
         </div>
         {currentStep != 2 && (
           <div className="w-1/2">
-            <JobDetail onClose={() => {}} />
+            <JobDetail />
           </div>
         )}
       </div>

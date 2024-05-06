@@ -1,5 +1,5 @@
-import { IUploadedCV, IApplyJobState } from "@/types/main/jobs/apply";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { IUploadedCV, IApplyJobState } from "@/types/main/jobs/apply";
 
 const initialState: IApplyJobState = {
   currentStep: 0,

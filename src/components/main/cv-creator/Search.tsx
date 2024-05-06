@@ -2,9 +2,9 @@
 
 import { Fragment, useState } from "react";
 
+import { Popover, Transition } from "@headlessui/react";
 import Button from "@/components/common/Button";
 import { cn } from "@/utils/cn";
-import { Popover, Transition } from "@headlessui/react";
 import ClearSearchSvgIcon from "@public/images/main/cv-creator/clear.svg";
 import FilterSvgIcon from "@public/images/main/cv-creator/filter.svg";
 import SearchSvgIcon from "@public/images/main/cv-creator/search.svg";
@@ -38,7 +38,7 @@ export default function Search() {
           type="text"
           className={cn(
             focused ? "ring-primary-500" : "ring-gray-300",
-            "px-10 w-full outline-none ring-[1px] rounded-md h-12"
+            "px-10 w-full outline-none ring-[1px] rounded-md h-12",
           )}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -55,7 +55,7 @@ export default function Search() {
       <Button
         className={cn(
           "hidden md:block outline-none",
-          searchTerm.length > 0 ? "text-primary-700" : "text-gray-500"
+          searchTerm.length > 0 ? "text-primary-700" : "text-gray-500",
         )}
         onClick={() => setSearchTerm("")}
       >
@@ -67,7 +67,7 @@ export default function Search() {
           "py-2 px-2 rounded-lg outline-none hidden md:block",
           searchTerm.length > 0
             ? "text-white bg-primary-700"
-            : "bg-gray-100 text-gray-500"
+            : "bg-gray-100 text-gray-500",
         )}
       >
         <SearchSvgIcon />
@@ -85,7 +85,7 @@ function Filter() {
             <div
               className={cn(
                 "flex justify-between items-center rounded-md h-12 px-2 md:px-4 gap-3 md:gap-5 border-[1px] border-gray-300",
-                open && "border-primary-500"
+                open && "border-primary-500",
               )}
             >
               <div className="flex items-center gap-2">
@@ -97,7 +97,7 @@ function Filter() {
               <div
                 className={cn(
                   "transition-all ease-in-out duration-500",
-                  open ? "rotate-180" : "rotate-0"
+                  open ? "rotate-180" : "rotate-0",
                 )}
               >
                 <DropdownSvgIcon />

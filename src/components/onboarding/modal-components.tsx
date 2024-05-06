@@ -4,10 +4,10 @@ import Input from "@/components/common/Input";
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
 import { IMonthYear } from "@/types/onboarding";
+import { cn } from "@/utils/cn";
 import generateYearList from "@/utils/generate-year-list";
 
 import Button from "../common/Button";
-import { cn } from "@/utils/cn";
 
 export function ChooseDate({
   title,
@@ -168,7 +168,7 @@ export function FooterButtons({
             "flex-1 mt-3 font-semibold text-md py-3 px-7 md:px-14 text-nowrap h-[50px]",
             formIsCompleted
               ? "bg-primary-700 text-white hover:bg-primary-500"
-              : "bg-gray-100 text-gray-400 outline-none cursor-auto"
+              : "bg-gray-100 text-gray-400 outline-none cursor-auto",
           )}
           disabled={!formIsCompleted}
           onClick={onSave}

@@ -1,4 +1,3 @@
-import IEducation from "@/types/onboarding/education";
 import EditItemIcon from "@/components/onboarding/EditItemIcon";
 
 interface EducationCardProps extends React.ComponentProps<"div"> {

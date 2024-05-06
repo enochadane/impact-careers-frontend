@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
+import { PulseLoader } from "react-spinners";
 import Button from "@/components/common/Button";
 import Input from "@/components/common/Input";
 import Modal, { ModalProps } from "@/components/common/Modal";
@@ -10,12 +11,9 @@ import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import monthsOfYear from "@/constants/months-of-year";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
-import ICertification from "@/types/onboarding/certification";
-import { stringToDate } from "@/utils/date-utils";
-import generateYearList from "@/utils/generate-year-list";
 import { useEditResumeMutation } from "@/store/main/cv-creator/cv-creator-api";
-import { PulseLoader } from "react-spinners";
 import { setCVDetail } from "@/store/main/cv-creator/cv-creator-slice";
+import generateYearList from "@/utils/generate-year-list";
 
 interface CertiricationModalProps extends ModalProps {
   certification: any;
@@ -54,8 +52,7 @@ export default function CertificationModal({
     );
   };
 
-  const [editResume, { isSuccess, isError, isLoading }] =
-    useEditResumeMutation();
+  const [editResume, { isLoading }] = useEditResumeMutation();
 
   // useEffect(() => {
   //   if (isSuccess) {
@@ -130,14 +127,14 @@ export default function CertificationModal({
                         value +
                         " " +
                         ((currentCertification.issueDate as string).split(
-                          " "
+                          " ",
                         )[1] || ""),
                     })
                   }
                 />
                 <SearchWithDropdown
                   options={generateYearList(1995).map((year) =>
-                    year.toString()
+                    year.toString(),
                   )}
                   selectedValue={
                     (currentCertification.issueDate as string).split(" ")[1] ||
@@ -149,7 +146,7 @@ export default function CertificationModal({
                       ...currentCertification,
                       issueDate:
                         ((currentCertification.issueDate as string).split(
-                          " "
+                          " ",
                         )[0] || "") +
                         " " +
                         value,
@@ -165,7 +162,7 @@ export default function CertificationModal({
                   options={monthsOfYear}
                   selectedValue={
                     (currentCertification.expirationDate as string).split(
-                      " "
+                      " ",
                     )[0] || ""
                   }
                   placeholder="Select month"
@@ -176,18 +173,18 @@ export default function CertificationModal({
                         value +
                         " " +
                         ((currentCertification.expirationDate as string).split(
-                          " "
+                          " ",
                         )[1] || ""),
                     })
                   }
                 />
                 <SearchWithDropdown
                   options={generateYearList(1995).map((year) =>
-                    year.toString()
+                    year.toString(),
                   )}
                   selectedValue={
                     (currentCertification.expirationDate as string).split(
-                      " "
+                      " ",
                     )[1] || ""
                   }
                   placeholder="Select year"
@@ -196,7 +193,7 @@ export default function CertificationModal({
                       ...currentCertification,
                       expirationDate:
                         ((currentCertification.expirationDate as string).split(
-                          " "
+                          " ",
                         )[0] || "") +
                         " " +
                         value,
@@ -276,7 +273,7 @@ export default function CertificationModal({
             }
             `}
               disabled={!isCertificationCompleted()}
-              onClick={(event) => {
+              onClick={() => {
                 if (isEditing) {
                   dispatch(
                     setCVDetail({
@@ -285,9 +282,9 @@ export default function CertificationModal({
                         (certification, index: number) =>
                           index == editingIndex
                             ? currentCertification
-                            : certification
+                            : certification,
                       ),
-                    })
+                    }),
                   );
 
                   editResume({
@@ -298,7 +295,7 @@ export default function CertificationModal({
                         (certification, index: number) =>
                           index == editingIndex
                             ? currentCertification
-                            : certification
+                            : certification,
                       ),
                     },
                   });
@@ -310,7 +307,7 @@ export default function CertificationModal({
                         ...cvDetail.certifications,
                         currentCertification,
                       ],
-                    })
+                    }),
                   );
 
                   editResume({

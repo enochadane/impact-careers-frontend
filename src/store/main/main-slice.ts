@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {};
 
@@ -8,5 +8,4 @@ const mainSlice = createSlice({
   reducers: {},
 });
 
-export const {} = mainSlice.actions;
 export default mainSlice;

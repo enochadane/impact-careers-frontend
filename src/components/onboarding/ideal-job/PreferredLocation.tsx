@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   City,
   Country,
@@ -6,7 +7,6 @@ import {
   IState,
   State,
 } from "country-state-city";
-import { useEffect, useState } from "react";
 
 import SearchWithDropdown from "@/components/common/SearchWithDropdown";
 import IIdealJob from "@/types/onboarding/ideal-job";
@@ -46,7 +46,7 @@ export default function PreferredLocation({
 
   useEffect(() => {
     setRegionOptions(
-      State.getStatesOfCountry(getCountryCode(idealJob.preferredCountry))
+      State.getStatesOfCountry(getCountryCode(idealJob.preferredCountry)),
     );
     // if (idealJob.jobTitle) onRegionChange("");
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -56,8 +56,8 @@ export default function PreferredLocation({
     setCityOptions(
       City.getCitiesOfState(
         getCountryCode(idealJob.preferredCountry),
-        getStateCode(idealJob.preferredRegion)
-      )
+        getStateCode(idealJob.preferredRegion),
+      ),
     );
     // if (idealJob.jobTitle) onCityChange("");
     // eslint-disable-next-line react-hooks/exhaustive-deps

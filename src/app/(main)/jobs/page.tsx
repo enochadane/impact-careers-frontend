@@ -1,7 +1,7 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import ReactPaginate from "react-paginate";
 import { SyncLoader } from "react-spinners";
@@ -78,7 +78,7 @@ function JobsSuspensed() {
     if (isRecommendedJobsDataSuccess && recommendedJobsData) {
       setTotalPageCount(recommendedJobsData.totalCount / 10);
       setJobsToDisplay(
-        recommendedJobsData.recommendedJobs.map((job) => job.job)
+        recommendedJobsData.recommendedJobs.map((job) => job.job),
       );
     }
   }, [recommendedJobsData, isRecommendedJobsDataSuccess]);
@@ -135,7 +135,7 @@ function JobsSuspensed() {
         <div
           className={cn(
             "flex-1 space-y-10 overflow-hidden",
-            selected && "w-0 h-0 lg:h-fit lg:w-1/2"
+            selected && "w-0 h-0 lg:h-fit lg:w-1/2",
           )}
         >
           {jobsToDisplay && jobsToDisplay.length > 0 ? (
@@ -146,7 +146,7 @@ function JobsSuspensed() {
                 job={job}
                 onClick={() => {
                   setSelected((prevState) =>
-                    prevState && prevState.id == job.id ? null : job
+                    prevState && prevState.id == job.id ? null : job,
                   );
                 }}
                 onBookmark={() => saveJob(job.id)}
@@ -167,8 +167,8 @@ function JobsSuspensed() {
                   {tab == "feed"
                     ? ""
                     : tab == "saved"
-                    ? "saved"
-                    : "recommeded"}{" "}
+                      ? "saved"
+                      : "recommeded"}{" "}
                   vacancies
                 </div>
               )}
@@ -197,7 +197,7 @@ function JobsSuspensed() {
         <div
           className={cn(
             "flex-none transition-all duration-700 ease-in-out translate-x-[100rem] invisible h-0 w-0 overflow-hidden",
-            selected && "translate-x-0 visible block h-auto w-full lg:w-1/2"
+            selected && "translate-x-0 visible block h-auto w-full lg:w-1/2",
           )}
         >
           {selected && (
