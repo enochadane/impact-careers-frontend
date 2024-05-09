@@ -192,6 +192,7 @@ export default function EducationModal({
             <div>
               <SearchWithDropdown
                 options={["Bachelors", "Masters", "PhD"]}
+                autoFocus
                 selectedValue={currentEducation.degree || ""}
                 placeholder="Select degree"
                 onChoose={(value) =>
@@ -349,7 +350,7 @@ export default function EducationModal({
               onClick={() => {
                 const updatedEducation = {
                   ...currentEducation,
-
+                  // Update school to other if school is 'Other'
                   school:
                     currentEducation.school === "Other"
                       ? other
@@ -359,9 +360,8 @@ export default function EducationModal({
                   dispatch(
                     setCVDetail({
                       ...cvDetail,
-                      educations: cvDetail.educations.map(
-                        (education: any, index: number) =>
-                          index == editingIndex ? updatedEducation : education,
+                      educations: cvDetail.educations.map((education, index) =>
+                        index === editingIndex ? updatedEducation : education,
                       ),
                     }),
                   );
@@ -369,9 +369,8 @@ export default function EducationModal({
                     resumeId: cvDetailId,
                     body: {
                       ...cvDetail,
-                      educations: cvDetail.educations.map(
-                        (education, index: number) =>
-                          index == editingIndex ? updatedEducation : education,
+                      educations: cvDetail.educations.map((education, index) =>
+                        index === editingIndex ? updatedEducation : education,
                       ),
                     },
                   });

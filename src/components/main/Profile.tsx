@@ -69,8 +69,7 @@ export default function Profile() {
             <Popover.Panel className="absolute mt-3 z-10 right-0 sm:px-0 lg:max-w-3xl bg-white">
               <div className="px-6 py-4 overflow-hidden rounded-lg shadow-lg ring-1 ring-black/5 p-4 min-w-[250px] flex flex-col gap-5 bg-white text-sm font-normal text-gray-500 text-nowrap">
                 <Option
-                  // url="/profile"
-                  url=""
+                  url="/profile"
                   icon={<ProfileInfoIcon />}
                   text="Profile Info"
                 />

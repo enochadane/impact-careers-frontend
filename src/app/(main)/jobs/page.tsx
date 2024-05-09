@@ -98,7 +98,7 @@ function JobsSuspensed() {
     // when tab is changed close job detail and set pageNumber to 1
     setSelected(null), setPageNumber(1);
   }, [tab]);
-
+  console.log("jobs::BANU", selected?.url);
   return (
     <div className="space-y-5 px-5 md:px-10">
       <div className="text-2xl font-semibold">Jobs</div>

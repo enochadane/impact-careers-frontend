@@ -17,5 +17,5 @@ export default function LinkedinOAuth() {
       saveToken(data);
       router.push("/jobs");
     }
-  }, [data]);
+  }, [data, router]);
 }

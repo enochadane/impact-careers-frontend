@@ -17,5 +17,5 @@ export default function GoogleOAuth() {
       saveToken(data);
       router.push("/jobs");
     }
-  }, [data]);
+  }, [data, router]);
 }

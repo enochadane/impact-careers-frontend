@@ -65,10 +65,22 @@ export default function VerifyOtpModal({
         <div className="flex items-center justify-between gap-2 w-full px-2">
           {otpValues.map((value, index) => (
             <div className="w-10 h-12 md:w-12 md:h-14" key={index}>
-              <input
+              {/* <input
                 className="w-full h-full flex flex-col items-center justify-center text-center  outline-none rounded-xl border border-gray-200 text-lg bg-white focus:bg-gray-50 focus:ring-1 ring-primary-700 focus:placeholder-transparent"
                 maxLength={1}
                 ref={(ref) => (inputRefs.current[index] = ref)}
+                placeholder="0"
+                value={value ?? ""}
+                onChange={(e) => handleInputChange(index, e.target.value)}
+                onPaste={handlePaste}
+              /> */}
+              <input
+                className="w-full h-full flex flex-col items-center justify-center text-center  outline-none rounded-xl border border-gray-200 text-lg bg-white focus:bg-gray-50 focus:ring-1 ring-primary-700 focus:placeholder-transparent"
+                maxLength={1}
+                ref={(ref: HTMLInputElement | null) => {
+                  // Set the current input reference in the useRef array
+                  inputRefs.current[index] = ref;
+                }}
                 placeholder="0"
                 value={value ?? ""}
                 onChange={(e) => handleInputChange(index, e.target.value)}
