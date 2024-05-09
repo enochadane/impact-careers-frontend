@@ -4,6 +4,7 @@ import {
   IGetJobsResponse,
   IGetSavedJobsResponse,
   IGetRecommededJobsResponse,
+  IJobResponse,
 } from "@/types/main/jobs/jobs";
 
 const baseUrl = "jobs";
@@ -42,6 +43,13 @@ export const jobsApiSlice = createApi({
         }),
         invalidatesTags: ["saved-jobs"],
       }),
+      getJobDetail: builder.query<IJobResponse, string>({
+        query: (id) => ({
+          url: `${baseUrl}/${id}`,
+          method: "GET",
+        }),
+        transformResponse: (response: { job: IJobResponse }) => response.job,
+      }),
     };
   },
 });
@@ -51,4 +59,5 @@ export const {
   useGetSavedJobsQuery,
   useGetRecommendedJobsQuery,
   usePostSaveJobMutation,
+  useGetJobDetailQuery,
 } = jobsApiSlice;
