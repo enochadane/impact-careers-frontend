@@ -1,14 +1,13 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { Popover, Transition } from "@headlessui/react";
 import Slider from "rc-slider";
 
 import Button from "@/components/common/Button";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { updateFilters as updateFiltersState } from "@/store/main/jobs/filters/filters-slice";
 import IFilters, { emptyFilters } from "@/types/main/jobs/filters";
 import { cn } from "@/utils/cn";
+import { QueryStringObj } from "@/utils/misc";
 import toggleValueInArray from "@/utils/toggleValueInArray";
 import ClearAllIcon from "@public/images/main/jobs/filters/clear-all.svg";
 import FilterAppliedIcon from "@public/images/main/jobs/filters/filter-applied.svg";
@@ -20,9 +19,12 @@ import OptionsFilter from "./OptionsFilter";
 
 type StringFunctionPair = [string, () => void];
 
-export default function Filters() {
-  const filters = useAppSelector((state) => state.jobsfilters);
-  const dispatch = useAppDispatch();
+export default function Filters({
+  onShowResult,
+}: {
+  onShowResult: (obj: QueryStringObj) => void;
+}) {
+  const [filters, setFilters] = useState<IFilters>(emptyFilters);
 
   const allSelectedOptions = (() => {
     let newAllSelectedOptions = [] as StringFunctionPair[];
@@ -40,12 +42,10 @@ export default function Filters() {
           [
             option,
             () => {
-              dispatch(
-                updateFiltersState({
-                  ...filters,
-                  [key]: toggleValueInArray(selectedOptions, option),
-                }),
-              );
+              setFilters((prevFilters) => ({
+                ...prevFilters,
+                [key]: toggleValueInArray(selectedOptions, option),
+              }));
             },
           ] as StringFunctionPair,
       );
@@ -93,7 +93,7 @@ export default function Filters() {
                           ? "text-primary-700"
                           : "text-gray-400",
                       )}
-                      onClick={() => dispatch(updateFiltersState(emptyFilters))}
+                      onClick={() => setFilters(emptyFilters)}
                     >
                       Clear all <ClearAllIcon />
                     </button>
@@ -117,15 +117,13 @@ export default function Filters() {
                       selectedOptions={filters.locationType}
                       title="Location type"
                       onToggle={(value: string) =>
-                        dispatch(
-                          updateFiltersState({
-                            ...filters,
-                            locationType: toggleValueInArray(
-                              filters.locationType,
-                              value,
-                            ),
-                          }),
-                        )
+                        setFilters((prevFilters) => ({
+                          ...prevFilters,
+                          locationType: toggleValueInArray(
+                            filters.locationType,
+                            value,
+                          ),
+                        }))
                       }
                     />
                     <OptionsFilter
@@ -140,15 +138,13 @@ export default function Filters() {
                       selectedOptions={filters.employmentType}
                       title="Employment type"
                       onToggle={(value: string) =>
-                        dispatch(
-                          updateFiltersState({
-                            ...filters,
-                            employmentType: toggleValueInArray(
-                              filters.employmentType,
-                              value,
-                            ),
-                          }),
-                        )
+                        setFilters((prevFilters) => ({
+                          ...prevFilters,
+                          employmentType: toggleValueInArray(
+                            filters.employmentType,
+                            value,
+                          ),
+                        }))
                       }
                     />
                     <OptionsFilter
@@ -161,15 +157,13 @@ export default function Filters() {
                       selectedOptions={filters.careerLevel}
                       title="Career level"
                       onToggle={(value: string) =>
-                        dispatch(
-                          updateFiltersState({
-                            ...filters,
-                            careerLevel: toggleValueInArray(
-                              filters.careerLevel,
-                              value,
-                            ),
-                          }),
-                        )
+                        setFilters((prevFilters) => ({
+                          ...prevFilters,
+                          careerLevel: toggleValueInArray(
+                            filters.careerLevel,
+                            value,
+                          ),
+                        }))
                       }
                     />
                     <OptionsFilter
@@ -183,15 +177,13 @@ export default function Filters() {
                       selectedOptions={filters.education}
                       title="Education"
                       onToggle={(value: string) =>
-                        dispatch(
-                          updateFiltersState({
-                            ...filters,
-                            education: toggleValueInArray(
-                              filters.education,
-                              value,
-                            ),
-                          }),
-                        )
+                        setFilters((prevFilters) => ({
+                          ...prevFilters,
+                          education: toggleValueInArray(
+                            filters.education,
+                            value,
+                          ),
+                        }))
                       }
                     />
                     <Filter title="Salary range">
@@ -208,12 +200,10 @@ export default function Filters() {
                           ]}
                           onChange={(values) => {
                             const range = values as number[];
-                            dispatch(
-                              updateFiltersState({
-                                ...filters,
-                                salarayRange: { min: range[0], max: range[1] },
-                              }),
-                            );
+                            setFilters((prevFilters) => ({
+                              ...prevFilters,
+                              salarayRange: { min: range[0], max: range[1] },
+                            }));
                           }}
                         />
                         <div className="flex justify-between text-gray-400">
@@ -236,15 +226,13 @@ export default function Filters() {
                       selectedOptions={filters.jobCategory}
                       title="Job Category"
                       onToggle={(value: string) =>
-                        dispatch(
-                          updateFiltersState({
-                            ...filters,
-                            jobCategory: toggleValueInArray(
-                              filters.jobCategory,
-                              value,
-                            ),
-                          }),
-                        )
+                        setFilters((prevFilters) => ({
+                          ...prevFilters,
+                          jobCategory: toggleValueInArray(
+                            filters.jobCategory,
+                            value,
+                          ),
+                        }))
                       }
                     />
                   </div>
@@ -258,7 +246,7 @@ export default function Filters() {
                           : "bg-gray-100 text-gray-400",
                       )}
                       disabled={allSelectedOptions.length > 0}
-                      onClick={() => {}}
+                      onClick={() => onShowResult({})}
                     >
                       Show Results{" "}
                       {allSelectedOptions.length

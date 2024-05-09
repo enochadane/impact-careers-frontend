@@ -18,6 +18,7 @@ import {
 } from "@/store/main/jobs/jobs-api";
 import { IJobResponse } from "@/types/main/jobs/jobs";
 import { cn } from "@/utils/cn";
+import { QueryStringObj } from "@/utils/misc";
 import NextLabelSvgIcon from "@public/images/main/jobs/nextLabel.svg";
 import NoSavedJobsSvgIcon from "@public/images/main/jobs/no-saved-jobs.svg";
 import PreviousLabelSvgIcon from "@public/images/main/jobs/previousLabel.svg";
@@ -35,6 +36,10 @@ function JobsSuspensed() {
   const [totalPageCount, setTotalPageCount] = useState(0);
   const [selected, setSelected] = useState<IJobResponse | null>(); // Selected Job for detail
   const [jobsToDisplay, setJobsToDisplay] = useState([] as IJobResponse[]);
+  const [filters, setFilters] = useState<QueryStringObj>({
+    page: 1,
+    pageSize: 10,
+  });
 
   const tab = useSearchParams().get("tab") || "feed";
 
@@ -44,7 +49,7 @@ function JobsSuspensed() {
     data: jobsData,
     isSuccess: isJobsDataSuccess,
     isLoading: isJobsDataLoading,
-  } = useGetJobsQuery(pageNumber, { skip: tab != "feed" });
+  } = useGetJobsQuery(filters, { skip: tab != "feed" });
 
   useEffect(() => {
     if (isJobsDataSuccess && jobsData) {
@@ -59,6 +64,10 @@ function JobsSuspensed() {
     isSuccess: isSavedJobsDataSuccess,
     isLoading: isSavedJobsDataLoading,
   } = useGetSavedJobsQuery(pageNumber, { skip: tab != "saved" });
+
+  useEffect(() => {
+    setFilters((prevFilter) => ({ ...prevFilter, page: pageNumber }));
+  }, [pageNumber]);
 
   useEffect(() => {
     if (isSavedJobsDataSuccess && savedJobsData) {
@@ -102,7 +111,11 @@ function JobsSuspensed() {
   return (
     <div className="space-y-5 px-5 md:px-10">
       <div className="text-2xl font-semibold">Jobs</div>
-      <Search />
+      <Search
+        onSearch={(newFilter) =>
+          setFilters((prevFilter) => ({ ...prevFilter, ...newFilter }))
+        }
+      />
       <div className="flex gap-4 border-b-2 border-grap-500 text-nowrap overflow-x-auto hideScrollbar">
         <NavPage text="Feed" url="?tab=feed" active={tab == "feed"} />
         <NavPage

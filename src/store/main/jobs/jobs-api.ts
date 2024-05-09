@@ -6,6 +6,8 @@ import {
   IGetRecommededJobsResponse,
   IJobResponse,
 } from "@/types/main/jobs/jobs";
+import { QueryStringObj } from "@/utils/misc";
+import { objectToQueryString } from "@/utils/misc";
 
 const baseUrl = "jobs";
 
@@ -15,9 +17,9 @@ export const jobsApiSlice = createApi({
   tagTypes: ["jobs", "saved-jobs", "recommended-jobs"],
   endpoints(builder) {
     return {
-      getJobs: builder.query<IGetJobsResponse, number>({
-        query: (page) => ({
-          url: `${baseUrl}?page=${page}&pageSize=10`,
+      getJobs: builder.query<IGetJobsResponse, QueryStringObj>({
+        query: (filters) => ({
+          url: `${baseUrl}?${objectToQueryString(filters)}`,
           method: "GET",
         }),
         providesTags: ["jobs"],

@@ -4,11 +4,16 @@ import { useState } from "react";
 
 import Button from "@/components/common/Button";
 import { cn } from "@/utils/cn";
+import { QueryStringObj } from "@/utils/misc";
 import ClearSearchIcon from "@public/images/main/jobs/clear-search.svg";
 
 import Filter from "./filters/Filters";
 
-export default function Search() {
+export default function Search({
+  onSearch,
+}: {
+  onSearch: (obj: QueryStringObj) => void;
+}) {
   const [focused, setFocused] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -56,7 +61,7 @@ export default function Search() {
       </div>
 
       <div className="flex-none">
-        <Filter />
+        <Filter onShowResult={onSearch} />
       </div>
 
       <div className="flex-none hidden md:block">
@@ -68,7 +73,7 @@ export default function Search() {
               : "bg-gray-100 text-gray-400",
           )}
           disabled={searchTerm.length == 0}
-          onClick={() => {}}
+          onClick={() => onSearch({ title: searchTerm })}
         >
           Search
         </Button>

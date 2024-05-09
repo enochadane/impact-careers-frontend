@@ -6,7 +6,6 @@ import { userApiSlice } from "./auth/user-api";
 import { cvCreatorApiSlice } from "./main/cv-creator/cv-creator-api";
 import cvCreatorSlice from "./main/cv-creator/cv-creator-slice";
 import applyJobSlice from "./main/jobs/apply/apply-slice";
-import filtersSlice from "./main/jobs/filters/filters-slice";
 import { jobsApiSlice } from "./main/jobs/jobs-api";
 import mainSlice from "./main/main-slice";
 import { certificationsApiSlice } from "./onboarding/certifications-api";
@@ -22,7 +21,6 @@ export const store = configureStore({
   reducer: {
     auth: authSlice.reducer,
     onboarding: onboardingSlice.reducer,
-    jobsfilters: filtersSlice.reducer,
     applyjob: applyJobSlice.reducer,
     cvCreator: cvCreatorSlice.reducer,
     [authApiSlice.reducerPath]: authApiSlice.reducer,
