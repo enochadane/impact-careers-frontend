@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Image from "next/image";
 
 import Button from "@/components/common/Button";
@@ -5,6 +6,7 @@ import { IJobResponse } from "@/types/main/jobs/jobs";
 import CloseIcon from "@public/images/main/jobs/close.svg";
 import LinkArrowIcon from "@public/images/main/jobs/link-arrow.svg";
 
+import CreateCVPromptModal from "./create-cv/CreateCVPromptModal";
 import Tags from "./Tags";
 
 function removeHTMLTags(input: string): string {
@@ -18,49 +20,56 @@ export default function JobDetail({
   onClose: () => void;
   job: IJobResponse;
 }) {
-  return (
-    <div className="space-y-5 mx-5">
-      <div className="flex justify-between">
-        <div className="flex gap-5">
-          <div>
-            <Image
-              src="/images/main/jobs/job-item.png"
-              alt=""
-              width={60}
-              height={60}
-            />
-          </div>
-          <div>
-            <div className="font-medium text-xl">{job.title}</div>
-            <div>{job.companyName}</div>
-          </div>
-        </div>
-        <div onClick={onClose} className="cursor-pointer">
-          <CloseIcon />
-        </div>
-      </div>
+  const [showCreateCVPromptModal, setShowCreateCVPromptModal] = useState(false);
 
-      <div>
-        <Button className="md:px-3 font-semibold text-md h-[42px] outline-none bg-primary-700 text-white hover:bg-primary-500 text-nowrap">
-          <a
-            href={job.url}
-            className="flex gap-3 items-center px-6"
-            target="_blank"
+  return (
+    <>
+      <CreateCVPromptModal
+        open={showCreateCVPromptModal}
+        setOpen={setShowCreateCVPromptModal}
+        job={job}
+      />
+      <div className="space-y-5 mx-5">
+        <div className="flex justify-between">
+          <div className="flex gap-5">
+            <div>
+              <Image
+                src="/images/main/jobs/job-item.png"
+                alt=""
+                width={60}
+                height={60}
+              />
+            </div>
+            <div>
+              <div className="font-medium text-xl">{job.title}</div>
+              <div>{job.companyName}</div>
+            </div>
+          </div>
+          <div onClick={onClose} className="cursor-pointer">
+            <CloseIcon />
+          </div>
+        </div>
+
+        <div>
+          <Button
+            className="md:px-3 font-semibold text-md h-[42px] outline-none bg-primary-700 text-white hover:bg-primary-500 text-nowrap"
+            onClick={() => setShowCreateCVPromptModal(true)}
           >
             Apply on the Source Website
             <LinkArrowIcon />
-          </a>
-        </Button>
-      </div>
-      <Tags job={job} />
-
-      <div className="space-y-5">
-        <div>
-          <div className="font-medium text-lg">Job Description</div>
-          <div className="text-justify">{removeHTMLTags(job.description)}</div>
+          </Button>
         </div>
+        <Tags job={job} />
 
-        {/* <div>
+        <div className="space-y-5">
+          <div>
+            <div className="font-medium text-lg">Job Description</div>
+            <div className="text-justify">
+              {removeHTMLTags(job.description)}
+            </div>
+          </div>
+
+          {/* <div>
           <div className="font-medium text-lg">Requirements</div>
           <div className="text-justify">
             <ul className="list-disc list-inside	">
@@ -114,7 +123,8 @@ export default function JobDetail({
             other basis prohibited by law.
           </div>
         </div> */}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

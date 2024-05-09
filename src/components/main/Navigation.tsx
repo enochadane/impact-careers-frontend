@@ -18,10 +18,10 @@ const pages = [
     text: "Jobs",
     url: "/jobs",
   },
-  {
-    text: "CV Creator",
-    url: "/cv-creator",
-  },
+  // {
+  //   text: "CV Creator",
+  //   url: "/cv-creator",
+  // },
   {
     text: "About",
     url: "/about",

@@ -59,8 +59,6 @@ export const cvCreatorApiSlice = createApi({
         providesTags: ["resumes"],
       }),
 
-      //  invalidatesTags: (result, error, { resumeId }) => [{ type: 'Resume', id: resumeId }],
-
       getResume: builder.query<IResumeDetail, string>({
         query: (resumeId) => ({
           url: `resume/json-resume/${resumeId}`,
@@ -110,6 +108,13 @@ export const cvCreatorApiSlice = createApi({
           body: { base64String: cv },
         }),
       }),
+      generateResumeForJob: builder.mutation<IResume, string>({
+        query: (jobId) => ({
+          url: `resume/generate/${jobId}`,
+          method: "GET",
+        }),
+        invalidatesTags: ["resumes"],
+      }),
     };
   },
 });
@@ -120,4 +125,5 @@ export const {
   useGetResumeQuery,
   useEditResumeMutation,
   useParseResumeMutation,
+  useGenerateResumeForJobMutation,
 } = cvCreatorApiSlice;
