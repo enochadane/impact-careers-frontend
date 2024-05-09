@@ -59,6 +59,11 @@ export default function EducationModal({
 }: EducationModalProps) {
   const [currentEducation, setCurrentEducation] = useState(education);
 
+  if (currentEducation.id?.length == 0) {
+    // if education is from parsed resume
+    isEditing = false;
+  }
+
   const startDatePassingEndDate = () => {
     return (
       currentEducation.startDate.month.length > 0 &&

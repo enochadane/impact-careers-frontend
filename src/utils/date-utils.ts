@@ -74,3 +74,16 @@ export const stringToDate = (month: string, year: string) => {
 export const timeAgo = (date: Date) => {
   return formatDistanceToNow(new Date(date), { addSuffix: true });
 };
+
+/**
+ * Convert "mm/yy" to IMonthYear format
+ * @param date The date to be converted
+ * @returns IMonthYear format of the date
+ */
+export const parseParsedResumeDate = (date: string): IMonthYear => {
+  const monthYear = date.split("/");
+  return {
+    month: convertMonthNumberToName(parseInt(monthYear[0])),
+    year: monthYear[1],
+  };
+};

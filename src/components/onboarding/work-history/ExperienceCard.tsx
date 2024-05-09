@@ -24,6 +24,11 @@ export default function ExperienceCard({
         {experience.endDate.month} {experience.endDate.year}
       </div>
       <div className="mt-2">{experience.description}</div>
+      {experience.id.length == 0 && (
+        <div className="text-red-500 italic mt-5">
+          This experience is not saved
+        </div>
+      )}
     </div>
   );
 }

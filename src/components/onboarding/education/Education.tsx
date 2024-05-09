@@ -6,10 +6,15 @@ import Button from "@/components/common/Button";
 import AddItemIcon from "@/components/onboarding/AddItemIcon";
 import EducationModal from "@/components/onboarding/education/EducationModal";
 import COLORS from "@/constants/colors";
-import { useAppDispatch } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { useGetAllEducationsQuery } from "@/store/onboarding/education-api";
-import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
+import {
+  setParsedResume,
+  stepBack,
+  stepForward,
+} from "@/store/onboarding/onboarding-slice";
 import IEducation, { emptyEducation } from "@/types/onboarding/education";
+import { parseParsedResumeDate } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
 import Background from "@public/images/onboarding/education-background.svg";
 
@@ -20,6 +25,7 @@ import EducationCard from "./EducationCard";
 export default function Education() {
   const dispatch = useAppDispatch();
 
+  const parsedResume = useAppSelector((state) => state.onboarding.parsedResume);
   const [educations, setEducations] = useState([] as IEducation[]);
   const [showEducationModal, setShowEducationModal] = useState(false);
   const [isEducationModalEditing, setIsEducationModalEditing] = useState(false);
@@ -36,14 +42,18 @@ export default function Education() {
 
   useEffect(() => {
     if (isEducationsDataSuccess && educationsData) {
-      setEducations(educationsData);
+      if (educationsData.length > 0) {
+        setEducations(educationsData);
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [educationsData, isEducationsDataSuccess]);
 
   useEffect(() => {
-    setDisableNextButton(educations.length == 0);
-  }, [educations]);
+    setDisableNextButton(
+      educations.length == 0 || parsedResume.educations.length > 0,
+    );
+  }, [educations, parsedResume]);
 
   const handleAddEducation = () => {
     setShowEducationModal(true);
@@ -89,7 +99,7 @@ export default function Education() {
           </div>
         ) : (
           <>
-            {educations.length > 0 ? (
+            {educations.length > 0 || parsedResume.educations.length > 0 ? (
               <div className="flex-1 overflow-y-scroll pr-2">
                 {educations.map((education: IEducation, index: number) => (
                   <EducationCard
@@ -98,6 +108,31 @@ export default function Education() {
                     onEdit={handleEditEducation(education)}
                   />
                 ))}
+                {parsedResume.educations.map((education, index: number) => {
+                  const properlyFormattedEducation = {
+                    ...education,
+                    id: "",
+                    startDate: parseParsedResumeDate(education.startDate),
+                    endDate: parseParsedResumeDate(education.endDate),
+                  };
+                  return (
+                    <EducationCard
+                      education={properlyFormattedEducation}
+                      key={index}
+                      onEdit={() => {
+                        handleEditEducation(properlyFormattedEducation)();
+                        dispatch(
+                          setParsedResume({
+                            ...parsedResume,
+                            educations: parsedResume.educations.filter(
+                              (_, idx) => idx != index,
+                            ),
+                          }),
+                        );
+                      }}
+                    />
+                  );
+                })}
               </div>
             ) : (
               <div className="w-full flex-1 flex flex-col items-center justify-center">

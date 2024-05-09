@@ -71,6 +71,11 @@ module.exports = {
             position: "before",
           },
           {
+            pattern: "@reduxjs/**",
+            group: "external",
+            position: "before",
+          },
+          {
             pattern: "@/components/**",
             group: "internal",
             position: "before",

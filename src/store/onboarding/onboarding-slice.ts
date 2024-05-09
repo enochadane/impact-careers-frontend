@@ -1,7 +1,10 @@
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
+import { emptyResumeDetail, IResumeDetail } from "@/types/main/cv-creator";
+
 const initialState = {
   currentStep: -1,
+  parsedResume: emptyResumeDetail,
 };
 
 const onboardingSlice = createSlice({
@@ -17,9 +20,12 @@ const onboardingSlice = createSlice({
     stepForward(state) {
       state.currentStep++;
     },
+    setParsedResume(state, action: PayloadAction<IResumeDetail>) {
+      state.parsedResume = action.payload;
+    },
   },
 });
 
-export const { stepBack, stepForward, setCurrentStep } =
+export const { stepBack, stepForward, setCurrentStep, setParsedResume } =
   onboardingSlice.actions;
 export default onboardingSlice;

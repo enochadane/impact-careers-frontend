@@ -102,6 +102,14 @@ export const cvCreatorApiSlice = createApi({
         }),
         invalidatesTags: ["resumes"],
       }),
+
+      parseResume: builder.mutation<IResumeDetail, string>({
+        query: (cv) => ({
+          url: "resume/parse-json",
+          method: "POST",
+          body: { base64String: cv },
+        }),
+      }),
     };
   },
 });
@@ -111,4 +119,5 @@ export const {
   useGetAllResumesQuery,
   useGetResumeQuery,
   useEditResumeMutation,
+  useParseResumeMutation,
 } = cvCreatorApiSlice;

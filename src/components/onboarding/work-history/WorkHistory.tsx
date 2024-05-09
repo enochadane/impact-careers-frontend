@@ -7,12 +7,17 @@ import Button from "@/components/common/Button";
 import AddItemIcon from "@/components/onboarding/AddItemIcon";
 import ExperienceModal from "@/components/onboarding/work-history/ExperienceModal";
 import COLORS from "@/constants/colors";
-import { useAppDispatch } from "@/store/hooks";
-import { stepBack, stepForward } from "@/store/onboarding/onboarding-slice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  setParsedResume,
+  stepBack,
+  stepForward,
+} from "@/store/onboarding/onboarding-slice";
 import { useGetAllExperiencesQuery } from "@/store/onboarding/work-history-api";
 import IWorkExperience, {
   emptyWorkExperience,
 } from "@/types/onboarding/work-history";
+import { parseParsedResumeDate } from "@/utils/date-utils";
 import AddIconSvg from "@public/images/onboarding/add-icon.svg";
 import Background from "@public/images/onboarding/work-history-background.svg";
 
@@ -23,6 +28,7 @@ import ExperienceCard from "./ExperienceCard";
 export default function WorkHistory() {
   const dispatch = useAppDispatch();
 
+  const parsedResume = useAppSelector((state) => state.onboarding.parsedResume);
   const [experiences, setExperiences] = useState([] as IWorkExperience[]);
   const [showExperienceModal, setShowExperienceModal] = useState(false);
   const [isExperienceModalEditing, setIsExperienceModalEditing] =
@@ -42,13 +48,21 @@ export default function WorkHistory() {
   useEffect(() => {
     if (isExperiencesDataSuccess && experiencesData) {
       setExperiences(experiencesData);
+      // ...parsedResume.workHistories.map((experience) => ({
+      //   ...experience,
+      //   id: "",
+      //   startDate: parseParsedResumeDate(experience.startDate),
+      //   endDate: parseParsedResumeDate(experience.endDate),
+      // })),
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [experiencesData, isExperiencesDataSuccess]);
 
   useEffect(() => {
-    setDisableNextButton(experiences.length == 0);
-  }, [experiences]);
+    setDisableNextButton(
+      experiences.length == 0 || parsedResume.workHistories.length > 0, // one not saved experience
+    );
+  }, [experiences, parsedResume]);
 
   const handleAddExperience = () => {
     setShowExperienceModal(true);
@@ -93,7 +107,7 @@ export default function WorkHistory() {
           </div>
         ) : (
           <>
-            {experiences.length > 0 ? (
+            {experiences.length > 0 || parsedResume.workHistories.length > 0 ? (
               <div className="flex-1 overflow-y-scroll pr-2">
                 {experiences.map((experience, index) => (
                   <ExperienceCard
@@ -102,6 +116,34 @@ export default function WorkHistory() {
                     onEdit={handleEditExperience(experience)}
                   />
                 ))}
+                {/* Display parsed resumes experiences if one */}
+                {parsedResume.workHistories.map((experience, index) => {
+                  const properlyFormattedExperience = {
+                    ...experience,
+                    id: "",
+                    startDate: parseParsedResumeDate(experience.startDate),
+                    endDate: parseParsedResumeDate(experience.endDate),
+                  };
+                  return (
+                    <ExperienceCard
+                      experience={properlyFormattedExperience}
+                      key={index}
+                      onEdit={() => {
+                        handleEditExperience({
+                          ...properlyFormattedExperience,
+                        })();
+                        dispatch(
+                          setParsedResume({
+                            ...parsedResume,
+                            workHistories: parsedResume.workHistories.filter(
+                              (_, idx) => idx != index,
+                            ),
+                          }),
+                        );
+                      }}
+                    />
+                  );
+                })}
               </div>
             ) : (
               <div className="w-full flex-1 overflow-y-scroll flex flex-col items-center justify-center">

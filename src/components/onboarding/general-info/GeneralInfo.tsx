@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { PropagateLoader } from "react-spinners";
 
 import COLORS from "@/constants/colors";
-import { useAppDispatch } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   useCreateGeneralInfoMutation,
   useEditGeneralInfoMutation,
@@ -14,12 +14,14 @@ import { emptyGeneralInfo } from "@/types/onboarding/general-info";
 
 import NavigationButtons from "../NavigationButtons";
 import About from "./About";
+import ImportCV from "./ImportCV";
 import LegallyAuthorized from "./LegallyAuthorized";
 import Location from "./Location";
 
 export default function GeneralInfo() {
   const dispatch = useAppDispatch();
 
+  const parsedResume = useAppSelector((state) => state.onboarding.parsedResume);
   const [generalInfo, setGeneralInfo] = useState(emptyGeneralInfo);
   const [isFirstTime, setIsFirstTime] = useState<boolean>(false);
   const [disableNextButton, setDisableNextButton] = useState(false);
@@ -67,6 +69,19 @@ export default function GeneralInfo() {
   }, [isGeneralInfoDataError, generalInfoDataError]);
 
   useEffect(() => {
+    if (isFirstTime)
+      setGeneralInfo({
+        location: {
+          country: parsedResume.generalInfo.currentCountry,
+          region: parsedResume.generalInfo.currentRegion,
+          city: parsedResume.generalInfo.currentCity,
+        },
+        legallyAuthorized: false,
+        about: parsedResume.generalInfo.bio,
+      });
+  }, [parsedResume]);
+
+  useEffect(() => {
     if (isCreateGeneralInfoSuccess || isEditGeneralInfoSuccess) {
       toast.success("Saved successfully!");
       dispatch(stepForward());
@@ -97,7 +112,12 @@ export default function GeneralInfo() {
   return (
     <div className="w-full h-full overflow-hidden flex flex-col generalinfo">
       <div className="flex-1 flex flex-col overflow-hidden">
-        <div className="flex-none text-xl font-semibold mb-6">General Info</div>
+        <div className="flex justify-between items-center mb-6">
+          <div className="flex-none text-xl font-semibold">General Info</div>
+          <div>
+            <ImportCV />
+          </div>
+        </div>
         {isGeneralInfoDataLoading ? (
           <div className="h-full flex items-center justify-center text-xl">
             <PropagateLoader size={15} color={COLORS.primary[500]} />

@@ -59,6 +59,11 @@ export default function ExperienceModal({
 }: ExperienceModalProps) {
   const [currentExperience, setCurrentExperience] = useState(experience);
 
+  if (currentExperience.id.length == 0) {
+    // if the experience is parsed from cv
+    isEditing = false;
+  }
+
   const startDatePassingEndDate = () => {
     return (
       currentExperience.startDate.month.length > 0 &&

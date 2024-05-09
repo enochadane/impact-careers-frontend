@@ -24,6 +24,11 @@ export default function EducationCard({
         {education.endDate.month} {education.endDate.year}
       </div>
       <div className="mt-2">{education.description}</div>
+      {education.id?.length == 0 && (
+        <div className="text-red-500 italic mt-5">
+          This education is not saved
+        </div>
+      )}
     </div>
   );
 }
