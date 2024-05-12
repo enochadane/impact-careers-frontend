@@ -4,6 +4,8 @@ import "./globals.css";
 import { Prompt } from "next/font/google";
 
 import type { Metadata } from "next";
+import NextTopLoader from "nextjs-toploader";
+
 import ToasterProvider from "@/components/common/ToasterProvider";
 import ReduxProvider from "@/components/ReduxProvider";
 import TokenProvider from "@/components/TokenProvider";
@@ -27,6 +29,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={prompt.className}>
         <ToasterProvider />
+        <NextTopLoader color="#3ba34a" showSpinner={false} />
         <ReduxProvider>
           <TokenProvider>{children}</TokenProvider>
         </ReduxProvider>
