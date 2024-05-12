@@ -33,6 +33,8 @@ export default function Signup() {
   const firstName = useAppSelector((state) => state.auth.signup.firstName);
   const lastName = useAppSelector((state) => state.auth.signup.lastName);
   const email = useAppSelector((state) => state.auth.signup.email);
+  const companyName = useAppSelector((state) => state.auth.signup.companyName);
+  const position = useAppSelector((state) => state.auth.signup.position);
   const role = useAppSelector((state) => state.auth.signup.role);
   const agreedToTerms = useAppSelector(
     (state) => state.auth.signup.agreedToTerms,
@@ -40,6 +42,8 @@ export default function Signup() {
   const [isFormValid, setIsFormValid] = useState<boolean>(false);
   const [isFirstNameValid, setIsFirstNameValid] = useState(true);
   const [isLastNameValid, setIsLastNameValid] = useState(true);
+  const [isCompanyNameValid, setIsCompanyNameValid] = useState(true);
+  const [isPositionValid, setIsPositionValid] = useState(true);
   const [isEmailValid, setIsEmailValid] = useState(true);
   const [showOtpVerification, setShowOtpVerification] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -75,6 +79,8 @@ export default function Signup() {
       firstName: firstName,
       lastName: lastName,
       email: email,
+      companyName: companyName,
+      position: position,
       roleNames: [role.toUpperCase()],
     });
   };
@@ -166,9 +172,41 @@ export default function Signup() {
               setIsLastNameValid(event.target.value.length > 1);
             }}
           />
+          {role === "employer" && (
+            <InputField
+              placeholder="Enter your company name"
+              label="Company Name"
+              id="company-name"
+              value={companyName}
+              isValid={isCompanyNameValid}
+              onFocus={() => setIsCompanyNameValid(companyName!.length > 1)}
+              onChange={(event) => {
+                dispatch(
+                  updateSignupState({ companyName: event.target.value }),
+                );
+                setIsCompanyNameValid(event.target.value.length > 1);
+              }}
+            />
+          )}
+          {role === "employer" && (
+            <InputField
+              placeholder="Enter your position"
+              label="Position"
+              id="position"
+              value={position}
+              isValid={isPositionValid}
+              onFocus={() => setIsPositionValid(position!.length > 1)}
+              onChange={(event) => {
+                dispatch(updateSignupState({ position: event.target.value }));
+                setIsPositionValid(event.target.value.length > 1);
+              }}
+            />
+          )}
           <InputField
-            placeholder="Enter your email"
-            label="Email"
+            placeholder={
+              role === "employer" ? "Enter your work email" : "Enter your email"
+            }
+            label={role === "employer" ? "Work email" : "Email"}
             id="email"
             type="email"
             value={email}

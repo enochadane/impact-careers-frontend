@@ -13,6 +13,8 @@ export interface ISignupState {
   firstName: string;
   lastName: string;
   email: string;
+  companyName?: string;
+  position?: string;
   agreedToTerms: boolean;
 }
 
@@ -34,6 +36,8 @@ export interface ISignupRequest {
   firstName: string;
   lastName: string;
   email: string;
+  companyName?: string;
+  position?: string;
   roleNames: [string];
 }
 

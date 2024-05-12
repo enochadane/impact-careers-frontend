@@ -8,6 +8,8 @@ const initialState: IAuthState = {
     firstName: "",
     lastName: "",
     email: "",
+    companyName: "",
+    position: "",
     agreedToTerms: false,
   },
   login: {
